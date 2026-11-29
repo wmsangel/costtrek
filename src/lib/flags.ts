@@ -11,7 +11,7 @@
  * Travelpayouts Drive dashboard. The rest of Drive (keyword links, contextual
  * previews, native recommendation blocks) is AdSense-friendly.
  */
-export const TRAVELPAYOUTS_DRIVE = true;
+export const TRAVELPAYOUTS_DRIVE = false; // OFF 2026-11-29 for the AdSense review (submission 03.12); re-enable by decision after Google answers
 
 /**
  * AMAZON_ENABLED — renders the native "Recommended reading & gear" Amazon
