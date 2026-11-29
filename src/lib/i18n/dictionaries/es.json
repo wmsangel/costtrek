@@ -151,6 +151,7 @@
   },
   "country": {
     "heading": "Coste de vida en {country}",
+    "metaTitle": "Coste de vida en {country}: impuestos, salarios, visados y ciudades",
     "subtitle": "Impuestos nacionales, visados y economía, además de todas las ciudades que seguimos en {country}.",
     "metaDesc": "El coste de vida en {country}, explicado: impuesto sobre la renta, IVA, opciones de visado y residencia, salarios medios y calidad de vida, además de las {n} ciudades que seguimos. Mira cómo se compara {country}.",
     "citiesTitle": "Ciudades en {country}",
@@ -259,7 +260,11 @@
     "title": "{a} vs {b}: coste de vida e impuestos",
     "subtitle": "{b} es un {pct} {word} que {a}. Compara coste de vida, impuestos, salarios y visados — y el salario que necesitarías en {b} para igualar a {a}.",
     "compareWith": "Comparar {country} con otros países",
-    "related": "Comparaciones relacionadas"
+    "related": "Comparaciones relacionadas",
+    "titleVerdict": "¿Es más barato vivir en {cheap} que en {pricey}? Sí, un {pct}%",
+    "descVerdict": "¿Es más barato vivir en {cheap} que en {pricey}? Sí: aproximadamente un {pct}% menos en total (índice de coste de vida {il} frente a {ih}, EE. UU. = 100). Compara el IRPF máximo ({tc}% frente a {tp}%), el IVA, los salarios y el sueldo que necesitarías.",
+    "answerLead": "¿Es más barato vivir en {cheap} que en {pricey}? Sí: {cheap} es aproximadamente un {pct}% más barato en total (índice de coste de vida {il} frente a {ih}, EE. UU. = 100).",
+    "citiesIn": "Ciudades en {country}"
   },
   "compare": {
     "breadcrumb": "Comparar",
@@ -389,7 +394,16 @@
     "cmpSalaryA": "Para mantener el mismo nivel de vida, un salario de {salary} $ en {a} equivale a unos {equivalent} $ en {b}. Introduce tu propia cifra en la calculadora de arriba.",
     "cmpTaxQ": "¿Dónde se pagan menos impuestos, en {a} o en {b}?",
     "cmpTaxADiff": "{lowCountry} tiene el tipo máximo de IRPF más bajo — {lowRate}% frente al {highRate}% de {highCountry}.",
-    "cmpTaxASame": "Ambas ciudades están en el mismo país, así que el IRPF ({rate}%) y el IVA son idénticos; solo cambia el coste de vida local."
+    "cmpTaxASame": "Ambas ciudades están en el mismo país, así que el IRPF ({rate}%) y el IVA son idénticos; solo cambia el coste de vida local.",
+    "cmpCountryCheaperQ": "¿Es más barato vivir en {cheap} que en {pricey}?",
+    "cmpCountryCheaperA": "Sí. Vivir en {cheap} cuesta en total un {pct}% menos que en {pricey}: su índice de coste de vida es {il} frente a {ih} (EE. UU. = 100).",
+    "cmpCountryReverseQ": "¿Es más barato vivir en {pricey} que en {cheap}?",
+    "cmpCountryReverseA": "No. Vivir en {pricey} es en total un {up}% más caro que en {cheap}: índice de coste de vida {ih} frente a {il} (EE. UU. = 100).",
+    "cmpTaxMoreQ": "¿Se pagan más impuestos en {a} o en {b}?",
+    "cmpTaxLine": "{label}: {va}% en {a} frente a {vb}% en {b}",
+    "taxLabelIncome": "Tipo máximo de IRPF",
+    "taxLabelVat": "IVA",
+    "taxLabelSocial": "Seguridad Social (trabajador)"
   },
   "collections": {
     "homeTitle": "Mejores lugares para vivir",

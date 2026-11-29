@@ -135,6 +135,19 @@ export default async function LocaleLayout({
       lang={LOCALE_BCP47[locale]}
       className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} h-full antialiased`}
     >
+      <head>
+        {/* Google AdSense loader — a plain <script> in the server-rendered <head>
+            (NOT next/script, which injects it only after hydration, so the review
+            crawler would find no code in the page source). Site-wide, NOT
+            consent-gated so the reviewer bot sees it (required for review).
+            EEA/UK ad-serving consent is handled by Google Funding Choices
+            (configured in AdSense after approval). No ad slots yet. */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=pub-5535516142831006"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
         <script
           dangerouslySetInnerHTML={{
@@ -253,16 +266,6 @@ export default async function LocaleLayout({
           strategy="afterInteractive"
           src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon={'{"token": "541e9eeec34e45fc89bd13749c2c3d5c"}'}
-        />
-        {/* Google AdSense loader — site-wide, NOT consent-gated so the reviewer
-            bot sees it (required for review). EEA/UK ad-serving consent is handled
-            by Google Funding Choices (configured in AdSense after approval). */}
-        <Script
-          id="adsense"
-          async
-          strategy="afterInteractive"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=pub-5535516142831006"
-          crossOrigin="anonymous"
         />
         {/* Travelpayouts Drive — prod-host-gated client component (sets the
             am_user_session cookie; named in privacy/cookies). Flag inside it. */}

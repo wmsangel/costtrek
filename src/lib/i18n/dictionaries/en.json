@@ -151,6 +151,7 @@
   },
   "country": {
     "heading": "Cost of living in {country}",
+    "metaTitle": "Cost of living in {country}: taxes, salaries, visas & cities",
     "subtitle": "National taxes, visas and economy — plus every city we track in {country}.",
     "metaDesc": "Cost of living in {country} explained: national income tax, VAT, visa and residency options, average salaries and quality of life — plus every one of the {n} cities we track. See how {country} compares.",
     "citiesTitle": "Cities in {country}",
@@ -259,7 +260,11 @@
     "title": "{a} vs {b}: cost of living & taxes",
     "subtitle": "{b} is {pct} {word} than {a}. Compare cost of living, taxes, salaries and visas — and the salary you’d need in {b} to match {a}.",
     "compareWith": "Compare {country} with other countries",
-    "related": "Related comparisons"
+    "related": "Related comparisons",
+    "titleVerdict": "Is {cheap} cheaper than {pricey}? Yes, about {pct}%",
+    "descVerdict": "Is {cheap} cheaper than {pricey}? Yes — about {pct}% cheaper overall (cost-of-living index {il} vs {ih}, US = 100). Compare top income tax ({tc}% vs {tp}%), VAT, salaries and the salary you’d need to match.",
+    "answerLead": "Is {cheap} cheaper than {pricey}? Yes — {cheap} is about {pct}% cheaper overall (cost-of-living index {il} vs {ih}, US = 100).",
+    "citiesIn": "Cities in {country}"
   },
   "compare": {
     "breadcrumb": "Compare",
@@ -389,7 +394,16 @@
     "cmpSalaryA": "To keep the same standard of living, a ${salary} salary in {a} is worth about ${equivalent} in {b}. Enter your own figure in the calculator above.",
     "cmpTaxQ": "Which has lower taxes, {a} or {b}?",
     "cmpTaxADiff": "{lowCountry} has the lower top income-tax rate — {lowRate}% versus {highRate}% in {highCountry}.",
-    "cmpTaxASame": "Both cities are in the same country, so national income tax ({rate}%) and VAT are identical; only local cost of living differs."
+    "cmpTaxASame": "Both cities are in the same country, so national income tax ({rate}%) and VAT are identical; only local cost of living differs.",
+    "cmpCountryCheaperQ": "Is {cheap} cheaper than {pricey}?",
+    "cmpCountryCheaperA": "Yes. {cheap} is about {pct}% cheaper than {pricey} overall: its cost-of-living index is {il} versus {ih} for {pricey} (US = 100).",
+    "cmpCountryReverseQ": "Is {pricey} cheaper than {cheap}?",
+    "cmpCountryReverseA": "No. {pricey} is about {up}% more expensive than {cheap} overall — a cost-of-living index of {ih} versus {il} (US = 100).",
+    "cmpTaxMoreQ": "Do you pay more taxes in {a} or {b}?",
+    "cmpTaxLine": "{label}: {va}% in {a} vs {vb}% in {b}",
+    "taxLabelIncome": "Top income tax",
+    "taxLabelVat": "VAT / sales tax",
+    "taxLabelSocial": "Employee social security"
   },
   "collections": {
     "homeTitle": "Best places to live",

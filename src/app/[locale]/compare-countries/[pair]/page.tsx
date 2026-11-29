@@ -13,10 +13,10 @@ import {
   type OfficialEconomyField,
 } from "@/lib/data";
 import { OfficialLegend, OfficialMark, uniqueSources } from "@/components/OfficialMark";
-import { avgCostIndex, countriesWithCities } from "@/lib/countryStats";
+import { avgCostIndex, citiesInCountry, countriesWithCities } from "@/lib/countryStats";
 import { LOCALE_BCP47, isLocale, type Locale } from "@/lib/i18n/config";
 import { fill, getDictionary } from "@/lib/i18n/dictionaries";
-import { localizedCountryNameByCode } from "@/lib/i18n/places";
+import { localizedCityName, localizedCountryNameByCode } from "@/lib/i18n/places";
 import { pageMetadata } from "@/lib/seo/site";
 import { countryPairIndexable, HEADLINE_COUNTRY_CODES } from "@/lib/seo/indexable";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
@@ -81,6 +81,32 @@ function parse(pair: string): { a: Country; b: Country } | null {
   return { a, b };
 }
 
+/**
+ * Which of the two countries is cheaper, and by how much — the direct answer
+ * to "is X cheaper than Y?" (the query people actually type; Bing showed ~15
+ * such phrasings at positions 2–10 with no clicks). `pct` = how much cheaper
+ * the cheap one is, `up` = how much dearer the pricey one is. Not decisive
+ * (<2% apart) → callers fall back to the neutral wording.
+ */
+function costVerdict(a: Country, b: Country) {
+  const avgA = avgCostIndex(a.code);
+  const avgB = avgCostIndex(b.code);
+  const cheap = avgA <= avgB ? a : b;
+  const pricey = cheap === a ? b : a;
+  const il = Math.min(avgA, avgB);
+  const ih = Math.max(avgA, avgB);
+  const decisive = il > 0 && (ih - il) / ih >= 0.02;
+  return {
+    cheap,
+    pricey,
+    il: Math.round(il),
+    ih: Math.round(ih),
+    pct: Math.round((1 - il / (ih || 1)) * 100),
+    up: Math.round(((ih - il) / (il || 1)) * 100),
+    decisive,
+  };
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -97,18 +123,33 @@ export async function generateMetadata({
   const avgA = avgCostIndex(parsed.a.code);
   const avgB = avgCostIndex(parsed.b.code);
   const diff = avgA > 0 ? Math.round(((avgB - avgA) / avgA) * 100) : 0;
+  const v = costVerdict(parsed.a, parsed.b);
+  const cheapName = v.cheap === parsed.a ? aName : bName;
+  const priceyName = v.cheap === parsed.a ? bName : aName;
   return pageMetadata({
     locale: l,
     path: `compare-countries/${pair}`,
     ogType: "article",
     noindex: !countryPairIndexable(parsed.a.code, parsed.b.code),
-    title: fill(dict.compareCountries.title, { a: aName, b: bName }),
-    description: fill(dict.compareCountries.subtitle, {
-      a: aName,
-      b: bName,
-      pct: `${Math.abs(diff)}%`,
-      word: diff < 0 ? dict.compare.cheaper : dict.compare.moreExpensive,
-    }),
+    title: v.decisive
+      ? fill(dict.compareCountries.titleVerdict, { cheap: cheapName, pricey: priceyName, pct: v.pct })
+      : fill(dict.compareCountries.title, { a: aName, b: bName }),
+    description: v.decisive
+      ? fill(dict.compareCountries.descVerdict, {
+          cheap: cheapName,
+          pricey: priceyName,
+          pct: v.pct,
+          il: v.il,
+          ih: v.ih,
+          tc: v.cheap.taxes.incomeTax.topRate,
+          tp: v.pricey.taxes.incomeTax.topRate,
+        })
+      : fill(dict.compareCountries.subtitle, {
+          a: aName,
+          b: bName,
+          pct: `${Math.abs(diff)}%`,
+          word: diff < 0 ? dict.compare.cheaper : dict.compare.moreExpensive,
+        }),
     ogImage: { title: `${aName} vs ${bName}`, tag: dict.compareCountries.breadcrumb },
   });
 }
@@ -186,13 +227,24 @@ export default async function CompareCountriesPage({
   // Data-driven verdict — a concise, unique answer to "is A cheaper than B?".
   const salA = a.economy?.avgNetSalaryUsdMonthly;
   const salB = b.economy?.avgNetSalaryUsdMonthly;
+  const v = costVerdict(a, b);
+  const cheapName = v.cheap === a ? aName : bName;
+  const priceyName = v.cheap === a ? bName : aName;
   const verdict =
-    fill(dict.compare.verdictLead, {
-      a: aName,
-      b: bName,
-      pct: Math.abs(diff).toFixed(0),
-      word: diff < 0 ? dict.compare.cheaper : dict.compare.moreExpensive,
-    }) +
+    (v.decisive
+      ? fill(dict.compareCountries.answerLead, {
+          cheap: cheapName,
+          pricey: priceyName,
+          pct: v.pct,
+          il: v.il,
+          ih: v.ih,
+        })
+      : fill(dict.compare.verdictLead, {
+          a: aName,
+          b: bName,
+          pct: Math.abs(diff).toFixed(0),
+          word: diff < 0 ? dict.compare.cheaper : dict.compare.moreExpensive,
+        })) +
     (salA != null && salB != null
       ? fill(dict.compare.verdictSalary, {
           sb: `$${salB.toLocaleString(nl)}`,
@@ -201,39 +253,82 @@ export default async function CompareCountriesPage({
       : "") +
     fill(dict.compare.verdictTaxDiff, { tb: rB, ta: rA });
   const aLower = rA <= rB;
-  const faqItems: FaqItem[] = [
-    {
-      q: fill(dict.faq.cmpCheaperQ, { a: aName, b: bName }),
-      a: fill(dict.faq.cmpCheaperA, {
-        a: aName,
-        b: bName,
-        pct: Math.abs(diff),
-        word: diff < 0 ? dict.compare.cheaper : dict.compare.moreExpensive,
-        ia: Math.round(avgA),
-        ib: Math.round(avgB),
-      }),
-    },
-    {
-      q: fill(dict.faq.cmpSalaryQ, { a: aName, b: bName }),
-      a: fill(dict.faq.cmpSalaryA, {
-        a: aName,
-        b: bName,
-        salary: (75000).toLocaleString(nl),
-        equivalent: equivalent.toLocaleString(nl),
-      }),
-    },
-  ];
-  if (rA !== rB) {
-    faqItems.push({
-      q: fill(dict.faq.cmpTaxQ, { a: aName, b: bName }),
-      a: fill(dict.faq.cmpTaxADiff, {
-        lowCountry: aLower ? aName : bName,
-        lowRate: aLower ? rA : rB,
-        highRate: aLower ? rB : rA,
-        highCountry: aLower ? bName : aName,
-      }),
-    });
-  }
+  // Direct yes/no answers for both directions of "is X cheaper than Y?" when the
+  // gap is real; the neutral wording otherwise.
+  const faqItems: FaqItem[] = v.decisive
+    ? [
+        {
+          q: fill(dict.faq.cmpCountryCheaperQ, { cheap: cheapName, pricey: priceyName }),
+          a: fill(dict.faq.cmpCountryCheaperA, {
+            cheap: cheapName,
+            pricey: priceyName,
+            pct: v.pct,
+            il: v.il,
+            ih: v.ih,
+          }),
+        },
+        {
+          q: fill(dict.faq.cmpCountryReverseQ, { cheap: cheapName, pricey: priceyName }),
+          a: fill(dict.faq.cmpCountryReverseA, {
+            cheap: cheapName,
+            pricey: priceyName,
+            up: v.up,
+            il: v.il,
+            ih: v.ih,
+          }),
+        },
+      ]
+    : [
+        {
+          q: fill(dict.faq.cmpCheaperQ, { a: aName, b: bName }),
+          a: fill(dict.faq.cmpCheaperA, {
+            a: aName,
+            b: bName,
+            pct: Math.abs(diff),
+            word: diff < 0 ? dict.compare.cheaper : dict.compare.moreExpensive,
+            ia: Math.round(avgA),
+            ib: Math.round(avgB),
+          }),
+        },
+      ];
+  faqItems.push({
+    q: fill(dict.faq.cmpSalaryQ, { a: aName, b: bName }),
+    a: fill(dict.faq.cmpSalaryA, {
+      a: aName,
+      b: bName,
+      salary: (75000).toLocaleString(nl),
+      equivalent: equivalent.toLocaleString(nl),
+    }),
+  });
+
+  // Taxes: every rate we hold for both countries, in one answer (searchers ask
+  // "do you pay more taxes in A or B?"), then who has the lower top rate.
+  const taxLines: string[] = [];
+  const addTax = (label: string, va?: number | null, vb?: number | null) => {
+    if (va == null || vb == null) return;
+    taxLines.push(fill(dict.faq.cmpTaxLine, { label, va, a: aName, vb, b: bName }));
+  };
+  addTax(dict.faq.taxLabelIncome, rA, rB);
+  addTax(dict.faq.taxLabelVat, a.taxes.vat?.standard, b.taxes.vat?.standard);
+  addTax(
+    dict.faq.taxLabelSocial,
+    a.taxes.socialSecurity?.employee,
+    b.taxes.socialSecurity?.employee,
+  );
+  faqItems.push({
+    q: fill(dict.faq.cmpTaxMoreQ, { a: aName, b: bName }),
+    a:
+      taxLines.join("; ") +
+      ". " +
+      (rA !== rB
+        ? fill(dict.faq.cmpTaxADiff, {
+            lowCountry: aLower ? aName : bName,
+            lowRate: aLower ? rA : rB,
+            highRate: aLower ? rB : rA,
+            highCountry: aLower ? bName : aName,
+          })
+        : ""),
+  });
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:py-10">
@@ -342,6 +437,30 @@ export default async function CompareCountriesPage({
           ))}
         </div>
       </section>
+
+      {[a, b].map((co) => {
+        const cities = citiesInCountry(co.code).slice(0, 6);
+        if (cities.length === 0) return null;
+        const coName = localizedCountryNameByCode(l, co.code, co.name);
+        return (
+          <section key={co.code} className="mt-6">
+            <h2 className="mag-h2 mb-3">
+              {flagEmoji(co.code)} {fill(dict.compareCountries.citiesIn, { country: coName })}
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {cities.map((c) => (
+                <Link
+                  key={c.slug}
+                  href={`/${l}/cost-of-living/${c.slug}`}
+                  className="text-sm rounded-full border border-[var(--border)] px-3 py-1.5 hover:border-[var(--accent)]"
+                >
+                  {localizedCityName(l, c)}
+                </Link>
+              ))}
+            </div>
+          </section>
+        );
+      })}
 
       <Faq title={dict.faq.title} items={faqItems} />
     </div>

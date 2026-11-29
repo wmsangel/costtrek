@@ -63,7 +63,7 @@ export async function generateMetadata({
     locale: l,
     path: `country/${country}`,
     ogType: "article",
-    title: fill(dict.country.heading, { country: name }),
+    title: fill(dict.country.metaTitle, { country: name }),
     description: fill(dict.country.metaDesc, { n: cities.length, country: name }),
     ogImage: { title: name, sub: fill(dict.country.heading, { country: name }) },
   });

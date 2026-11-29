@@ -151,6 +151,7 @@
   },
   "country": {
     "heading": "Lebenshaltungskosten in {country}",
+    "metaTitle": "Lebenshaltungskosten in {country}: Steuern, Gehälter, Visa & Städte",
     "subtitle": "Nationale Steuern, Visa und Wirtschaft — sowie jede Stadt, die wir in {country} erfassen.",
     "metaDesc": "Lebenshaltungskosten in {country} erklärt: nationale Einkommensteuer, Mehrwertsteuer, Visa- und Aufenthaltsoptionen, Durchschnittsgehälter und Lebensqualität — plus alle {n} erfassten Städte. So schneidet {country} ab.",
     "citiesTitle": "Städte in {country}",
@@ -259,7 +260,11 @@
     "title": "{a} vs {b}: Lebenshaltungskosten & Steuern",
     "subtitle": "{b} ist {pct} {word} als {a}. Vergleiche Lebenshaltungskosten, Steuern, Gehälter und Visa — und das Gehalt, das du in {b} bräuchtest, um mit {a} gleichzuziehen.",
     "compareWith": "{country} mit anderen Ländern vergleichen",
-    "related": "Ähnliche Vergleiche"
+    "related": "Ähnliche Vergleiche",
+    "titleVerdict": "Ist {cheap} günstiger als {pricey}? Ja, etwa {pct} %",
+    "descVerdict": "Ist das Leben in {cheap} günstiger als in {pricey}? Ja — insgesamt etwa {pct} % günstiger (Lebenshaltungskostenindex {il} vs. {ih}, USA = 100). Vergleiche den Spitzensteuersatz ({tc} % vs. {tp} %), Mehrwertsteuer, Gehälter und das nötige Einkommen.",
+    "answerLead": "Ist {cheap} günstiger als {pricey}? Ja — {cheap} ist insgesamt etwa {pct} % günstiger (Lebenshaltungskostenindex {il} vs. {ih}, USA = 100).",
+    "citiesIn": "Städte in {country}"
   },
   "compare": {
     "breadcrumb": "Vergleich",
@@ -389,7 +394,16 @@
     "cmpSalaryA": "Um denselben Lebensstandard zu halten, entspricht ein Gehalt von {salary} $ in {a} etwa {equivalent} $ in {b}. Gib oben im Rechner deinen eigenen Wert ein.",
     "cmpTaxQ": "Wo sind die Steuern niedriger, in {a} oder {b}?",
     "cmpTaxADiff": "{lowCountry} hat den niedrigeren Spitzensteuersatz — {lowRate}% gegenüber {highRate}% in {highCountry}.",
-    "cmpTaxASame": "Beide Städte liegen im selben Land, daher sind Einkommensteuer ({rate}%) und Mehrwertsteuer identisch; nur die lokalen Lebenshaltungskosten unterscheiden sich."
+    "cmpTaxASame": "Beide Städte liegen im selben Land, daher sind Einkommensteuer ({rate}%) und Mehrwertsteuer identisch; nur die lokalen Lebenshaltungskosten unterscheiden sich.",
+    "cmpCountryCheaperQ": "Ist {cheap} günstiger als {pricey}?",
+    "cmpCountryCheaperA": "Ja. {cheap} ist insgesamt etwa {pct} % günstiger als {pricey}: Der Lebenshaltungskostenindex liegt bei {il} gegenüber {ih} (USA = 100).",
+    "cmpCountryReverseQ": "Ist {pricey} günstiger als {cheap}?",
+    "cmpCountryReverseA": "Nein. {pricey} ist insgesamt etwa {up} % teurer als {cheap} — Index {ih} gegenüber {il} (USA = 100).",
+    "cmpTaxMoreQ": "Zahlt man in {a} oder in {b} mehr Steuern?",
+    "cmpTaxLine": "{label}: {va} % in {a} vs. {vb} % in {b}",
+    "taxLabelIncome": "Spitzensteuersatz (Einkommen)",
+    "taxLabelVat": "Mehrwertsteuer",
+    "taxLabelSocial": "Sozialabgaben (Arbeitnehmer)"
   },
   "collections": {
     "homeTitle": "Beste Orte zum Leben",

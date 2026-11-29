@@ -62,6 +62,7 @@ export type Dictionary = {
   };
   country: {
     heading: string; // {country}
+    metaTitle: string; // {country}
     subtitle: string; // {n} {country}
     metaDesc: string; // {country} {n}
     citiesTitle: string; // {country}
@@ -83,6 +84,10 @@ export type Dictionary = {
     subtitle: string; // {a} {b}
     compareWith: string; // {country}
     related: string;
+    titleVerdict: string; // {cheap} {pricey} {pct}
+    descVerdict: string; // {cheap} {pricey} {pct} {il} {ih} {tc} {tp}
+    answerLead: string; // {cheap} {pricey} {pct} {il} {ih}
+    citiesIn: string; // {country}
   };
   guides: {
     nav: string;
@@ -376,6 +381,15 @@ export type Dictionary = {
     cmpTaxQ: string; // {a} {b}
     cmpTaxADiff: string; // {lowCountry} {lowRate} {highRate} {highCountry}
     cmpTaxASame: string; // {country} {rate}
+    cmpCountryCheaperQ: string; // {cheap} {pricey}
+    cmpCountryCheaperA: string; // {cheap} {pricey} {pct} {il} {ih}
+    cmpCountryReverseQ: string; // {cheap} {pricey}
+    cmpCountryReverseA: string; // {cheap} {pricey} {up} {il} {ih}
+    cmpTaxMoreQ: string; // {a} {b}
+    cmpTaxLine: string; // {label} {va} {a} {vb} {b}
+    taxLabelIncome: string;
+    taxLabelVat: string;
+    taxLabelSocial: string;
   };
   collections: {
     homeTitle: string;
