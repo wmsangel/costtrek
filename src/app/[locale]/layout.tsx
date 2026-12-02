@@ -235,7 +235,8 @@ export default async function LocaleLayout({
             <div className="mt-6 space-y-1">
               <p>{dict.footer.line1}</p>
               <p>{dict.footer.line2}</p>
-              {/* Studio signature (network standard 2026-11-20): brand-anchor,
+              {/* Developer signature (network standard 2026-11-20, name since 2026-11-30): the
+                  developer's name as the anchor,
                   rel="nofollow noopener" so the sitewide link isn't read as a
                   link scheme; ClickTracker fires outbound_click{item} on click. */}
               <p className="pt-1 text-xs">
@@ -247,7 +248,7 @@ export default async function LocaleLayout({
                   data-aff-item="izagorodnyi.dev"
                   className="underline hover:text-[var(--foreground)]"
                 >
-                  izagorodnyi.dev
+                  Igor Zagorodnyi
                 </a>
               </p>
             </div>

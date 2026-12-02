@@ -27,6 +27,12 @@ import Mountains from "@/components/Mountains";
 import AmazonPicks from "@/components/AmazonPicks";
 import { buildAmazonPicks } from "@/lib/amazon";
 import { AMAZON_ENABLED } from "@/lib/flags";
+import { getGuide, localizedGuide } from "@/content/guides";
+
+// Visa/entry guides worth surfacing on a country page (ISO-2 → guide slugs).
+const COUNTRY_GUIDES: Record<string, string[]> = {
+  PT: ["portugal-d7-d8-visa-guide", "schengen-90-180-rule-explained"],
+};
 
 export const dynamicParams = false;
 
@@ -319,6 +325,28 @@ export default async function CountryPage({
           </section>
         );
       })()}
+
+      {(COUNTRY_GUIDES[co.code] ?? []).length > 0 && (
+        <section className="mt-12">
+          <h2 className="mag-h2 mb-4">▸ {dict.guides.nav}</h2>
+          <ul className="flex flex-col gap-2">
+            {(COUNTRY_GUIDES[co.code] ?? []).map((slug) => {
+              const g = getGuide(slug);
+              if (!g) return null;
+              return (
+                <li key={slug}>
+                  <Link
+                    href={`/${l}/guides/${slug}`}
+                    className="text-[var(--accent)] font-semibold hover:underline"
+                  >
+                    {localizedGuide(g, l).title} →
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       {AMAZON_ENABLED && (
         <AmazonPicks

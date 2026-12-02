@@ -22,6 +22,299 @@ export type Guide = GuideContent & {
 
 export const GUIDES: Guide[] = [
   {
+    slug: "portugal-d7-d8-visa-guide",
+    title: "Portugal D7 and D8 visas: income rules, documents and whether the cost of living fits",
+    excerpt:
+      "Portugal has two residence visas for people who don't work for a Portuguese employer: the D7 (passive income) and the D8 (remote work). Here's how they differ, how the income floor is calculated, what you need to file, and how to check that Lisbon or Porto fits your budget.",
+    date: "2026-12-02",
+    minutes: 7,
+    Body: ({ l }) => (
+      <>
+        <p>
+          Portugal is one of the most-searched European bases for people who work
+          online or live on savings and pensions — and its two relevant residence
+          visas are easy to mix up. This guide explains the difference, how the
+          income floor really works (without a number that will be out of date by
+          next spring), what you will need to file, and how to test whether the
+          cost of living fits your income. It is general information, not legal
+          advice.
+        </p>
+
+        <h2>D7 or D8: which one is yours?</h2>
+        <ul>
+          <li>
+            <strong>D7 — passive income.</strong> For people whose money comes
+            from somewhere other than a job in Portugal: a pension, rental income,
+            dividends or other investment returns. No Portuguese employer needed.
+            Popular with retirees and people who retire early.
+          </li>
+          <li>
+            <strong>D8 — remote work (the &quot;digital nomad&quot; visa).</strong>{" "}
+            For people who work remotely for employers or clients outside Portugal,
+            as an employee or as a freelancer. It is built around proof of a steady
+            salary or signed contracts.
+          </li>
+        </ul>
+        <p>
+          Both lead to a <strong>residence permit</strong> — the first one is
+          typically valid for about two years and can be renewed — not to a short
+          visit. If you only want to spend a few weeks or months in Portugal as a
+          visitor you need neither; see our guide to the{" "}
+          <Link href={`/${l}/guides/schengen-90-180-rule-explained`}>
+            Schengen 90/180 rule
+          </Link>
+          .
+        </p>
+
+        <h2>How the income floor works</h2>
+        <p>
+          Neither visa is tied to a fixed euro amount written in stone. Both are
+          pegged to Portugal&apos;s <strong>national minimum wage</strong>, which
+          the government updates every year — which is exactly why numbers differ
+          between articles written in different years.
+        </p>
+        <ul>
+          <li>
+            <strong>D7:</strong> roughly one minimum wage per month for the main
+            applicant, with an extra amount for each family member who comes with
+            you.
+          </li>
+          <li>
+            <strong>D8:</strong> four times the minimum wage per month, shown over
+            recent months (consulates usually ask for about three).
+          </li>
+        </ul>
+        <p>
+          With the minimum wage at €920 a month in 2026, that formula works out to
+          about €920 for the D7 and about €3,680 for the D8. Treat that as an{" "}
+          <em>example of the formula</em>, not as a number to plan around: confirm
+          the current minimum wage and the version of the rules used by the consulate
+          you will apply to, because consulates differ on savings expectations and on
+          how many months of income you must show.
+        </p>
+
+        <h2>What you will typically need</h2>
+        <ul>
+          <li>A valid passport and the visa application form.</li>
+          <li>
+            Proof of income — pension statements, rental contracts, an employer
+            letter or client contracts, plus recent bank statements.
+          </li>
+          <li>A Portuguese tax number (NIF) and a Portuguese bank account.</li>
+          <li>Proof of accommodation — a lease or similar.</li>
+          <li>Health insurance that is valid in Portugal.</li>
+          <li>A criminal-record certificate from your home country.</li>
+          <li>A savings buffer (consulates usually ask to see one).</li>
+        </ul>
+        <p>
+          Foreign documents often need an <strong>apostille</strong> and a sworn
+          translation. Those take the longest, so start them first.
+        </p>
+
+        <h2>The process in three steps</h2>
+        <ul>
+          <li>
+            <strong>1. Apply for the visa</strong> at the Portuguese consulate (or
+            its visa centre) in your country of residence. It gives you a window of
+            a few months to enter Portugal.
+          </li>
+          <li>
+            <strong>2. Enter Portugal and book your residence-permit
+            appointment</strong> with AIMA, the immigration agency.
+          </li>
+          <li>
+            <strong>3. Renew</strong> when the first permit runs out. Longer-term
+            options such as permanent residence follow later and have their own
+            conditions.
+          </li>
+        </ul>
+
+        <h2>Taxes: don&apos;t assume the old deal</h2>
+        <p>
+          Portugal&apos;s well-known &quot;Non-Habitual Resident&quot; tax regime
+          has been closed to new applicants and replaced by a narrower scheme for
+          specific professions. As a rule of thumb, spending more than 183 days in a
+          year makes you a Portuguese tax resident, taxed on worldwide income. Talk
+          to a tax adviser before you move. You can see the national rates we track
+          on the <Link href={`/${l}/country/portugal`}>Portugal country page</Link>.
+        </p>
+
+        <h2>Does the cost of living fit?</h2>
+        <p>
+          A visa income floor tells you what Portugal will accept, not what you
+          need. Rent is the biggest swing: our estimate for a one-bedroom is about
+          $1,300 a month in{" "}
+          <Link href={`/${l}/cost-of-living/lisbon-pt`}>Lisbon</Link> and about
+          $1,050 in{" "}
+          <Link href={`/${l}/cost-of-living/porto-pt`}>Porto</Link> (these are
+          estimates for a city-centre flat, not quotes). Put your own income into
+          the{" "}
+          <Link href={`/${l}/compare/lisbon-pt-vs-porto-pt`}>Lisbon vs Porto</Link>{" "}
+          comparison to see the salary you would need to keep your lifestyle, and
+          read{" "}
+          <Link href={`/${l}/guides/salary-you-need-to-move-abroad`}>
+            how much salary you need to move abroad
+          </Link>{" "}
+          for the method.
+        </p>
+
+        <h2>Check the official sources</h2>
+        <p>
+          Requirements and fees change, and the consequences of a refused
+          application are real. Confirm the current rules with{" "}
+          <a href="https://aima.gov.pt" target="_blank" rel="nofollow noopener">
+            AIMA
+          </a>{" "}
+          and with the Portuguese consulate that serves your country before you pay
+          for translations or book flights. Last reviewed December 2026.
+        </p>
+        <p>
+          Comparing other countries? See{" "}
+          <Link href={`/${l}/guides/digital-nomad-visas-explained`}>
+            digital-nomad visas explained
+          </Link>{" "}
+          and{" "}
+          <Link href={`/${l}/guides/visa-free-travel-explained`}>
+            how visa-free entry works
+          </Link>
+          .
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: "schengen-90-180-rule-explained",
+    title: "The Schengen 90/180 rule: how many days you can stay and how to count them",
+    excerpt:
+      "Visa-free in Europe does not mean unlimited. Here's how the 90-days-in-180 rule works, a worked example of counting the days, what the new entry/exit system changes, and what happens if you overstay.",
+    date: "2026-12-02",
+    minutes: 6,
+    Body: ({ l }) => (
+      <>
+        <p>
+          &quot;I can stay in Europe 90 days&quot; is true for millions of
+          travellers and still catches thousands out every year — because the rule
+          is not 90 days per trip, per country or per calendar half-year. This
+          guide shows exactly how the count works, with an example you can copy.
+          It is general information, not legal advice.
+        </p>
+
+        <h2>The rule in one sentence</h2>
+        <p>
+          If you don&apos;t need a visa for a short stay, you may spend up to{" "}
+          <strong>90 days in any rolling 180-day period</strong> in the Schengen
+          Area. The area counts as one: days in France, Italy and Greece all go into
+          the same total, and moving to the next country does not reset anything.
+        </p>
+        <p>
+          As of 2026 the Schengen Area has 29 countries — most EU states plus
+          Iceland, Liechtenstein, Norway and Switzerland. Ireland and Cyprus are in
+          the EU but <em>not</em> in Schengen, and the UK is in neither.
+        </p>
+
+        <h2>It is a rolling window, not a calendar</h2>
+        <p>
+          On any given day, look back 180 days (including that day) and count the
+          days you spent inside the area. If the total is more than 90, you are
+          overstaying. Entry and exit days both count as full days.
+        </p>
+        <p>
+          <strong>Worked example.</strong> You enter on 1 March and leave on 29
+          April: 60 days used. You come back on 15 June. Looking back 180 days from
+          then, those 60 days are still inside the window, so you have 30 days left
+          — you must leave by 14 July. On 14 July the window holds 60 + 30 = 90
+          days, exactly the limit. Your March and April days only begin to drop out
+          of the window about six months after you spent them.
+        </p>
+
+        <h2>Who it applies to</h2>
+        <ul>
+          <li>
+            <strong>Visa-exempt travellers</strong> — for example citizens of the
+            US, UK, Canada and Australia, and many other countries — can stay up to
+            90/180 without a visa.
+          </li>
+          <li>
+            <strong>People on a Schengen short-stay visa</strong> are held to the
+            same 90/180 maximum.
+          </li>
+          <li>
+            <strong>It does not cover long-stay permits.</strong> A national
+            residence visa — such as Portugal&apos;s{" "}
+            <Link href={`/${l}/guides/portugal-d7-d8-visa-guide`}>D7 or D8</Link> —
+            lets you live in that country; it is a different route from visiting.
+          </li>
+        </ul>
+
+        <h2>New border systems: what changes and what doesn&apos;t</h2>
+        <p>
+          The EU&apos;s{" "}
+          <a
+            href="https://travel-europe.europa.eu/en/ees"
+            target="_blank"
+            rel="nofollow noopener"
+          >
+            Entry/Exit System (EES)
+          </a>{" "}
+          replaces passport stamps with a digital record and tracks your days
+          automatically, and the{" "}
+          <a
+            href="https://travel-europe.europa.eu/en/etias"
+            target="_blank"
+            rel="nofollow noopener"
+          >
+            ETIAS
+          </a>{" "}
+          online travel authorisation for visa-free visitors is planned. Both change
+          the paperwork, not the 90/180 rule — and because the border now records
+          exact dates, an accidental overstay is easier to spot. Start dates have
+          slipped before, so check the official EU travel site shortly before you go.
+        </p>
+
+        <h2>What happens if you overstay</h2>
+        <p>
+          Depending on the country and the length of the overstay: a fine, being
+          removed, an entry ban that can last years, and a mark that makes future
+          visa applications harder. It is far cheaper to leave a few days early.
+        </p>
+
+        <h2>Planning tips</h2>
+        <ul>
+          <li>
+            Keep a simple log of entry and exit dates, and use the EU&apos;s own{" "}
+            <a
+              href="https://home-affairs.ec.europa.eu/policies/schengen/border-crossing/short-stay-visa-calculator_en"
+              target="_blank"
+              rel="nofollow noopener"
+            >
+              short-stay calculator
+            </a>{" "}
+            to check a plan before you book.
+          </li>
+          <li>
+            Time spent outside Schengen — the UK, Ireland, Cyprus and much of the
+            Balkans, for example — does not count towards the 90, though each of
+            those countries has its own limit.
+          </li>
+          <li>
+            Want more than 90 days? Look at a residence or{" "}
+            <Link href={`/${l}/guides/digital-nomad-visas-explained`}>
+              digital-nomad visa
+            </Link>{" "}
+            instead of stretching a tourist stay.
+          </li>
+        </ul>
+        <p>
+          For the other entry types — visa on arrival, e-visa and full visa — see{" "}
+          <Link href={`/${l}/guides/visa-free-travel-explained`}>
+            how visa-free entry works
+          </Link>
+          . Last reviewed December 2026.
+        </p>
+      </>
+    ),
+  },
+  {
     slug: "visa-free-travel-explained",
     title: "Visa-free travel, visa on arrival and e-visas: how entry actually works",
     excerpt:
@@ -67,7 +360,11 @@ export const GUIDES: Guide[] = [
           per country and it does not reset when you hop to the next one: the whole
           area counts as one, and the 180 days keep rolling. Overstay, even by
           accident, and you risk fines or an entry ban. If Europe is on your
-          shortlist, count the days carefully.
+          shortlist, count the days carefully — our{" "}
+          <Link href={`/${l}/guides/schengen-90-180-rule-explained`}>
+            Schengen 90/180 guide
+          </Link>{" "}
+          has a worked example.
         </p>
         <h2>It&apos;s your passport that decides</h2>
         <p>

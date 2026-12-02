@@ -15,6 +15,9 @@ const GA_ID = "G-MYL1G6RWDF";
  * cookie banner is accepted we send `consent update → granted` live (no reload)
  * via the "cc-consent-change" event; declining keeps everything denied.
  *
+ * page_location is sent without search-type query parameters (q, s, query,
+ * search) so a visitor's typed text can never reach GA4 through the URL.
+ *
  * A prior choice stored in localStorage is honoured at init, so returning
  * visitors who already accepted start granted.
  */
@@ -57,7 +60,8 @@ export default function Analytics() {
 var __cc='denied';try{if(localStorage.getItem('cc-consent')==='accepted')__cc='granted';}catch(e){}
 gtag('consent','default',{ad_storage:__cc,ad_user_data:__cc,ad_personalization:__cc,analytics_storage:__cc,functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
 gtag('js',new Date());
-gtag('config','${GA_ID}');`}
+var __loc=location.origin+location.pathname,__sp=new URLSearchParams(location.search);['q','s','query','search'].forEach(function(k){__sp.delete(k);});
+gtag('config','${GA_ID}',{page_location:__loc+(__sp.toString()?'?'+__sp.toString():'')+location.hash});`}
       </Script>
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}

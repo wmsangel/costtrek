@@ -159,6 +159,303 @@ const pt: Record<string, GuideContent> = {
       </>
     ),
   },
+  "portugal-d7-d8-visa-guide": {
+    title: "Vistos D7 e D8 de Portugal: regras de rendimento, documentos e se o custo de vida cabe no orçamento",
+    excerpt:
+      "Portugal tem dois vistos de residência para quem não trabalha para um empregador português: o D7 (rendimento passivo) e o D8 (trabalho remoto). Veja como diferem, como se calcula o rendimento mínimo, o que precisa apresentar e como verificar se Lisboa ou o Porto cabem no seu orçamento.",
+    Body: ({ l }) => (
+      <>
+        <p>
+          Portugal é uma das bases europeias mais pesquisadas por quem trabalha
+          online ou vive de poupanças e reformas — e os dois vistos de residência
+          relevantes são fáceis de confundir. Este guia explica a diferença, como o
+          rendimento mínimo realmente funciona (sem um número que estará
+          desatualizado na próxima primavera), o que será preciso apresentar e como
+          testar se o custo de vida cabe no seu rendimento. É informação geral, não
+          aconselhamento jurídico.
+        </p>
+
+        <h2>D7 ou D8: qual é o seu?</h2>
+        <ul>
+          <li>
+            <strong>D7 — rendimento passivo.</strong> Para quem tem dinheiro que
+            vem de outra fonte que não um emprego em Portugal: uma reforma,
+            rendas, dividendos ou outros rendimentos de investimentos. Não é
+            preciso um empregador português. Popular entre reformados e pessoas que
+            se reformam mais cedo.
+          </li>
+          <li>
+            <strong>D8 — trabalho remoto (o visto de &quot;nómada digital&quot;).</strong>{" "}
+            Para quem trabalha remotamente para empregadores ou clientes fora de
+            Portugal, como empregado ou freelancer. Baseia-se na prova de um
+            salário estável ou de contratos assinados.
+          </li>
+        </ul>
+        <p>
+          Ambos levam a uma <strong>autorização de residência</strong> — a primeira
+          costuma ser válida por cerca de dois anos e pode ser renovada — e não a
+          uma visita curta. Se só quer passar algumas semanas ou meses em Portugal
+          como visitante, não precisa de nenhum dos dois; veja o nosso guia sobre a{" "}
+          <Link href={`/${l}/guides/schengen-90-180-rule-explained`}>
+            regra Schengen 90/180
+          </Link>
+          .
+        </p>
+
+        <h2>Como funciona o rendimento mínimo</h2>
+        <p>
+          Nenhum dos vistos está ligado a um valor fixo em euros gravado em pedra.
+          Ambos são indexados ao <strong>salário mínimo nacional</strong> de
+          Portugal, que o governo atualiza todos os anos — e é exatamente por isso
+          que os números diferem entre artigos escritos em anos diferentes.
+        </p>
+        <ul>
+          <li>
+            <strong>D7:</strong> aproximadamente um salário mínimo por mês para o
+            requerente principal, com um valor adicional por cada familiar que o
+            acompanhe.
+          </li>
+          <li>
+            <strong>D8:</strong> quatro vezes o salário mínimo por mês, comprovado
+            nos meses mais recentes (os consulados costumam pedir cerca de três).
+          </li>
+        </ul>
+        <p>
+          Com o salário mínimo em €920 por mês em 2026, essa fórmula resulta em
+          cerca de €920 para o D7 e cerca de €3,680 para o D8. Encare isto como um{" "}
+          <em>exemplo da fórmula</em>, não como um número para planear: confirme o
+          salário mínimo atual e a versão das regras usada pelo consulado a que vai
+          recorrer, porque os consulados diferem nas expectativas de poupanças e no
+          número de meses de rendimento que é preciso comprovar.
+        </p>
+
+        <h2>O que normalmente vai precisar</h2>
+        <ul>
+          <li>Um passaporte válido e o formulário de pedido de visto.</li>
+          <li>
+            Prova de rendimento — extratos de reforma, contratos de arrendamento,
+            uma carta do empregador ou contratos com clientes, além de extratos
+            bancários recentes.
+          </li>
+          <li>Um número fiscal português (NIF) e uma conta bancária portuguesa.</li>
+          <li>Prova de alojamento — um contrato de arrendamento ou semelhante.</li>
+          <li>Um seguro de saúde válido em Portugal.</li>
+          <li>Um certificado de registo criminal do seu país de origem.</li>
+          <li>Uma reserva de poupanças (os consulados costumam pedir para a ver).</li>
+        </ul>
+        <p>
+          Os documentos estrangeiros muitas vezes precisam de <strong>apostila</strong>{" "}
+          e de uma tradução certificada. São os que demoram mais, por isso comece
+          por eles.
+        </p>
+
+        <h2>O processo em três passos</h2>
+        <ul>
+          <li>
+            <strong>1. Peça o visto</strong> no consulado português (ou no seu
+            centro de vistos) do seu país de residência. Ele dá-lhe uma janela de
+            alguns meses para entrar em Portugal.
+          </li>
+          <li>
+            <strong>2. Entre em Portugal e marque o seu agendamento para a
+            autorização de residência</strong> na AIMA, a agência de imigração.
+          </li>
+          <li>
+            <strong>3. Renove</strong> quando a primeira autorização terminar.
+            Opções de mais longo prazo, como a residência permanente, vêm depois e
+            têm as suas próprias condições.
+          </li>
+        </ul>
+
+        <h2>Impostos: não parta do princípio de que o antigo regime continua</h2>
+        <p>
+          O conhecido regime fiscal do &quot;Residente Não Habitual&quot; de Portugal
+          foi encerrado a novos candidatos e substituído por um regime mais
+          restrito, para profissões específicas. Como regra geral, passar mais de 183
+          dias num ano torna-o residente fiscal português, tributado sobre o
+          rendimento mundial. Fale com um consultor fiscal antes de se mudar. Pode ver
+          as taxas nacionais que acompanhamos na{" "}
+          <Link href={`/${l}/country/portugal`}>página do país Portugal</Link>.
+        </p>
+
+        <h2>O custo de vida cabe no orçamento?</h2>
+        <p>
+          O rendimento mínimo do visto diz-lhe o que Portugal aceita, não o de que
+          precisa. A renda é a maior variação: a nossa estimativa para um T1 é de
+          cerca de $1,300 por mês em{" "}
+          <Link href={`/${l}/cost-of-living/lisbon-pt`}>Lisboa</Link> e cerca de
+          $1,050 no{" "}
+          <Link href={`/${l}/cost-of-living/porto-pt`}>Porto</Link> (são estimativas
+          para um apartamento no centro, não orçamentos). Insira o seu próprio
+          rendimento na comparação{" "}
+          <Link href={`/${l}/compare/lisbon-pt-vs-porto-pt`}>Lisboa vs Porto</Link>{" "}
+          para ver o salário de que precisaria para manter o seu estilo de vida, e
+          leia{" "}
+          <Link href={`/${l}/guides/salary-you-need-to-move-abroad`}>
+            quanto salário precisa para se mudar para o estrangeiro
+          </Link>{" "}
+          para conhecer o método.
+        </p>
+
+        <h2>Consulte as fontes oficiais</h2>
+        <p>
+          Os requisitos e as taxas mudam, e as consequências de um pedido recusado
+          são reais. Confirme as regras atuais junto da{" "}
+          <a href="https://aima.gov.pt" target="_blank" rel="nofollow noopener">
+            AIMA
+          </a>{" "}
+          e do consulado português que atende o seu país antes de pagar traduções ou
+          reservar voos. Revisado pela última vez em dezembro de 2026.
+        </p>
+        <p>
+          Está a comparar outros países? Veja{" "}
+          <Link href={`/${l}/guides/digital-nomad-visas-explained`}>
+            vistos de nómada digital explicados
+          </Link>{" "}
+          e{" "}
+          <Link href={`/${l}/guides/visa-free-travel-explained`}>
+            como funciona a entrada sem visto
+          </Link>
+          .
+        </p>
+      </>
+    ),
+  },
+  "schengen-90-180-rule-explained": {
+    title: "A regra Schengen 90/180: quantos dias pode ficar e como contá-los",
+    excerpt:
+      "Estar isento de visto na Europa não significa tempo ilimitado. Veja como funciona a regra dos 90 dias em 180, um exemplo prático de contagem dos dias, o que muda com o novo sistema de entrada/saída e o que acontece se exceder o prazo.",
+    Body: ({ l }) => (
+      <>
+        <p>
+          &quot;Posso ficar 90 dias na Europa&quot; é verdade para milhões de
+          viajantes e, ainda assim, apanha milhares de pessoas todos os anos — porque
+          a regra não é de 90 dias por viagem, por país ou por semestre civil. Este
+          guia mostra exatamente como funciona a contagem, com um exemplo que pode
+          copiar. É informação geral, não aconselhamento jurídico.
+        </p>
+
+        <h2>A regra numa frase</h2>
+        <p>
+          Se não precisa de visto para uma estadia de curta duração, pode passar até{" "}
+          <strong>90 dias em qualquer período móvel de 180 dias</strong> no Espaço
+          Schengen. O espaço conta como um só: os dias em França, Itália e Grécia
+          entram todos no mesmo total, e passar para o país seguinte não repõe nada
+          a zero.
+        </p>
+        <p>
+          Em 2026, o Espaço Schengen tem 29 países — a maioria dos Estados da UE mais
+          a Islândia, o Liechtenstein, a Noruega e a Suíça. A Irlanda e Chipre estão
+          na UE mas <em>não</em> em Schengen, e o Reino Unido não está em nenhum dos
+          dois.
+        </p>
+
+        <h2>É uma janela móvel, não um calendário</h2>
+        <p>
+          Em qualquer dia, olhe para trás 180 dias (incluindo esse dia) e conte os
+          dias que passou dentro do espaço. Se o total for superior a 90, está a
+          exceder o prazo. Os dias de entrada e de saída contam ambos como dias
+          inteiros.
+        </p>
+        <p>
+          <strong>Exemplo prático.</strong> Entra a 1 de março e sai a 29 de abril:
+          60 dias usados. Volta a 15 de junho. Olhando para trás 180 dias a partir
+          dessa data, esses 60 dias ainda estão dentro da janela, por isso restam-lhe
+          30 dias — tem de sair até 14 de julho. A 14 de julho a janela contém 60 +
+          30 = 90 dias, exatamente o limite. Os seus dias de março e abril só começam
+          a sair da janela cerca de seis meses depois de os ter passado.
+        </p>
+
+        <h2>A quem se aplica</h2>
+        <ul>
+          <li>
+            <strong>Viajantes isentos de visto</strong> — por exemplo, cidadãos dos
+            EUA, do Reino Unido, do Canadá e da Austrália, e de muitos outros países
+            — podem ficar até 90/180 sem visto.
+          </li>
+          <li>
+            <strong>Pessoas com um visto Schengen de curta duração</strong> estão
+            sujeitas ao mesmo máximo de 90/180.
+          </li>
+          <li>
+            <strong>Não abrange autorizações de longa duração.</strong> Um visto de
+            residência nacional — como o{" "}
+            <Link href={`/${l}/guides/portugal-d7-d8-visa-guide`}>D7 ou D8</Link> de
+            Portugal — permite-lhe viver nesse país; é um caminho diferente de uma
+            visita.
+          </li>
+        </ul>
+
+        <h2>Novos sistemas de fronteira: o que muda e o que não muda</h2>
+        <p>
+          O{" "}
+          <a
+            href="https://travel-europe.europa.eu/en/ees"
+            target="_blank"
+            rel="nofollow noopener"
+          >
+            Sistema de Entrada/Saída (EES)
+          </a>{" "}
+          da UE substitui os carimbos no passaporte por um registo digital e
+          acompanha os seus dias automaticamente, e a autorização de viagem online{" "}
+          <a
+            href="https://travel-europe.europa.eu/en/etias"
+            target="_blank"
+            rel="nofollow noopener"
+          >
+            ETIAS
+          </a>{" "}
+          para visitantes isentos de visto está prevista. Ambos mudam a papelada, não
+          a regra 90/180 — e como a fronteira passa a registar as datas exatas, um
+          excesso de permanência acidental é mais fácil de detetar. As datas de início
+          já foram adiadas antes, por isso consulte o site oficial de viagens da UE
+          pouco antes de partir.
+        </p>
+
+        <h2>O que acontece se exceder o prazo</h2>
+        <p>
+          Dependendo do país e da duração do excesso: uma multa, a expulsão, uma
+          proibição de entrada que pode durar anos e uma marca que dificulta futuros
+          pedidos de visto. Sair alguns dias mais cedo sai muito mais barato.
+        </p>
+
+        <h2>Dicas de planeamento</h2>
+        <ul>
+          <li>
+            Mantenha um registo simples das datas de entrada e saída e use a{" "}
+            <a
+              href="https://home-affairs.ec.europa.eu/policies/schengen/border-crossing/short-stay-visa-calculator_en"
+              target="_blank"
+              rel="nofollow noopener"
+            >
+              calculadora de estadias curtas
+            </a>{" "}
+            da própria UE para verificar um plano antes de reservar.
+          </li>
+          <li>
+            O tempo passado fora de Schengen — o Reino Unido, a Irlanda, Chipre e
+            grande parte dos Balcãs, por exemplo — não conta para os 90, embora cada
+            um desses países tenha o seu próprio limite.
+          </li>
+          <li>
+            Quer mais de 90 dias? Considere um visto de residência ou de{" "}
+            <Link href={`/${l}/guides/digital-nomad-visas-explained`}>
+              nómada digital
+            </Link>{" "}
+            em vez de esticar uma estadia turística.
+          </li>
+        </ul>
+        <p>
+          Para os outros tipos de entrada — visto à chegada, e-visto e visto
+          completo — veja{" "}
+          <Link href={`/${l}/guides/visa-free-travel-explained`}>
+            como funciona a entrada sem visto
+          </Link>
+          . Revisado pela última vez em dezembro de 2026.
+        </p>
+      </>
+    ),
+  },
   "digital-nomad-visa-guide": {
     title: "Vistos de nómada digital: como funcionam e como escolher uma base",
     excerpt:

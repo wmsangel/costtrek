@@ -2,6 +2,312 @@ import Link from "next/link";
 import type { GuideContent } from "@/content/guides";
 
 const de: Record<string, GuideContent> = {
+  "portugal-d7-d8-visa-guide": {
+    title:
+      "Portugal D7- und D8-Visum: Einkommensregeln, Unterlagen und ob die Lebenshaltungskosten passen",
+    excerpt:
+      "Portugal hat zwei Aufenthaltsvisa für Menschen, die nicht für einen portugiesischen Arbeitgeber arbeiten: das D7 (passives Einkommen) und das D8 (Remote-Arbeit). So unterscheiden sie sich, wie die Einkommensgrenze berechnet wird, was Sie einreichen müssen und wie Sie prüfen, ob Lissabon oder Porto zu Ihrem Budget passt.",
+    Body: ({ l }) => (
+      <>
+        <p>
+          Portugal gehört zu den meistgesuchten europäischen Standorten für
+          Menschen, die online arbeiten oder von Erspartem und Rente leben — und
+          die beiden relevanten Aufenthaltsvisa werden leicht verwechselt. Dieser
+          Leitfaden erklärt den Unterschied, wie die Einkommensgrenze wirklich
+          funktioniert (ohne eine Zahl, die nächstes Frühjahr schon veraltet ist),
+          was Sie einreichen müssen und wie Sie prüfen, ob die Lebenshaltungskosten
+          zu Ihrem Einkommen passen. Es sind allgemeine Informationen, keine
+          Rechtsberatung.
+        </p>
+
+        <h2>D7 oder D8: welches ist Ihres?</h2>
+        <ul>
+          <li>
+            <strong>D7 — passives Einkommen.</strong> Für Menschen, deren Geld
+            nicht aus einer Stelle in Portugal stammt: Rente, Mieteinnahmen,
+            Dividenden oder andere Kapitalerträge. Ein portugiesischer Arbeitgeber
+            ist nicht nötig. Beliebt bei Rentnern und Frühruheständlern.
+          </li>
+          <li>
+            <strong>D8 — Remote-Arbeit (das &quot;Digital-Nomad&quot;-Visum).</strong>{" "}
+            Für Menschen, die aus der Ferne für Arbeitgeber oder Kunden außerhalb
+            Portugals arbeiten, als Angestellte oder Freiberufler. Es beruht auf dem
+            Nachweis eines stabilen Gehalts oder unterzeichneter Verträge.
+          </li>
+        </ul>
+        <p>
+          Beide führen zu einem <strong>Aufenthaltstitel</strong> — der erste gilt
+          in der Regel etwa zwei Jahre und kann verlängert werden —, nicht zu einem
+          kurzen Besuch. Wenn Sie nur ein paar Wochen oder Monate als Besucher in
+          Portugal verbringen möchten, brauchen Sie keines von beiden; lesen Sie
+          dazu unseren Leitfaden zur{" "}
+          <Link href={`/${l}/guides/schengen-90-180-rule-explained`}>
+            Schengen-90/180-Regel
+          </Link>
+          .
+        </p>
+
+        <h2>Wie die Einkommensgrenze funktioniert</h2>
+        <p>
+          Keines der Visa ist an einen fest eingemeißelten Euro-Betrag gebunden.
+          Beide orientieren sich am <strong>nationalen Mindestlohn Portugals</strong>,
+          den die Regierung jedes Jahr anpasst — genau deshalb weichen
+          die Zahlen in Artikeln aus verschiedenen Jahren voneinander ab.
+        </p>
+        <ul>
+          <li>
+            <strong>D7:</strong> grob ein Mindestlohn pro Monat für den
+            Hauptantragsteller, zuzüglich eines Zusatzbetrags für jedes
+            mitreisende Familienmitglied.
+          </li>
+          <li>
+            <strong>D8:</strong> das Vierfache des Mindestlohns pro Monat, belegt
+            über die letzten Monate (Konsulate verlangen meist etwa drei).
+          </li>
+        </ul>
+        <p>
+          Bei einem Mindestlohn von 920 € im Monat 2026 ergibt diese Formel etwa
+          920 € für das D7 und etwa 3.680 € für das D8. Verstehen Sie das als{" "}
+          <em>Beispiel für die Formel</em>, nicht als Zahl, an der Sie Ihre Planung
+          ausrichten: Prüfen Sie den aktuellen Mindestlohn und die Fassung der
+          Regeln, die das Konsulat anwendet, bei dem Sie den Antrag stellen, denn
+          Konsulate unterscheiden sich bei den Erwartungen an Ersparnisse und bei
+          der Zahl der Monate, für die Sie Einkommen nachweisen müssen.
+        </p>
+
+        <h2>Was Sie in der Regel brauchen</h2>
+        <ul>
+          <li>Einen gültigen Reisepass und das Visumantragsformular.</li>
+          <li>
+            Einkommensnachweise — Rentenbescheide, Mietverträge, ein Schreiben des
+            Arbeitgebers oder Kundenverträge, dazu aktuelle Kontoauszüge.
+          </li>
+          <li>Eine portugiesische Steuernummer (NIF) und ein portugiesisches Bankkonto.</li>
+          <li>Nachweis einer Unterkunft — ein Mietvertrag oder Ähnliches.</li>
+          <li>Eine in Portugal gültige Krankenversicherung.</li>
+          <li>Ein Führungszeugnis aus Ihrem Heimatland.</li>
+          <li>Ein finanzielles Polster (Konsulate wollen meist eines sehen).</li>
+        </ul>
+        <p>
+          Ausländische Dokumente brauchen oft eine <strong>Apostille</strong> und
+          eine beglaubigte Übersetzung. Das dauert am längsten, beginnen Sie also
+          zuerst damit.
+        </p>
+
+        <h2>Der Ablauf in drei Schritten</h2>
+        <ul>
+          <li>
+            <strong>1. Visum beantragen</strong> beim portugiesischen Konsulat
+            (oder dessen Visazentrum) in Ihrem Wohnsitzland. Sie erhalten damit ein
+            Zeitfenster von einigen Monaten, um nach Portugal einzureisen.
+          </li>
+          <li>
+            <strong>2. Nach Portugal einreisen und Ihren Termin für den
+            Aufenthaltstitel buchen</strong> bei der AIMA, der Einwanderungsbehörde.
+          </li>
+          <li>
+            <strong>3. Verlängern</strong>, wenn der erste Titel ausläuft.
+            Langfristige Optionen wie der unbefristete Aufenthalt folgen später und
+            haben eigene Bedingungen.
+          </li>
+        </ul>
+
+        <h2>Steuern: Verlassen Sie sich nicht auf den alten Deal</h2>
+        <p>
+          Portugals bekannte Steuerregelung für &quot;nicht gewöhnlich
+          Ansässige&quot; ist für neue Antragsteller geschlossen und durch ein
+          engeres Modell für bestimmte Berufe ersetzt worden. Als Faustregel gilt:
+          Wer sich mehr als 183 Tage im Jahr dort aufhält, wird in Portugal
+          steuerlich ansässig und auf sein weltweites Einkommen besteuert. Sprechen
+          Sie vor dem Umzug mit einem Steuerberater. Die nationalen Sätze, die wir
+          erfassen, sehen Sie auf der{" "}
+          <Link href={`/${l}/country/portugal`}>Länderseite Portugal</Link>.
+        </p>
+
+        <h2>Passen die Lebenshaltungskosten?</h2>
+        <p>
+          Eine Einkommensgrenze für das Visum sagt Ihnen, was Portugal akzeptiert,
+          nicht, was Sie brauchen. Die Miete ist der größte Unterschied: Unsere
+          Schätzung für eine Einzimmerwohnung liegt bei etwa 1.300 $ im Monat in{" "}
+          <Link href={`/${l}/cost-of-living/lisbon-pt`}>Lissabon</Link> und bei
+          etwa 1.050 $ in{" "}
+          <Link href={`/${l}/cost-of-living/porto-pt`}>Porto</Link> (das sind
+          Schätzungen für eine Wohnung im Stadtzentrum, keine Angebote). Geben Sie
+          Ihr eigenes Einkommen in den Vergleich{" "}
+          <Link href={`/${l}/compare/lisbon-pt-vs-porto-pt`}>Lissabon vs. Porto</Link>{" "}
+          ein, um zu sehen, welches Gehalt Sie bräuchten, um Ihren Lebensstil zu
+          halten, und lesen Sie{" "}
+          <Link href={`/${l}/guides/salary-you-need-to-move-abroad`}>
+            wie viel Gehalt Sie für einen Umzug ins Ausland brauchen
+          </Link>{" "}
+          für die Methode.
+        </p>
+
+        <h2>Prüfen Sie die offiziellen Quellen</h2>
+        <p>
+          Anforderungen und Gebühren ändern sich, und die Folgen eines abgelehnten
+          Antrags sind real. Bestätigen Sie die aktuellen Regeln bei der{" "}
+          <a href="https://aima.gov.pt" target="_blank" rel="nofollow noopener">
+            AIMA
+          </a>{" "}
+          und beim portugiesischen Konsulat, das für Ihr Land zuständig ist, bevor
+          Sie Übersetzungen bezahlen oder Flüge buchen. Zuletzt geprüft im Dezember
+          2026.
+        </p>
+        <p>
+          Sie vergleichen andere Länder? Lesen Sie{" "}
+          <Link href={`/${l}/guides/digital-nomad-visas-explained`}>
+            Digital-Nomad-Visa erklärt
+          </Link>{" "}
+          und{" "}
+          <Link href={`/${l}/guides/visa-free-travel-explained`}>
+            wie die visumfreie Einreise funktioniert
+          </Link>
+          .
+        </p>
+      </>
+    ),
+  },
+  "schengen-90-180-rule-explained": {
+    title:
+      "Die Schengen-90/180-Regel: wie viele Tage Sie bleiben dürfen und wie Sie sie zählen",
+    excerpt:
+      "Visumfrei in Europa heißt nicht unbegrenzt. So funktioniert die 90-Tage-in-180-Regel, ein durchgerechnetes Beispiel für das Zählen der Tage, was das neue Ein-/Ausreisesystem ändert und was bei einem Überschreiten passiert.",
+    Body: ({ l }) => (
+      <>
+        <p>
+          &quot;Ich darf 90 Tage in Europa bleiben&quot; stimmt für Millionen
+          Reisende und überrascht trotzdem jedes Jahr Tausende — denn die Regel
+          gilt nicht für 90 Tage pro Reise, pro Land oder pro Kalenderhalbjahr.
+          Dieser Leitfaden zeigt genau, wie die Zählung funktioniert, mit einem
+          Beispiel zum Nachrechnen. Es sind allgemeine Informationen, keine
+          Rechtsberatung.
+        </p>
+
+        <h2>Die Regel in einem Satz</h2>
+        <p>
+          Wenn Sie für einen Kurzaufenthalt kein Visum brauchen, dürfen Sie sich
+          bis zu <strong>90 Tage in einem beliebigen rollierenden
+          180-Tage-Zeitraum</strong> im Schengen-Raum aufhalten. Der Raum zählt als
+          einer: Tage in Frankreich, Italien und Griechenland gehen in dieselbe
+          Summe ein, und der Wechsel ins nächste Land setzt nichts zurück.
+        </p>
+        <p>
+          Stand 2026 hat der Schengen-Raum 29 Länder — die meisten EU-Staaten plus
+          Island, Liechtenstein, Norwegen und die Schweiz. Irland und Zypern gehören
+          zur EU, aber <em>nicht</em> zu Schengen, und das Vereinigte Königreich
+          gehört zu keinem von beiden.
+        </p>
+
+        <h2>Es ist ein rollierendes Fenster, kein Kalender</h2>
+        <p>
+          Blicken Sie an jedem beliebigen Tag 180 Tage zurück (diesen Tag
+          eingeschlossen) und zählen Sie die Tage, die Sie im Raum verbracht haben.
+          Liegt die Summe über 90, überschreiten Sie die erlaubte Dauer. Ein- und
+          Ausreisetag zählen jeweils als volle Tage.
+        </p>
+        <p>
+          <strong>Durchgerechnetes Beispiel.</strong> Sie reisen am 1. März ein und
+          am 29. April aus: 60 Tage verbraucht. Am 15. Juni kommen Sie zurück. Wenn
+          Sie von da aus 180 Tage zurückblicken, liegen diese 60 Tage noch im
+          Fenster, Sie haben also noch 30 Tage — Sie müssen bis zum 14. Juli
+          ausreisen. Am 14. Juli enthält das Fenster 60 + 30 = 90 Tage, genau das
+          Limit. Ihre Tage im März und April fallen erst etwa sechs Monate nach
+          ihrem Verbrauch aus dem Fenster.
+        </p>
+
+        <h2>Für wen sie gilt</h2>
+        <ul>
+          <li>
+            <strong>Visumbefreite Reisende</strong> — zum Beispiel Staatsbürger der
+            USA, des Vereinigten Königreichs, Kanadas und Australiens sowie vieler
+            anderer Länder — dürfen ohne Visum bis zu 90/180 bleiben.
+          </li>
+          <li>
+            <strong>Personen mit einem Schengen-Kurzzeitvisum</strong> unterliegen
+            derselben 90/180-Höchstdauer.
+          </li>
+          <li>
+            <strong>Sie gilt nicht für langfristige Aufenthaltstitel.</strong> Ein
+            nationales Aufenthaltsvisum — etwa Portugals{" "}
+            <Link href={`/${l}/guides/portugal-d7-d8-visa-guide`}>D7 oder D8</Link> —
+            erlaubt Ihnen, in diesem Land zu leben; das ist ein anderer Weg als ein
+            Besuch.
+          </li>
+        </ul>
+
+        <h2>Neue Grenzsysteme: was sich ändert und was nicht</h2>
+        <p>
+          Das{" "}
+          <a
+            href="https://travel-europe.europa.eu/en/ees"
+            target="_blank"
+            rel="nofollow noopener"
+          >
+            Ein-/Ausreisesystem (EES)
+          </a>{" "}
+          der EU ersetzt Passstempel durch einen digitalen Eintrag und erfasst Ihre
+          Tage automatisch, und die Online-Reisegenehmigung{" "}
+          <a
+            href="https://travel-europe.europa.eu/en/etias"
+            target="_blank"
+            rel="nofollow noopener"
+          >
+            ETIAS
+          </a>{" "}
+          für visumfreie Besucher ist geplant. Beide ändern den Papierkram, nicht
+          die 90/180-Regel — und weil die Grenze nun genaue Daten erfasst, fällt
+          ein versehentliches Überschreiten leichter auf. Starttermine wurden schon
+          verschoben, prüfen Sie daher kurz vor der Reise die offizielle
+          EU-Reiseseite.
+        </p>
+
+        <h2>Was bei einem Überschreiten passiert</h2>
+        <p>
+          Je nach Land und Dauer des Überschreitens: eine Geldbuße, die
+          Abschiebung, ein Einreiseverbot, das Jahre dauern kann, und ein Vermerk,
+          der künftige Visumanträge erschwert. Es ist weit billiger, ein paar Tage
+          früher auszureisen.
+        </p>
+
+        <h2>Tipps zur Planung</h2>
+        <ul>
+          <li>
+            Führen Sie ein einfaches Protokoll Ihrer Ein- und Ausreisedaten und
+            prüfen Sie einen Plan vor der Buchung mit dem{" "}
+            <a
+              href="https://home-affairs.ec.europa.eu/policies/schengen/border-crossing/short-stay-visa-calculator_en"
+              target="_blank"
+              rel="nofollow noopener"
+            >
+              Kurzaufenthaltsrechner
+            </a>{" "}
+            der EU.
+          </li>
+          <li>
+            Zeit außerhalb von Schengen — zum Beispiel im Vereinigten Königreich, in
+            Irland, auf Zypern und in weiten Teilen des Balkans — zählt nicht zu den
+            90 Tagen, doch jedes dieser Länder hat seine eigene Höchstdauer.
+          </li>
+          <li>
+            Mehr als 90 Tage gewünscht? Schauen Sie sich ein Aufenthalts- oder{" "}
+            <Link href={`/${l}/guides/digital-nomad-visas-explained`}>
+              Digital-Nomad-Visum
+            </Link>{" "}
+            an, statt einen Touristenaufenthalt zu dehnen.
+          </li>
+        </ul>
+        <p>
+          Zu den anderen Einreiseformen — Visum bei Einreise, E-Visum und volles
+          Visum — lesen Sie{" "}
+          <Link href={`/${l}/guides/visa-free-travel-explained`}>
+            wie die visumfreie Einreise funktioniert
+          </Link>
+          . Zuletzt geprüft im Dezember 2026.
+        </p>
+      </>
+    ),
+  },
   "visa-free-travel-explained": {
     title:
       "Visumfreies Reisen, Visum bei Einreise und E-Visa: wie die Einreise wirklich funktioniert",

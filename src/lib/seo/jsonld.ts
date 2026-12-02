@@ -12,7 +12,7 @@ export function organizationJsonLd() {
     description:
       "Independent cost-of-living, tax and quality-of-life comparisons between cities and countries worldwide.",
     sameAs: ["https://github.com/wmsangel/costtrek"],
-    founder: { "@type": "Person", name: "Igor Zagorodnyi" },
+    founder: { "@type": "Person", name: "Igor Zagorodnyi", url: "https://izagorodnyi.dev" },
     contactPoint: {
       "@type": "ContactPoint",
       email: "info@costtrek.com",
