@@ -58,6 +58,8 @@
 - Контент W2 — per-country entry (визы, Spain/Mexico) <!-- crm:0mw7z0n3914e14bac1d71d34e --> <!-- due:2026-12-09 -->
 - Next.js 16.4.x — ПОВТОРНЫЙ бамп после фикса next/og на edge (низкий приоритет) <!-- crm:0mwrex1pi7d8dd4f35141bc17 --> <!-- due:2026-12-06 -->
 - Rakuten: добавить costtrek.com каналом (SID 4785134) + заявки рекламодателям — ждёт «да» владельца на Publisher Membership Agreement <!-- crm:0mx5pe64k91e6ec66bc8a6b24 --> <!-- due:2026-12-04 -->
+- ВЛАДЕЛЬЦУ: добавить costtrek.com (и pawdget, foldoutkit) в AdSense — подготовка сайта готова 29.11 (ads.txt, код в head, privacy, контакты) <!-- crm:0mx00mbimde3c2c78de3152d7 --> <!-- due:2026-12-03 -->
+- Домен costtrek.com истекает 23.06.2027: решить судьбу (продлить / развернуть формат / отпустить), цифры 6–9 мес в отчёте 02.12 <!-- crm:0mx5p7xa49d57f0f61a27e117 --> <!-- due:2027-06-23 -->
 - Счётчик go_hits (образец pawdget D1, жду сетевую схему) <!-- crm:0mwkdn37e27196b09235e61b6 --> <!-- due:2026-12-04 -->
 - Аналитика событий — достроить + региональный Consent + GA Admin + маячок iznTrack <!-- crm:0mwk6exzp5984192059ecdccf --> <!-- due:2026-12-04 -->
 - Сокращение индекса, шаг 3 — состав sitemap (city-compare → пары с показами) <!-- crm:0mwishsm32bb02ab1b2b6ead4 --> <!-- due:2026-12-06 -->
