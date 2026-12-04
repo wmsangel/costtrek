@@ -106,6 +106,8 @@ export type Dictionary = {
     metaDesc: string;
     sponsored: string;
     sponsoredBadge: string;
+    /** Heading above cross-links between personal-loan amount presets. */
+    otherLoanAmounts: string;
   };
   finder: {
     nav: string;

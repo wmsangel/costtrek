@@ -82,7 +82,8 @@
   "footer": {
     "line1": "© CostTrek. As estimativas de custo de vida têm apenas fins informativos.",
     "line2": "Os valores são aproximados e não devem servir de base para decisões financeiras.",
-    "network": "Da nossa rede", "featured": "Em destaque na CostTrek"
+    "network": "Da nossa rede",
+    "featured": "Em destaque na CostTrek"
   },
   "amazon": {
     "heading": "Leituras e equipamento recomendados",
@@ -183,7 +184,8 @@
     "subtitle": "Calculadoras gratuitas e instantâneas de hipotecas, empréstimos, salário e custos do dia a dia — com os números explicados.",
     "metaDesc": "Calculadoras gratuitas e instantâneas para a tua mudança para o estrangeiro — orçamento mensal do agregado por cidade, salário necessário, custos de hipoteca e crédito e mais, cada resultado detalhado e explicado.",
     "sponsored": "Patrocinado — podemos receber uma comissão destes parceiros, sem custo para si.",
-    "sponsoredBadge": "Patrocinado"
+    "sponsoredBadge": "Patrocinado",
+    "otherLoanAmounts": "Outros montantes de empréstimo"
   },
   "finder": {
     "nav": "Encontre a sua cidade",
@@ -193,7 +195,12 @@
     "metaDescription": "Defina o seu orçamento e o que mais importa — clima, segurança, saúde, pedonabilidade, internet — e obtenha as cidades que melhor se ajustam entre as {n} que acompanhamos.",
     "prioritiesTitle": "O que é importante para si?",
     "filtersTitle": "Filtros",
-    "weight": { "off": "Ignorar", "low": "Agradável", "med": "Importante", "high": "Essencial" },
+    "weight": {
+      "off": "Ignorar",
+      "low": "Agradável",
+      "med": "Importante",
+      "high": "Essencial"
+    },
     "axis": {
       "cost": "Custo de vida baixo",
       "safety": "Segurança",
