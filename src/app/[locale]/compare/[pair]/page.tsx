@@ -8,6 +8,7 @@ import CostCompareCalculator, {
 import MetricComparison from "@/components/MetricComparison";
 import CityFacts from "@/components/CityFacts";
 import PlanYourMove from "@/components/PlanYourMove";
+import ToolTrack from "@/components/ToolTrack";
 import RadarChart from "@/components/RadarChart";
 import {
   CATEGORY_ORDER,
@@ -261,6 +262,7 @@ export default async function ComparePage({
       </p>
 
       <div className="mt-6">
+        <ToolTrack tool="city-compare" used={false} />
         <CostCompareCalculator
           numberLocale={LOCALE_BCP47[l]}
           overallA={overallA}

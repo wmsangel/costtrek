@@ -75,7 +75,11 @@ export default function ClickTracker() {
           e.preventDefault();
           return;
         }
-        track("affiliate_click", affParams(go, go.dataset.go || "unknown"));
+        const gp = affParams(go, go.dataset.go || "unknown");
+        track("affiliate_click", gp, {
+          network: String(gp.platform ?? gp.item ?? "unknown"),
+          placement: String(gp.placement ?? "page"),
+        });
         return;
       }
 
@@ -94,9 +98,13 @@ export default function ClickTracker() {
       const params = affParams(a, hostSlug(href));
 
       if (rel.includes("sponsored")) {
-        track("affiliate_click", params);
+        track("affiliate_click", params, {
+          network: String(params.platform ?? params.item ?? "unknown"),
+          placement: String(params.placement ?? "page"),
+        });
       } else if (external) {
-        track("outbound_click", params);
+        // Beacon standard: the host only, never a full URL.
+        track("outbound_click", params, { host: hostSlug(href) });
       }
     };
 

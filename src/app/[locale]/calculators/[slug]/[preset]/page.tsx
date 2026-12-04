@@ -1,3 +1,4 @@
+import ToolTrack from "@/components/ToolTrack";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -297,7 +298,9 @@ export default async function CalculatorPresetPage({
         <p className="mt-3 text-lg text-[var(--muted)] leading-relaxed">{p.intro}</p>
       </header>
 
-      <div className="mt-8">{widget}</div>
+      <div className="mt-8">
+        <ToolTrack tool={slug}>{widget}</ToolTrack>
+      </div>
 
       <PresetTable slug={slug} init={p.init} />
 

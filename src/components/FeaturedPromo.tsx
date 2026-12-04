@@ -52,7 +52,7 @@ export default function FeaturedPromo({
         track("cta_click", {
           item: item.href.split("/").filter(Boolean).pop() ?? "featured",
           placement: "featured",
-        })
+        }, { placement: "featured" })
       }
       className="coral-band mt-6 flex items-center justify-between gap-4 rounded-2xl px-5 py-4 text-white transition hover:brightness-110"
     >

@@ -152,7 +152,7 @@ export default function CityFinder({
   useEffect(() => {
     if (!hydrated.current) return;
     const id = setTimeout(() => {
-      track("tool_used", { item: "find-your-city", action: "result", top: results[0]?.city.slug ?? "none", count: results.length, region });
+      track("tool_used", { item: "find-your-city", action: "result", top: results[0]?.city.slug ?? "none", count: results.length, region }, { tool: "find-your-city", action: "result" });
     }, 900);
     return () => clearTimeout(id);
   }, [results, region]);

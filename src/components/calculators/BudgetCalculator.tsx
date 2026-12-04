@@ -87,7 +87,7 @@ export default function BudgetCalculator({
   useEffect(() => {
     if (!hydrated.current || !city || !result) return;
     const id = setTimeout(() => {
-      track("tool_used", { item: "cost-of-living-budget-calculator", action: "calculate", city: city.slug });
+      track("tool_used", { item: "cost-of-living-budget-calculator", action: "calculate", city: city.slug }, { tool: "cost-of-living-budget-calculator", action: "calculate" });
     }, 900);
     return () => clearTimeout(id);
   }, [city, result, adults, children, lifestyle]);

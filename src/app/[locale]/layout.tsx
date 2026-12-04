@@ -20,6 +20,7 @@ import FeaturedPromo from "@/components/FeaturedPromo";
 import { buildFeatured } from "@/lib/featured";
 import Analytics from "@/components/Analytics";
 import ClickTracker from "@/components/ClickTracker";
+import NewYear from "@/components/NewYear";
 import JsonLd from "@/components/JsonLd";
 import {
   OG_LOCALE,
@@ -142,9 +143,21 @@ export default async function LocaleLayout({
             consent-gated so the reviewer bot sees it (required for review).
             EEA/UK ad-serving consent is handled by Google Funding Choices
             (configured in AdSense after approval). No ad slots yet. */}
+        {/* The publisher id MUST be the official "ca-pub-…" form: with a bare
+            "pub-…" Google's "code snippet" site check answered "could not verify
+            the site" (2026-12-03). ads.txt is the one place that keeps "pub-". */}
+        {/* Network beacon stub: queue iznTrack() calls made before b.js loads
+            (tool_opened fires at hydration, earlier than the script). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.iznTrack=window.iznTrack||function(){(window.iznTrackQ=window.iznTrackQ||[]).push(arguments)}",
+          }}
+        />
+        <meta name="google-adsense-account" content="ca-pub-5535516142831006" />
         <script
           async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=pub-5535516142831006"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5535516142831006"
           crossOrigin="anonymous"
         />
       </head>
@@ -156,7 +169,8 @@ export default async function LocaleLayout({
         />
         <JsonLd data={organizationJsonLd()} />
         <div className="h-1.5 bg-[var(--accent-2)]" />
-        <header className="border-b border-[var(--border)]">
+        <header className="relative border-b border-[var(--border)]">
+          <NewYear />
           <div className="mx-auto max-w-5xl px-4 h-16 flex items-center justify-between">
             <Link
               href={`/${locale}`}
@@ -262,6 +276,13 @@ export default async function LocaleLayout({
         <Analytics />
         <ClickTracker />
         {/* Cloudflare Web Analytics — маячок без кук и без согласия; сайт идёт мимо прокси, поэтому вставляется руками */}
+        {/* Network cookieless event beacon (b.izntools.com, NOT workers.dev: ad
+            blockers cut that). No consent gate: no cookies, no identifiers. */}
+        <Script
+          id="izn-beacon"
+          strategy="afterInteractive"
+          src="https://b.izntools.com/b.js"
+        />
         <Script
           id="cf-beacon"
           strategy="afterInteractive"

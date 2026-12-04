@@ -8,6 +8,7 @@ import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import JsonLd from "@/components/JsonLd";
 import Mountains from "@/components/Mountains";
 import Faq, { type FaqItem } from "@/components/Faq";
+import ToolTrack from "@/components/ToolTrack";
 import CityFinder, { type FinderStrings } from "@/components/CityFinder";
 import { buildFinderCities, finderContinents } from "@/lib/finder";
 import type { FinderAxis } from "@/lib/collections";
@@ -136,6 +137,7 @@ export default async function FindYourCityPage({
       </section>
 
       <div className="mt-8">
+        <ToolTrack tool="find-your-city" used={false} />
         <CityFinder cities={cities} regions={regions} regionLabels={regionLabels} t={t} />
       </div>
 

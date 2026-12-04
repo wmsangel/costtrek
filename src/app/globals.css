@@ -260,3 +260,27 @@ h1, h2, h3, .display {
     transition: none !important;
   }
 }
+
+/* New Year garland (header, 10 Dec – 10 Jan, see NewYear.tsx). Pure CSS: a row of
+   bulbs drawn with radial gradients, twinkling by opacity only. */
+.ny-garland {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 10px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 10px 5px, #e0492f 3px, transparent 3.5px),
+    radial-gradient(circle at 30px 5px, #f4c020 3px, transparent 3.5px),
+    radial-gradient(circle at 50px 5px, #0d7d70 3px, transparent 3.5px),
+    radial-gradient(circle at 70px 5px, #f4c020 3px, transparent 3.5px);
+  background-size: 80px 10px;
+  background-repeat: repeat-x;
+  animation: ny-twinkle 2.4s ease-in-out infinite;
+}
+@keyframes ny-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-garland { animation: none; }
+}
