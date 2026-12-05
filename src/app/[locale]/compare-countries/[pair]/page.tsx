@@ -356,7 +356,12 @@ export default async function CompareCountriesPage({
             {bName} <span aria-hidden="true">{flagEmoji(b.code)}</span>
           </h1>
           <p className="mt-3 font-semibold max-w-[52ch]">
-            {fill(dict.compareCountries.subtitle, { a: aName, b: bName })}
+            {fill(dict.compareCountries.subtitle, {
+              a: aName,
+              b: bName,
+              pct: `${Math.abs(diff)}%`,
+              word: diff < 0 ? dict.compare.cheaper : dict.compare.moreExpensive,
+            })}
           </p>
         </div>
       </section>
