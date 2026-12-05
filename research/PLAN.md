@@ -53,6 +53,10 @@
 Источник истины по срокам — izn.crm; здесь зеркало с метками для сверки план↔CRM.
 
 - Усиление (вс 06.12) — калькулятор кредита /calculators/loan-calculator/<сумма>: 5 формулировок на поз. 1–2, 0 кликов; es-дубль en-текста <!-- crm:0mx5oprov25d9ee9115a57c9f --> <!-- due:2026-12-06 -->
+- ВЫЛОЖИТЬ ПОСЛЕ «ДА» ВЛАДЕЛЬЦА: cursor/calc-preset-locales + fix/country-cover-placeholders ({pct} на 1500 страницах) + review/lib-tests-fixed (не cursor/lib-tests — ломает npm ci) <!-- crm:0mxa0mlomc047dd4664450a31 --> <!-- due:2026-12-06 -->
+- События по аудиту Cursor: приватность GA4 (city/top), tool vs item, country-compare, compare tool_used, OfferSlot, share/filter <!-- crm:0mxa0mmh95f355f003fb1b624 --> <!-- due:2026-12-09 -->
+- Доступность по аудиту Cursor: skip-link, cookie-диалог, таблица сравнения, контраст коралла, цели 44px <!-- crm:0mxa0mn5yc4effff3c130994b --> <!-- due:2026-12-13 -->
+- SEO по аудиту Cursor: длины title/description, ссылки city→не-индексируемые пары, reverse-ссылки в гайдах, BreadcrumbList <!-- crm:0mxa0mnwg31503eb7b6eb95d5 --> <!-- due:2026-12-20 -->
 - Фича F1 — «сколько зарабатывать в городе X при составе семьи» + экспорт <!-- crm:0mw7z0r79c446cec5c0875c1c --> <!-- due:2026-12-16 -->
 - Контент W2 — per-country entry (визы, Spain/Mexico) <!-- crm:0mw7z0n3914e14bac1d71d34e --> <!-- due:2026-12-09 -->
 - Next.js 16.4.x — ПОВТОРНЫЙ бамп после фикса next/og на edge (низкий приоритет) <!-- crm:0mwrex1pi7d8dd4f35141bc17 --> <!-- due:2026-12-06 -->
@@ -78,6 +82,8 @@
 Деплой — в том же ходе, проверка по коду возврата (Cloudflare сбоит).
 
 ## Сделано
+
+- **Сб 05.12 — разбор работы Cursor (волна 04.12).** Cursor сделал все 4 промта (по 1 коммиту от main, прямо в ~/Sites/worldtime). Аудиты (SEO, события/доступность) — только docs/, точные; **lib-tests**: 49 тестов, но Cursor переписал `package-lock.json` без wrangler (−83 пакета) → `npm ci` падает «Missing: wrangler@4.171.0 from lock file» (CI-деплой остановился бы) — доработана ветка `review/lib-tests-fixed` (lock на основе main + vitest, +90/−0, версии те же, npm ci 0, 49/49, tsc 0); **calc-preset-locales**: build 0, canonical не-en пресетов на en, hreflang 0, en-описание $313/$203/$156 = таблица, 10 из 10 прочих страниц идентичны проду; замечания — правка применена ко всем пресетам, de/fr/pt стали index,follow (было noindex). **Найден и исправлен дефект прода:** на обложке сравнения стран на 1500 страницах виден «{pct} {word}» (ветка `fix/country-cover-placeholders`, 0 плейсхолдеров после сборки). Превью: localhost:3101 (пресеты), localhost:3102 (обложки). Мерж и деплой — после «да» владельца. Замечания аудитов — задачи на 09.12, 13.12, 20.12.
 
 - **Пт 04.12 (вечер) — Rakuten: канал CostTrek (SID 4787263) создан владельцем, поданы 3 заявки** от канала: Sixt Car Rental (MID 36665, 0–8%), OneTravel.com (MID 35420, $0–35/действие), Fast Cover Travel Insurance (MID 53451, 8%) — все Pending (applied); Vivid Seats в Rakuten нет, Rent Cars (0,5%) не стоит, CheapOair уже у нас через Indoleads. Проверка статусов 11.12 (CRM 0mx8m72c4e). AdSense, кабинет: costtrek.com «Выполняется проверка», ads.txt «Разрешено».
 
