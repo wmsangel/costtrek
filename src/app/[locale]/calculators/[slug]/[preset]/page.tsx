@@ -2,7 +2,7 @@ import ToolTrack from "@/components/ToolTrack";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { defaultLocale, isLocale, locales, type Locale } from "@/lib/i18n/config";
+import { defaultLocale, isLocale, localeIndexable, locales, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { pageMetadata, SITE_NAME, SITE_URL, absUrl } from "@/lib/seo/site";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
@@ -42,7 +42,7 @@ export async function generateMetadata({
   const p = getPreset(slug, preset);
   if (!p) return {};
   // Presets are near-duplicate English templates across locales: point non-en
-  // canonical at the English copy and omit hreflang clusters (en too).
+  // canonical at the English copy (es only) and omit hreflang clusters (en too).
   const l = locale as Locale;
   return pageMetadata({
     locale: l,
@@ -51,7 +51,8 @@ export async function generateMetadata({
     description: p.description,
     ogImage: { title: p.h1, sub: SITE_NAME, tag: "Calculator" },
     noAlternates: true,
-    ...(l !== defaultLocale ? { canonicalLocale: defaultLocale } : {}),
+    // Only es points at en: de/fr/pt keep the site-wide noindex,follow (index policy).
+    ...(l !== defaultLocale && localeIndexable(l) ? { canonicalLocale: defaultLocale } : {}),
   });
 }
 
