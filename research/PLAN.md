@@ -49,11 +49,9 @@
    Cuenca(EC)/Skopje(MK) — Эквадор и Сев. Македония НЕ заведены в `countries.ts` (нет налогов/виз/эконом);
    «нет данных → не добавлять». `контент` · **→сам** (US — реальные данные; EC/MK — сперва завести страну)
 
-## CRM — активные задачи (синхронизировано 04.12.2026)
+## CRM — активные задачи (синхронизировано 06.12.2026)
 Источник истины по срокам — izn.crm; здесь зеркало с метками для сверки план↔CRM.
 
-- Усиление (вс 06.12) — калькулятор кредита /calculators/loan-calculator/<сумма>: 5 формулировок на поз. 1–2, 0 кликов; es-дубль en-текста <!-- crm:0mx5oprov25d9ee9115a57c9f --> <!-- due:2026-12-06 -->
-- ВЫЛОЖИТЬ ПОСЛЕ «ДА» ВЛАДЕЛЬЦА: cursor/calc-preset-locales + fix/country-cover-placeholders ({pct} на 1500 страницах) + review/lib-tests-fixed (не cursor/lib-tests — ломает npm ci) <!-- crm:0mxa0mlomc047dd4664450a31 --> <!-- due:2026-12-06 -->
 - События по аудиту Cursor: приватность GA4 (city/top), tool vs item, country-compare, compare tool_used, OfferSlot, share/filter <!-- crm:0mxa0mmh95f355f003fb1b624 --> <!-- due:2026-12-09 -->
 - Доступность по аудиту Cursor: skip-link, cookie-диалог, таблица сравнения, контраст коралла, цели 44px <!-- crm:0mxa0mn5yc4effff3c130994b --> <!-- due:2026-12-13 -->
 - SEO по аудиту Cursor: длины title/description, ссылки city→не-индексируемые пары, reverse-ссылки в гайдах, BreadcrumbList <!-- crm:0mxa0mnwg31503eb7b6eb95d5 --> <!-- due:2026-12-20 -->
@@ -82,6 +80,8 @@
 Деплой — в том же ходе, проверка по коду возврата (Cloudflare сбоит).
 
 ## Сделано
+
+- **Вс 06.12 — выкладка веток Cursor + исправление обложек (`ce3be58`, деплой success, прод ✓).** Слиты в отдельном worktree от main: пресеты калькулятора (es → canonical на en без hreflang, de/fr/pt остаются noindex,follow; en-заголовок «$10,000 Loan Monthly Payment: 3, 5 & 7 Years», описание $313/$203/$156 = таблица, +84 мес и ставки 5/15%, блок Other loan amounts), исправление `{pct} {word}` на обложке сравнения стран (1500 страниц → 0), 49 тестов vitest с lockfile, где остался `wrangler` (Cursor-вариант ломал `npm ci` в CI). Перед пушем: чистый `npm ci` 0, тесты 49/49, tsc 0, линт 12 старых, build 0; в CI Install dependencies success. Прод: обложки en/es/de/fr/pt без плейсхолдеров; `/es/calculators/loan-calculator/10000` canonical → `/en/…`, `/de/…` noindex; sitemap 1158. Папка ~/Sites/worldtime на main. Аудиты Cursor (docs/) на ветках, не слиты. **Цифры «до» (GSC 02–27.11): es/…/10000 — 7 показов, поз. 1.6, 0 кликов; сверка 20.12.**
 
 - **Сб 05.12 — разбор работы Cursor (волна 04.12).** Cursor сделал все 4 промта (по 1 коммиту от main, прямо в ~/Sites/worldtime). Аудиты (SEO, события/доступность) — только docs/, точные; **lib-tests**: 49 тестов, но Cursor переписал `package-lock.json` без wrangler (−83 пакета) → `npm ci` падает «Missing: wrangler@4.171.0 from lock file» (CI-деплой остановился бы) — доработана ветка `review/lib-tests-fixed` (lock на основе main + vitest, +90/−0, версии те же, npm ci 0, 49/49, tsc 0); **calc-preset-locales**: build 0, canonical не-en пресетов на en, hreflang 0, en-описание $313/$203/$156 = таблица, 10 из 10 прочих страниц идентичны проду; замечания — правка применена ко всем пресетам, de/fr/pt стали index,follow (было noindex). **Найден и исправлен дефект прода:** на обложке сравнения стран на 1500 страницах виден «{pct} {word}» (ветка `fix/country-cover-placeholders`, 0 плейсхолдеров после сборки). Превью: localhost:3101 (пресеты), localhost:3102 (обложки). Мерж и деплой — после «да» владельца. Замечания аудитов — задачи на 09.12, 13.12, 20.12.
 
