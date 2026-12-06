@@ -84,23 +84,43 @@ export function pageMetadata(opts: {
   ogImage?: { title: string; sub?: string; stat?: string; tag?: string };
   /** Keep the page out of the index (still followed) — for thin long-tail. */
   noindex?: boolean;
+  /**
+   * Point canonical at another locale's copy of the same path (e.g. non-en
+   * calculator presets → en). Defaults to `locale`. Do not combine with
+   * `noindex` — a canonical target should stay eligible for indexing.
+   */
+  canonicalLocale?: Locale;
+  /** Omit hreflang `languages` (near-duplicate presets that shouldn't cluster). */
+  noAlternates?: boolean;
   /** Article dates (ISO) — enrich the OpenGraph article card. */
   publishedTime?: string;
   modifiedTime?: string;
 }): Metadata {
   const { locale, title, description, path = "", ogType = "website" } = opts;
-  const url = absUrl(locale, path);
+  const canonicalLocale = opts.canonicalLocale ?? locale;
+  const url = absUrl(canonicalLocale, path);
   const image = ogImageUrl(opts.ogImage ?? { title, sub: SITE_NAME });
   // fr/de/pt are noindex,follow site-wide (index-reduction — see config.ts);
   // en/es keep the layout's index,follow unless the page itself opts out.
-  const noindex = opts.noindex || !localeIndexable(locale);
+  // When canonical points at another locale, explicitly allow indexing so we
+  // don't emit canonical + noindex together (and so we override the layout's
+  // locale-wide noindex for de/fr/pt).
+  const crossLocaleCanonical =
+    !!opts.canonicalLocale && opts.canonicalLocale !== locale;
+  const noindex = crossLocaleCanonical
+    ? false
+    : opts.noindex || !localeIndexable(locale);
   return {
     title,
     description,
-    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+    ...(crossLocaleCanonical
+      ? { robots: { index: true, follow: true } }
+      : noindex
+        ? { robots: { index: false, follow: true } }
+        : {}),
     alternates: {
       canonical: url,
-      languages: languageAlternates(path),
+      ...(opts.noAlternates ? {} : { languages: languageAlternates(path) }),
     },
     openGraph: {
       type: ogType,

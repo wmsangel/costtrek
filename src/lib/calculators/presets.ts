@@ -6,6 +6,8 @@
  * without competing for the head term.
  */
 
+import { monthlyPayment } from "./mortgage";
+
 export type CalcPreset = {
   calcSlug: string; // parent calculator slug
   preset: string; // URL segment
@@ -48,17 +50,25 @@ const CAR_PRESETS: CalcPreset[] = CAR_TERMS.map((months) => ({
   init: months,
 }));
 
-const LOAN_AMOUNTS = [5_000, 10_000, 15_000, 20_000, 25_000, 30_000, 40_000, 50_000];
+/** Personal-loan preset amounts — also used for "Other loan amounts" linking. */
+export const LOAN_AMOUNTS = [
+  5_000, 10_000, 15_000, 20_000, 25_000, 30_000, 40_000, 50_000,
+];
 
-const LOAN_PRESETS: CalcPreset[] = LOAN_AMOUNTS.map((amount) => ({
-  calcSlug: "loan-calculator",
-  preset: String(amount),
-  title: `${usd(amount)} Loan Payment — Monthly Cost by Rate & Term`,
-  h1: `${usd(amount)} loan payment`,
-  description: `See the monthly payment and total interest on a ${usd(amount)} personal loan across interest rates and 2-, 3-, 4- and 5-year terms.`,
-  intro: `What's the monthly payment on a ${usd(amount)} loan? It comes down to your interest rate (APR) and how long you take to repay. The calculator below is preset to ${usd(amount)}; adjust the rate and term, and the table shows the monthly payment at common APRs across popular terms.`,
-  init: amount,
-}));
+const LOAN_PRESETS: CalcPreset[] = LOAN_AMOUNTS.map((amount) => {
+  // Same amortization as the on-page table / LoanCalculator (`monthlyPayment`).
+  const pay = (years: number) =>
+    usd(Math.round(monthlyPayment(amount, 8, years)));
+  return {
+    calcSlug: "loan-calculator",
+    preset: String(amount),
+    title: `${usd(amount)} Loan Monthly Payment: 3, 5 & 7 Years`,
+    h1: `${usd(amount)} loan monthly payment`,
+    description: `A ${usd(amount)} loan costs about ${pay(3)} a month over 3 years, ${pay(5)} over 5 and ${pay(7)} over 7 at 8% APR; see rates from 5% to 15% and total interest.`,
+    intro: `What's the monthly payment on a ${usd(amount)} loan? At 8% APR it's about ${pay(3)} over 3 years, ${pay(5)} over 5 and ${pay(7)} over 7. The calculator below is preset to ${usd(amount)}; adjust the rate and term, and the table shows payments across common APRs and terms.`,
+    init: amount,
+  };
+});
 
 const SALARY_AMOUNTS = [50_000, 60_000, 75_000, 100_000, 125_000, 150_000, 200_000];
 

@@ -2,7 +2,7 @@ import ToolTrack from "@/components/ToolTrack";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isLocale, locales, type Locale } from "@/lib/i18n/config";
+import { defaultLocale, isLocale, localeIndexable, locales, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { pageMetadata, SITE_NAME, SITE_URL, absUrl } from "@/lib/seo/site";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
@@ -16,7 +16,7 @@ import SalaryCalculator from "@/components/calculators/SalaryCalculator";
 import ElectricityCalculator from "@/components/calculators/ElectricityCalculator";
 import { getCalculator } from "@/lib/calculators/registry";
 import { localizedCalc } from "@/lib/calculators/calc-i18n";
-import { CALC_PRESETS, getPreset } from "@/lib/calculators/presets";
+import { CALC_PRESETS, getPreset, LOAN_AMOUNTS } from "@/lib/calculators/presets";
 import { monthlyPayment } from "@/lib/calculators/mortgage";
 import { computeSalary } from "@/lib/calculators/salary";
 import { computeElectricity } from "@/lib/calculators/electricity";
@@ -41,12 +41,18 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
   const p = getPreset(slug, preset);
   if (!p) return {};
+  // Presets are near-duplicate English templates across locales: point non-en
+  // canonical at the English copy (es only) and omit hreflang clusters (en too).
+  const l = locale as Locale;
   return pageMetadata({
-    locale,
+    locale: l,
     path: `calculators/${slug}/${preset}`,
     title: p.title,
     description: p.description,
     ogImage: { title: p.h1, sub: SITE_NAME, tag: "Calculator" },
+    noAlternates: true,
+    // Only es points at en: de/fr/pt keep the site-wide noindex,follow (index policy).
+    ...(l !== defaultLocale && localeIndexable(l) ? { canonicalLocale: defaultLocale } : {}),
   });
 }
 
@@ -83,8 +89,8 @@ function PresetTable({ slug, init }: { slug: string; init: number }) {
     );
   }
   if (slug === "loan-calculator") {
-    const aprs = [6, 8, 10, 12];
-    const terms = [24, 36, 48, 60];
+    const aprs = [5, 6, 8, 10, 12, 15];
+    const terms = [24, 36, 48, 60, 84];
     return (
       <div className="mt-6 overflow-x-auto rounded-2xl border border-[var(--border)]">
         <table className="w-full text-sm tabular-nums">
@@ -303,6 +309,24 @@ export default async function CalculatorPresetPage({
       </div>
 
       <PresetTable slug={slug} init={p.init} />
+
+      {slug === "loan-calculator" && (
+        <section className="mt-8" aria-label={dict.calculators.otherLoanAmounts}>
+          <h2 className="mag-h2 text-xl mb-3">{dict.calculators.otherLoanAmounts}</h2>
+          <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            {LOAN_AMOUNTS.filter((a) => a !== p.init).map((amount) => (
+              <li key={amount}>
+                <Link
+                  href={`/${l}/calculators/loan-calculator/${amount}`}
+                  className="text-[var(--accent)] font-semibold hover:underline"
+                >
+                  {usd0(amount)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <OfferSlot heading={calc.offersHeading} offers={calc.offers} sponsored={dict.calculators.sponsored} badgeLabel={dict.calculators.sponsoredBadge} />
 

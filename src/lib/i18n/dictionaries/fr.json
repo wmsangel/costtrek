@@ -82,7 +82,8 @@
   "footer": {
     "line1": "© CostTrek. Les estimations du coût de la vie sont fournies à titre informatif uniquement.",
     "line2": "Les chiffres sont approximatifs et ne doivent pas servir de base à des décisions financières.",
-    "network": "De notre réseau", "featured": "À la une sur CostTrek"
+    "network": "De notre réseau",
+    "featured": "À la une sur CostTrek"
   },
   "amazon": {
     "heading": "Lectures et équipement recommandés",
@@ -183,7 +184,8 @@
     "subtitle": "Des calculateurs gratuits et instantanés pour prêts immobiliers, crédits, salaire et coûts du quotidien — chiffres expliqués.",
     "metaDesc": "Des calculateurs gratuits et instantanés pour votre expatriation — budget mensuel d'un foyer par ville, salaire nécessaire, coûts de prêt immobilier et de crédit et plus, chaque résultat détaillé et expliqué.",
     "sponsored": "Sponsorisé — nous pouvons percevoir une commission de ces partenaires, sans coût pour vous.",
-    "sponsoredBadge": "Sponsorisé"
+    "sponsoredBadge": "Sponsorisé",
+    "otherLoanAmounts": "Autres montants de prêt"
   },
   "finder": {
     "nav": "Trouvez votre ville",
@@ -193,7 +195,12 @@
     "metaDescription": "Fixez votre budget et vos priorités — climat, sécurité, santé, marchabilité, internet — et découvrez les villes qui vous correspondent le mieux parmi les {n} que nous suivons.",
     "prioritiesTitle": "Qu'est-ce qui compte pour vous ?",
     "filtersTitle": "Filtres",
-    "weight": { "off": "Ignorer", "low": "Un plus", "med": "Important", "high": "Indispensable" },
+    "weight": {
+      "off": "Ignorer",
+      "low": "Un plus",
+      "med": "Important",
+      "high": "Indispensable"
+    },
     "axis": {
       "cost": "Coût de la vie faible",
       "safety": "Sécurité",
