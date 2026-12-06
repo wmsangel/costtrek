@@ -24,6 +24,7 @@ import { pageMetadata } from "@/lib/seo/site";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import JsonLd from "@/components/JsonLd";
 import Mountains from "@/components/Mountains";
+import Faq, { type FaqItem } from "@/components/Faq";
 import AmazonPicks from "@/components/AmazonPicks";
 import { buildAmazonPicks } from "@/lib/amazon";
 import { AMAZON_ENABLED } from "@/lib/flags";
@@ -33,6 +34,13 @@ import { getGuide, localizedGuide } from "@/content/guides";
 const COUNTRY_GUIDES: Record<string, string[]> = {
   PT: ["portugal-d7-d8-visa-guide", "schengen-90-180-rule-explained"],
 };
+// Every other country page links the three evergreen relocation guides, so the
+// country pages (the site's biggest source of impressions) feed the guides.
+const DEFAULT_GUIDES = [
+  "salary-you-need-to-move-abroad",
+  "cost-of-living-index-explained",
+  "digital-nomad-visas-explained",
+];
 
 export const dynamicParams = false;
 
@@ -150,6 +158,49 @@ export default async function CountryPage({
     (salary != null
       ? fill(dict.country.verdictSalary, { salary: salary.toLocaleString(nl) })
       : "");
+
+  const guideSlugs = COUNTRY_GUIDES[co.code] ?? DEFAULT_GUIDES;
+
+  // FAQ (+ FAQPage markup) answering the queries this page ranks for: how much
+  // it costs, whether it is cheaper than the US, what salary is needed. All
+  // figures come from the same data as the verdict paragraph above.
+  const salaryEq = Math.round((75000 * index) / 100 / 100) * 100;
+  const faqItems: FaqItem[] = [];
+  if (index > 0) {
+    if (avgRent != null && cities.length >= 2) {
+      faqItems.push({
+        q: fill(dict.faq.countryCostQ, { country: name }),
+        a: fill(dict.faq.countryCostA, {
+          country: name,
+          rent: avgRent.toLocaleString(nl),
+          n: cities.length,
+          cheap: localizedCityName(l, cities[0]),
+          expensive: localizedCityName(l, cities[cities.length - 1]),
+          index,
+          pct,
+          word,
+        }),
+      });
+    }
+    if (index !== 100) {
+      faqItems.push({
+        q: fill(dict.faq.countryCheaperQ, { country: name }),
+        a: fill(index < 100 ? dict.faq.countryCheaperYesA : dict.faq.countryCheaperNoA, {
+          country: name,
+          pct,
+          index,
+        }),
+      });
+    }
+    faqItems.push({
+      q: fill(dict.faq.countrySalaryQ, { country: name }),
+      a: fill(dict.faq.countrySalaryA, {
+        country: name,
+        eq: salaryEq.toLocaleString(nl),
+        index,
+      }),
+    });
+  }
 
   // Country facts strip (reuses dict.facts labels; language-neutral values).
   const facts: [string, string, string][] = [];
@@ -326,11 +377,11 @@ export default async function CountryPage({
         );
       })()}
 
-      {(COUNTRY_GUIDES[co.code] ?? []).length > 0 && (
+      {guideSlugs.length > 0 && (
         <section className="mt-12">
           <h2 className="mag-h2 mb-4">▸ {dict.guides.nav}</h2>
           <ul className="flex flex-col gap-2">
-            {(COUNTRY_GUIDES[co.code] ?? []).map((slug) => {
+            {guideSlugs.map((slug) => {
               const g = getGuide(slug);
               if (!g) return null;
               return (
@@ -347,6 +398,8 @@ export default async function CountryPage({
           </ul>
         </section>
       )}
+
+      <Faq title={dict.faq.title} items={faqItems} />
 
       {AMAZON_ENABLED && (
         <AmazonPicks

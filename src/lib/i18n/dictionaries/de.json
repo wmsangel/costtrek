@@ -410,7 +410,14 @@
     "cmpTaxLine": "{label}: {va} % in {a} vs. {vb} % in {b}",
     "taxLabelIncome": "Spitzensteuersatz (Einkommen)",
     "taxLabelVat": "Mehrwertsteuer",
-    "taxLabelSocial": "Sozialabgaben (Arbeitnehmer)"
+    "taxLabelSocial": "Sozialabgaben (Arbeitnehmer)",
+    "countryCostQ": "Wie viel kostet das Leben in {country}?",
+    "countryCostA": "Eine Einzimmerwohnung in {country} kostet im Schnitt der {n} erfassten Städte etwa {rent} $ im Monat, von {cheap} (am günstigsten) bis {expensive} (am teuersten). Der Gesamtindex der Lebenshaltungskosten liegt bei {index} (USA = 100); die Preise sind also etwa {pct} % {word} als in einer typischen US-Stadt.",
+    "countryCheaperQ": "Ist {country} günstiger als die USA?",
+    "countryCheaperYesA": "Ja. {country} ist insgesamt etwa {pct} % günstiger als eine typische US-Stadt: Der Lebenshaltungskostenindex liegt bei {index} gegenüber 100 in den USA.",
+    "countryCheaperNoA": "Nein. {country} ist insgesamt etwa {pct} % teurer als eine typische US-Stadt: Der Lebenshaltungskostenindex liegt bei {index} gegenüber 100 in den USA.",
+    "countrySalaryQ": "Welches Gehalt braucht man, um in {country} zu leben?",
+    "countrySalaryA": "Um den Lebensstandard zu halten, den 75.000 $ in einer typischen US-Stadt ermöglichen, bräuchten Sie in {country} etwa {eq} $ pro Jahr (Lebenshaltungskostenindex {index}). Probieren Sie Ihren eigenen Betrag im Gehaltsrechner auf einer beliebigen Vergleichsseite."
   },
   "collections": {
     "homeTitle": "Beste Orte zum Leben",

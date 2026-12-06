@@ -392,6 +392,13 @@ export type Dictionary = {
     taxLabelIncome: string;
     taxLabelVat: string;
     taxLabelSocial: string;
+    countryCostQ: string; // {country}
+    countryCostA: string; // {country} {rent} {n} {cheap} {expensive} {index} {pct} {word}
+    countryCheaperQ: string; // {country}
+    countryCheaperYesA: string; // {country} {pct} {index}
+    countryCheaperNoA: string; // {country} {pct} {index}
+    countrySalaryQ: string; // {country}
+    countrySalaryA: string; // {country} {eq} {index}
   };
   collections: {
     homeTitle: string;

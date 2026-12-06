@@ -410,7 +410,14 @@
     "cmpTaxLine": "{label} : {va} % pour {a} contre {vb} % pour {b}",
     "taxLabelIncome": "Impôt sur le revenu (taux max.)",
     "taxLabelVat": "TVA",
-    "taxLabelSocial": "Cotisations sociales (salarié)"
+    "taxLabelSocial": "Cotisations sociales (salarié)",
+    "countryCostQ": "Combien coûte la vie en {country} ?",
+    "countryCostA": "Un appartement d’une chambre en {country} coûte en moyenne environ {rent} $ par mois sur les {n} villes que nous suivons, de {cheap} (la moins chère) à {expensive} (la plus chère). L’indice global du coût de la vie est de {index} (États-Unis = 100) : vivre y est donc environ {pct} % {word} que dans une ville américaine moyenne.",
+    "countryCheaperQ": "Le coût de la vie en {country} est-il plus bas qu’aux États-Unis ?",
+    "countryCheaperYesA": "Oui. En {country}, le coût de la vie est globalement inférieur d’environ {pct} % à celui d’une ville américaine moyenne : indice {index} contre 100 aux États-Unis.",
+    "countryCheaperNoA": "Non. En {country}, le coût de la vie est globalement supérieur d’environ {pct} % à celui d’une ville américaine moyenne : indice {index} contre 100 aux États-Unis.",
+    "countrySalaryQ": "Quel salaire faut-il pour vivre en {country} ?",
+    "countrySalaryA": "Pour conserver le niveau de vie que permettent 75 000 $ dans une ville américaine moyenne, il vous faudrait environ {eq} $ par an en {country} (indice du coût de la vie {index}). Essayez votre propre montant dans l’outil de salaire de n’importe quelle page de comparaison."
   },
   "collections": {
     "homeTitle": "Meilleurs endroits où vivre",

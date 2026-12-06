@@ -410,7 +410,14 @@
     "cmpTaxLine": "{label}: {va}% ({a}) contra {vb}% ({b})",
     "taxLabelIncome": "Imposto de renda máximo",
     "taxLabelVat": "IVA",
-    "taxLabelSocial": "Contribuição social (empregado)"
+    "taxLabelSocial": "Contribuição social (empregado)",
+    "countryCostQ": "Quanto custa viver em {country}?",
+    "countryCostA": "Um apartamento de um quarto em {country} custa cerca de {rent} $ por mês, em média, nas {n} cidades que acompanhamos, de {cheap} (a mais barata) a {expensive} (a mais cara). O índice geral de custo de vida é {index} (EUA = 100), portanto viver é cerca de {pct}% {word} que numa cidade americana média.",
+    "countryCheaperQ": "O custo de vida em {country} é menor que nos EUA?",
+    "countryCheaperYesA": "Sim. Em {country}, o custo de vida é, no geral, cerca de {pct}% menor que numa cidade americana média: índice {index} contra 100 nos EUA.",
+    "countryCheaperNoA": "Não. Em {country}, o custo de vida é, no geral, cerca de {pct}% maior que numa cidade americana média: índice {index} contra 100 nos EUA.",
+    "countrySalaryQ": "Que salário é preciso para viver em {country}?",
+    "countrySalaryA": "Para manter o padrão de vida que 75.000 $ dão numa cidade americana média, você precisaria de cerca de {eq} $ por ano em {country} (índice de custo de vida {index}). Experimente o seu próprio valor na ferramenta de salário de qualquer página de comparação."
   },
   "collections": {
     "homeTitle": "Melhores lugares para viver",

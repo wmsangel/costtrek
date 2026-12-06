@@ -404,7 +404,14 @@
     "cmpTaxLine": "{label}: {va}% in {a} vs {vb}% in {b}",
     "taxLabelIncome": "Top income tax",
     "taxLabelVat": "VAT / sales tax",
-    "taxLabelSocial": "Employee social security"
+    "taxLabelSocial": "Employee social security",
+    "countryCostQ": "How much does it cost to live in {country}?",
+    "countryCostA": "A one-bedroom apartment in {country} costs about ${rent} a month on average across the {n} cities we track, from {cheap} (cheapest) to {expensive} (priciest). The overall cost-of-living index is {index} (US = 100), so prices are about {pct}% {word} than in a typical US city.",
+    "countryCheaperQ": "Is {country} cheaper than the US?",
+    "countryCheaperYesA": "Yes. {country} is about {pct}% cheaper than a typical US city overall: its cost-of-living index is {index} versus 100 for the US.",
+    "countryCheaperNoA": "No. {country} is about {pct}% more expensive than a typical US city overall: its cost-of-living index is {index} versus 100 for the US.",
+    "countrySalaryQ": "What salary do you need to live in {country}?",
+    "countrySalaryA": "To keep the lifestyle that $75,000 buys in a typical US city, you would need roughly ${eq} a year in {country} (cost-of-living index {index}). Try your own figure in the salary tool on any comparison page."
   },
   "collections": {
     "homeTitle": "Best places to live",
