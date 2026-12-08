@@ -180,8 +180,8 @@ export default async function CalculatorPage({
 
       <p className="mt-10 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-sm text-[var(--muted)]">
         {SITE_NAME} provides general information, not financial advice. Results are
-        estimates based on the figures you enter; your actual rate, taxes and
-        insurance will vary. Confirm details with a qualified lender or advisor.
+        calculated from the figures you enter; your actual rate, taxes and
+        insurance will differ. Confirm details with a qualified lender or advisor.
       </p>
     </div>
   );

@@ -1,3 +1,4 @@
+import { contentIndexable } from "@/lib/seo/quality";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -35,7 +36,7 @@ export default async function CalculatorsIndex({
   if (!isLocale(locale)) notFound();
   const l = locale as Locale;
   const dict = await getDictionary(l);
-  const live = CALCULATORS.filter((c) => c.live).map((c) => localizedCalc(c, l));
+  const live = CALCULATORS.filter((c) => c.live && contentIndexable(`calculators/${c.slug}`)).map((c) => localizedCalc(c, l));
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">

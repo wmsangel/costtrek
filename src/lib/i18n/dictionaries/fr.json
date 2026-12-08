@@ -80,8 +80,8 @@
     "metaDescription": "Soutenez CostTrek avec un pourboire en crypto (USDT, SOL, ETH), ou aidez gratuitement en partageant le site, en lui mettant une étoile sur GitHub ou en faisant un lien vers nous."
   },
   "footer": {
-    "line1": "© CostTrek. Les estimations du coût de la vie sont fournies à titre informatif uniquement.",
-    "line2": "Les chiffres sont approximatifs et ne doivent pas servir de base à des décisions financières.",
+    "line1": "© CostTrek. Information générale, sans valeur de conseil financier, fiscal ou d’immigration.",
+    "line2": "Vérifiez tout point important auprès de la source officielle avant de décider.",
     "network": "De notre réseau",
     "featured": "À la une sur CostTrek"
   },
@@ -141,7 +141,7 @@
     "personasTitle": "Selon votre profil",
     "collectionsSub": "Des villes classées selon ce qui compte — coût, impôts, sécurité et plus.",
     "browseTitle": "Parcourir les villes",
-    "browseSub": "Choisissez une ville pour un détail complet du coût, des impôts et de la qualité de vie."
+    "browseSub": "Ouvrez la page d’une ville."
   },
   "continents": {
     "northAmerica": "Amérique du Nord",

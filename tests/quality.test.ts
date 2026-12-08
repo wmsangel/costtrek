@@ -5,16 +5,15 @@ import { pageMetadata } from "@/lib/seo/site";
 import { checkPage } from "../scripts/check-index.mjs";
 
 describe("contentIndexable", () => {
-  it("keeps verified US pages and drops estimate-based ones", () => {
-    expect(contentIndexable("cost-of-living/austin-tx")).toBe(true);
-    expect(contentIndexable("cost-of-living/munich-de")).toBe(false);
-    expect(contentIndexable("compare/austin-tx-vs-boston-ma")).toBe(true);
-    expect(contentIndexable("compare/austin-tx-vs-munich-de")).toBe(false);
-    expect(contentIndexable("compare-countries/italy-vs-spain")).toBe(false);
-    expect(contentIndexable("best/cheapest")).toBe(false);
-    expect(contentIndexable("calculators/loan-calculator")).toBe(true);
-    expect(contentIndexable("calculators/loan-calculator/10000")).toBe(false);
-    expect(contentIndexable("calculators/take-home-pay-calculator")).toBe(false);
+  it("allows only pages with no unsourced data", () => {
+    for (const p of ["", "contact", "privacy", "calculators", "calculators/loan-calculator"]) {
+      expect(contentIndexable(p), p).toBe(true);
+    }
+    for (const p of ["cost-of-living/austin-tx", "compare/austin-tx-vs-boston-ma", "country/spain", "countries",
+      "guides", "guides/x", "about", "methodology", "terms", "best/cheapest", "calculators/loan-calculator/10000",
+      "calculators/take-home-pay-calculator", "some-new-section"]) {
+      expect(contentIndexable(p), p).toBe(false);
+    }
   });
 
   it("sets noindex without hreflang on dropped pages", () => {
@@ -33,15 +32,17 @@ describe("contentIndexable", () => {
 });
 
 describe("build gate checkPage", () => {
-  it("rejects placeholder and TODO even in pending sections", () => {
-    expect(checkPage("compare", "<p>survey (placeholder)</p>")).toHaveLength(1);
-    expect(checkPage("guides", "<p>TODO: write</p>")).toHaveLength(1);
-    expect(checkPage("guides", "<p>todo el mundo</p>")).toHaveLength(0);
+  it("rejects stubs and estimate wording on any indexable page", () => {
+    expect(checkPage("home", "<p>survey (placeholder)</p>")).toHaveLength(1);
+    expect(checkPage("support", "<p>TODO: write</p>")).toHaveLength(1);
+    expect(checkPage("support", "<p>Coming soon</p>")).toHaveLength(1);
+    expect(checkPage("calculators", "<p>Our estimate</p>")).toHaveLength(1);
+    expect(checkPage("support", "<p>todo el mundo</p>")).toHaveLength(0);
   });
 
-  it("requires sources and bans estimate wording once a section is done", () => {
-    expect(checkPage("cost-of-living", "<p>Our estimate</p>", [])).toHaveLength(2);
-    expect(checkPage("cost-of-living", '<p data-sources="">BEA 2023</p>', [])).toHaveLength(0);
-    expect(checkPage("cost-of-living", "<script>estimate placeholder</script><p data-sources>x</p>", [])).toHaveLength(0);
+  it("requires a sources block on data pages", () => {
+    expect(checkPage("cost-of-living", "<p>BEA</p>")).toEqual(["no sources block"]);
+    expect(checkPage("cost-of-living", '<p data-sources="">BEA 2023</p>')).toHaveLength(0);
+    expect(checkPage("cost-of-living", "<script>estimate placeholder</script><p data-sources>x</p>")).toHaveLength(0);
   });
 });

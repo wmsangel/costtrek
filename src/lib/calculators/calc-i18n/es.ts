@@ -3,11 +3,11 @@ import type { CalcText } from "./index";
 const es: Record<string, CalcText> = {
   "mortgage-calculator": {
     title: "Calculadora de hipoteca",
-    excerpt: "Estima el pago mensual de tu hipoteca — capital, intereses, impuestos y seguro — y descubre qué parte del préstamo son intereses a lo largo de su vida.",
+    excerpt: "Calcula el pago mensual de tu hipoteca — capital, intereses, impuestos y seguro — y descubre qué parte del préstamo son intereses a lo largo de su vida.",
     intent: "Calcula el pago mensual de un préstamo hipotecario antes de solicitarlo.",
     intro: [
       "Esta calculadora de hipoteca muestra el coste mensual total de un préstamo para vivienda: capital e intereses, más el impuesto predial, el seguro de hogar y la HOA opcionales. Ajusta el precio, la entrada, el tipo de interés y el plazo para ver cómo cambia el pago al instante.",
-      "El cálculo es una amortización estándar a tipo fijo: exacto, no una estimación. Las únicas cifras que varían en el mundo real son el tipo que te ofrece un prestamista y tus impuestos y seguros locales, por lo que comparar varios prestamistas antes de fijar el tipo puede ahorrarte miles a lo largo de la vida del préstamo."
+      "El cálculo es una amortización estándar a tipo fijo: es aritmética exacta. Las únicas cifras que varían en el mundo real son el tipo que te ofrece un prestamista y tus impuestos y seguros locales, por lo que comparar varios prestamistas antes de fijar el tipo puede ahorrarte miles a lo largo de la vida del préstamo."
     ],
     notes: [
       "Una entrada mayor reduce tanto el importe del préstamo como, a menudo, el tipo de interés — y una entrada del 20 % o más suele evitar el seguro hipotecario privado (PMI).",
@@ -99,7 +99,7 @@ const es: Record<string, CalcText> = {
   },
   "car-loan-calculator": {
     title: "Calculadora de préstamos para coche",
-    excerpt: "Estima el pago mensual de tu coche incluyendo la entrada, la permuta y el impuesto sobre ventas — y el coste total de la financiación.",
+    excerpt: "Calcula el pago mensual de tu coche incluyendo la entrada, la permuta y el impuesto sobre ventas — y el coste total de la financiación.",
     intent: "Conoce el coste mensual real de un coche, impuestos e intereses incluidos, antes de ir al concesionario.",
     intro: [
       "Esta calculadora de préstamos para coche muestra el pago mensual de un préstamo automotriz tras tu entrada y tu permuta, con el impuesto sobre ventas incorporado al importe financiado. Ajusta el precio, el plazo y la TAE para ver cómo cambian el pago y los intereses totales.",

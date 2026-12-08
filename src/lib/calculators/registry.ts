@@ -44,11 +44,11 @@ export const CALCULATORS: CalcMeta[] = [
     glyph: "🏠",
     title: "Mortgage Calculator",
     excerpt:
-      "Estimate your monthly mortgage payment — principal, interest, taxes and insurance — and see how much of the loan is interest over its life.",
+      "Calculate your monthly mortgage payment — principal, interest, taxes and insurance — and see how much of the loan is interest over its life.",
     intent: "Work out the monthly payment on a home loan before applying.",
     intro: [
       "This mortgage calculator shows the full monthly cost of a home loan: principal and interest, plus optional property tax, homeowners insurance and HOA. Adjust the price, down payment, interest rate and term to see the payment update instantly.",
-      "The math is a standard fixed-rate amortization — exact, not an estimate. The only figures that vary in the real world are the rate a lender offers you and your local taxes and insurance, which is why comparing a few lenders before you lock a rate can save thousands over the life of the loan.",
+      "The math is a standard fixed-rate amortization — exact arithmetic. The only figures that vary in the real world are the rate a lender offers you and your local taxes and insurance, which is why comparing a few lenders before you lock a rate can save thousands over the life of the loan.",
     ],
     notes: [
       "A larger down payment lowers both the loan amount and, often, the interest rate — and a down payment of 20% or more usually avoids private mortgage insurance (PMI).",
@@ -163,7 +163,7 @@ export const CALCULATORS: CalcMeta[] = [
     glyph: "🚗",
     title: "Car Loan Calculator",
     excerpt:
-      "Estimate your monthly car payment including down payment, trade-in and sales tax — and the total cost of financing.",
+      "Calculate your monthly car payment including down payment, trade-in and sales tax — and the total cost of financing.",
     intent: "Know the real monthly cost of a car, tax and interest included, before the dealership.",
     intro: [
       "This car loan calculator shows the monthly payment on an auto loan after your down payment and trade-in, with sales tax rolled into the amount financed. Adjust the price, term and APR to see how the payment and total interest change.",

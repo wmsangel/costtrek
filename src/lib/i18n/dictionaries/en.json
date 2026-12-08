@@ -80,8 +80,8 @@
     "metaDescription": "Support CostTrek with a crypto tip (USDT, SOL, ETH), or help for free by sharing the site, starring it on GitHub or linking to us."
   },
   "footer": {
-    "line1": "© CostTrek. Cost-of-living estimates for informational purposes only.",
-    "line2": "Figures are approximate and should not be relied on for financial decisions.",
+    "line1": "© CostTrek. Information only, not financial, tax or immigration advice.",
+    "line2": "Check anything important with the official source before you decide.",
     "network": "From our network", "featured": "Featured on CostTrek"
   },
   "amazon": {
@@ -140,7 +140,7 @@
     "personasTitle": "Best for your situation",
     "collectionsSub": "Cities ranked by what matters — cost, taxes, safety and more.",
     "browseTitle": "Browse cities",
-    "browseSub": "Pick any city for a full cost, tax and quality-of-life breakdown."
+    "browseSub": "Open any city page."
   },
   "continents": {
     "northAmerica": "North America",
@@ -180,7 +180,7 @@
   "calculators": {
     "nav": "Calculators",
     "title": "Financial calculators",
-    "subtitle": "Free, instant calculators for mortgages, loans, salary and everyday costs — with the numbers explained.",
+    "subtitle": "Free, instant calculators for mortgages, personal loans and car loans — with the numbers explained.",
     "metaDesc": "Free, instant calculators for your move abroad — work out a monthly household budget by city, the salary you need, mortgage and loan costs and more, with every result broken down and explained.",
     "sponsored": "Sponsored — we may earn a commission from these partners, at no cost to you.",
     "sponsoredBadge": "Sponsored",

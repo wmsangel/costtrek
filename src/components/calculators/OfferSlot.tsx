@@ -3,7 +3,7 @@ import type { Offer } from "@/lib/calculators/registry";
 /**
  * Renders the "Calculator -> intent -> offer" commercial block. Filled offers
  * are sponsored links (rel="sponsored nofollow"); unfilled slots (href === null)
- * render inert so there are never broken links on prod.
+ * are not rendered.
  */
 export default function OfferSlot({
   heading,
@@ -16,13 +16,15 @@ export default function OfferSlot({
   sponsored: string;
   badgeLabel?: string;
 }) {
-  if (offers.length === 0) return null;
+  // Only real partner links are shown: an unfilled slot is a stub, never rendered.
+  const filled = offers.filter((o) => o.href);
+  if (filled.length === 0) return null;
   return (
     <section className="mt-10" aria-label={heading}>
       <h2 className="mag-h2 text-xl mb-1.5">{heading}</h2>
       <p className="text-xs text-[var(--muted)] mb-4">{sponsored}</p>
       <div className="grid gap-4 sm:grid-cols-3">
-        {offers.map((o) => {
+        {filled.map((o) => {
           const inner = (
             <>
               {o.badge && (

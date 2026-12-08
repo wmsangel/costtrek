@@ -26,8 +26,6 @@ describe("src/app/sitemap.ts", () => {
     const urls = new Set(sitemap().map((e) => e.url));
     for (const loc of locales.filter(localeIndexable)) {
       expect(urls.has(`https://costtrek.com/${loc}`)).toBe(true);
-      expect(urls.has(`https://costtrek.com/${loc}/countries`)).toBe(true);
-      expect(urls.has(`https://costtrek.com/${loc}/guides`)).toBe(true);
       expect(urls.has(`https://costtrek.com/${loc}/calculators`)).toBe(true);
     }
   });

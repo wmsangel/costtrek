@@ -328,7 +328,6 @@ export default function CityProfileSections({
       {/* Relocation / referral links (profile slots + geo-scoped partners) */}
       {(() => {
           const profileLinks = profile?.referralLinks ?? [];
-          const reserved = profileLinks.filter((r) => !r.url);
           // Live cards: in-profile partners (with a url) + geo-scoped toolkit,
           // both normalised to a common {provider,url,note} shape.
           const liveAll: {
@@ -363,7 +362,7 @@ export default function CityProfileSections({
             seenProv.add(k);
             return true;
           });
-          if (live.length === 0 && reserved.length === 0) return null;
+          if (live.length === 0) return null;
           return (
             <section className="mt-10 coral-band p-6 sm:p-8">
               <h2 className="display text-2xl font-black">
@@ -417,27 +416,6 @@ export default function CityProfileSections({
                 </div>
               )}
 
-              {/* Reserved slots — wired up as partners are approved */}
-              {reserved.length > 0 && (
-                <div className="mt-5">
-                  <span className="mb-2 inline-block text-[10px] uppercase tracking-wider rounded-full bg-[#171310] text-[var(--mustard)] px-2 py-1 font-extrabold">
-                    {t.comingSoon}
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {reserved.map((r, i) => (
-                      <span
-                        key={i}
-                        className="flex items-center gap-1.5 rounded-full border border-white/40 bg-white/15 px-3 py-1.5 text-sm text-white"
-                      >
-                        <span className="opacity-80">
-                          {t.referralTypes[r.type] ?? r.type}
-                        </span>
-                        <span className="font-bold">{r.provider}</span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
             </section>
           );
         })()}

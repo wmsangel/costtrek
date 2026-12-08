@@ -80,8 +80,8 @@
     "metaDescription": "Apoya a CostTrek con una propina en cripto (USDT, SOL, ETH), o ayuda gratis compartiendo el sitio, dándole una estrella en GitHub o enlazándonos."
   },
   "footer": {
-    "line1": "© CostTrek. Las estimaciones del coste de vida tienen únicamente fines informativos.",
-    "line2": "Las cifras son aproximadas y no deben usarse como base para decisiones financieras.",
+    "line1": "© CostTrek. Información general, no es asesoramiento financiero, fiscal ni de inmigración.",
+    "line2": "Verifica lo importante en la fuente oficial antes de decidir.",
     "network": "De nuestra red",
     "featured": "Destacado en CostTrek"
   },
@@ -141,7 +141,7 @@
     "personasTitle": "Según tu situación",
     "collectionsSub": "Ciudades ordenadas por lo que importa — coste, impuestos, seguridad y más.",
     "browseTitle": "Explorar ciudades",
-    "browseSub": "Elige cualquier ciudad para un desglose completo de coste, impuestos y calidad de vida."
+    "browseSub": "Abre la página de cualquier ciudad."
   },
   "continents": {
     "northAmerica": "América del Norte",
@@ -181,7 +181,7 @@
   "calculators": {
     "nav": "Calculadoras",
     "title": "Calculadoras financieras",
-    "subtitle": "Calculadoras gratuitas e instantáneas de hipotecas, préstamos, salario y gastos cotidianos — con los números explicados.",
+    "subtitle": "Calculadoras gratuitas e instantáneas de hipoteca, préstamos personales y préstamos de coche, con las cifras explicadas.",
     "metaDesc": "Calculadoras gratuitas e instantáneas para tu mudanza al extranjero — presupuesto mensual del hogar por ciudad, salario necesario, costes de hipoteca y préstamos y más, cada resultado desglosado y explicado.",
     "sponsored": "Patrocinado — podemos recibir una comisión de estos socios, sin coste para ti.",
     "sponsoredBadge": "Patrocinado",

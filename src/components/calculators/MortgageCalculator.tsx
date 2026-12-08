@@ -151,7 +151,7 @@ export default function MortgageCalculator({
 
       {/* Result */}
       <div className="mt-6 rounded-2xl bg-[var(--accent)] text-[var(--accent-fg)] p-5 sm:p-6">
-        <p className="text-sm font-semibold opacity-90">Estimated monthly payment</p>
+        <p className="text-sm font-semibold opacity-90">Monthly payment</p>
         <p className="display text-4xl sm:text-5xl font-black tabular-nums mt-1">
           {money.format(result.monthlyTotal)}
         </p>

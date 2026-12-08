@@ -80,8 +80,8 @@
     "metaDescription": "Unterstütze CostTrek mit einem Krypto-Trinkgeld (USDT, SOL, ETH) oder hilf kostenlos, indem du die Seite teilst, sie auf GitHub mit einem Stern markierst oder uns verlinkst."
   },
   "footer": {
-    "line1": "© CostTrek. Schätzungen der Lebenshaltungskosten dienen nur zur Information.",
-    "line2": "Die Angaben sind Näherungswerte und sollten nicht als Grundlage für finanzielle Entscheidungen dienen.",
+    "line1": "© CostTrek. Nur zur Information, keine Finanz-, Steuer- oder Einwanderungsberatung.",
+    "line2": "Prüfe Wichtiges vor einer Entscheidung bei der offiziellen Quelle.",
     "network": "Aus unserem Netzwerk",
     "featured": "Empfohlen auf CostTrek"
   },
@@ -141,7 +141,7 @@
     "personasTitle": "Passend zu deiner Situation",
     "collectionsSub": "Städte sortiert nach dem, was zählt — Kosten, Steuern, Sicherheit und mehr.",
     "browseTitle": "Städte durchsuchen",
-    "browseSub": "Wähle eine Stadt für eine vollständige Aufschlüsselung von Kosten, Steuern und Lebensqualität."
+    "browseSub": "Öffne die Seite einer Stadt."
   },
   "continents": {
     "northAmerica": "Nordamerika",
@@ -181,7 +181,7 @@
   "calculators": {
     "nav": "Rechner",
     "title": "Finanzrechner",
-    "subtitle": "Kostenlose Sofort-Rechner für Hypotheken, Kredite, Gehalt und Alltagskosten – mit verständlich erklärten Zahlen.",
+    "subtitle": "Kostenlose Sofortrechner für Hypotheken, Privatkredite und Autokredite – mit erklärten Zahlen.",
     "metaDesc": "Kostenlose Sofort-Rechner für deinen Umzug ins Ausland — monatliches Haushaltsbudget nach Stadt, das nötige Gehalt, Hypotheken- und Kreditkosten und mehr, jedes Ergebnis aufgeschlüsselt und erklärt.",
     "sponsored": "Anzeige — wir erhalten ggf. eine Provision von diesen Partnern, ohne Mehrkosten für dich.",
     "sponsoredBadge": "Anzeige",
