@@ -46,12 +46,13 @@ export function absUrl(locale: Locale, path = ""): string {
 }
 
 /**
- * hreflang alternates for a path across all locales, plus x-default → default.
+ * hreflang alternates for a path across the indexable locales, plus x-default →
+ * default. noindex locales are left out: hreflang must not point at them.
  * `path` is the locale-less path, e.g. "compare/london-uk-vs-berlin-de".
  */
 export function languageAlternates(path = ""): Record<string, string> {
   const map: Record<string, string> = {};
-  for (const l of locales) map[l] = absUrl(l, path);
+  for (const l of locales) if (localeIndexable(l)) map[l] = absUrl(l, path);
   map["x-default"] = absUrl(defaultLocale, path);
   return map;
 }

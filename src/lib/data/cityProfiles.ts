@@ -5,7 +5,9 @@ import type { CityProfile } from "./schema";
 // deepen a city. Referral links are reserved slots (url empty) wired up later.
 
 const UPDATED = "2026-08-14";
-const SRC = [{ label: "Cost/quality survey (placeholder)" }];
+// City-level prices are CostTrek estimates with no citable feed, so no city source
+// is listed; the page shows only the real country-level sources.
+const SRC: { label: string }[] = [];
 
 export const CITY_PROFILES = {
   "istanbul-tr": {

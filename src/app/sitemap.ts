@@ -81,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const languages = languageAlternates(path);
     for (const locale of locales) {
       // Advertise only indexable locales (en/es). fr/de/pt are noindex,follow
-      // (index-reduction) — kept in each entry's hreflang alternates, but not
+      // (index-reduction) — left out of hreflang alternates and not
       // listed as their own sitemap URLs so we don't submit noindex pages.
       if (!localeIndexable(locale)) continue;
       entries.push({

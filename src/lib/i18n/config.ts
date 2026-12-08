@@ -9,7 +9,7 @@ export const defaultLocale: Locale = "en";
  * the domain never crossed the threshold where Google indexes the long tail. So
  * only **en + es** stay indexable (es is the one non-English locale with GSC
  * impressions). fr/de/pt still render and are still crawlable (robots
- * index:false, follow:true) with their hreflang kept, but are dropped from the
+ * index:false, follow:true), but are left out of hreflang and the
  * sitemap — removing ~15k URLs from competition. Widen as a locale proves demand.
  */
 export const INDEXABLE_LOCALES = new Set<Locale>(["en", "es"]);

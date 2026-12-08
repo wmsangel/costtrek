@@ -449,10 +449,14 @@ export default function CityProfileSections({
           <time dateTime={(profile?.meta ?? country?.meta)?.updatedAt}>
             {(profile?.meta ?? country?.meta)?.updatedAt}
           </time>{" "}
-          · {t.sources}:{" "}
-          {[...(profile?.meta?.sources ?? []), ...(country?.meta.sources ?? [])]
-            .map((s) => s.label)
-            .join(" · ")}
+          {[...(profile?.meta?.sources ?? []), ...(country?.meta.sources ?? [])].length > 0 && (
+            <>
+              · {t.sources}:{" "}
+              {[...(profile?.meta?.sources ?? []), ...(country?.meta.sources ?? [])]
+                .map((s) => s.label)
+                .join(" · ")}
+            </>
+          )}
         </p>
       )}
     </>
