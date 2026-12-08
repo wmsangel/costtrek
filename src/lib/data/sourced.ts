@@ -1,5 +1,6 @@
 /** Figures that carry a named source and a retrieval date — the only ones shown while sections are rebuilt. */
-import parities from "./sources/price-parities-2026-08.json";
+import bea from "./sources/bea-rpp.json";
+import census from "./sources/price-parities-2026-08.json";
 import { EUROSTAT_MIN_WAGE_EUR, getCountry, officialSource } from "./countries";
 import { LOCALE_BCP47, type Locale } from "@/lib/i18n/config";
 
@@ -19,15 +20,15 @@ const decimal = (locale: Locale, n: number) =>
   new Intl.NumberFormat(LOCALE_BCP47[locale], { maximumFractionDigits: 1 }).format(n);
 
 export function usCityFacts(locale: Locale, slug: string, city: string): SourcedFact[] {
-  const m = parities.usMetros.find((x) => x.citySlug === slug);
-  if (!m) return [];
+  const metro = (bea.cities as Record<string, { allItems: number }>)[slug];
+  if (!metro) return [];
   const t = L[locale];
-  const retrieved = "2026-08-18";
   const out: SourcedFact[] = [
-    { label: t.rpp.replace("{city}", city), value: decimal(locale, m.rppAllItems), source: `U.S. Bureau of Economic Analysis, Regional Price Parities ${m.rppYear}`, url: "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area", retrieved },
+    { label: t.rpp.replace("{city}", city), value: decimal(locale, metro.allItems), source: `U.S. Bureau of Economic Analysis, Regional Price Parities ${bea.year}`, url: bea.page, retrieved: bea.retrieved },
   ];
-  if (m.medianGrossRentUsd) {
-    out.push({ label: t.rent.replace("{city}", city), value: money(locale, m.medianGrossRentUsd, "USD"), source: `U.S. Census Bureau, American Community Survey ${m.rentYear}, table B25064`, url: "https://data.census.gov/table?q=B25064", retrieved });
+  const acs = census.usMetros.find((x) => x.citySlug === slug);
+  if (acs?.medianGrossRentUsd) {
+    out.push({ label: t.rent.replace("{city}", city), value: money(locale, acs.medianGrossRentUsd, "USD"), source: `U.S. Census Bureau, American Community Survey ${acs.rentYear}, table B25064`, url: "https://data.census.gov/table?q=B25064", retrieved: "2026-08-18" });
   }
   return out;
 }

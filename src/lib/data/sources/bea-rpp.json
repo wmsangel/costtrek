@@ -1,0 +1,228 @@
+{
+  "source": "U.S. Bureau of Economic Analysis, Regional Price Parities by metropolitan statistical area",
+  "url": "https://apps.bea.gov/regional/zip/MARPP.zip",
+  "page": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+  "released": "2026-02-19",
+  "retrieved": "2026-12-08",
+  "sha256": "5dbf2e6ac2af222cc9abc205586c9b480344d89392752eb689c3ec823a34c83e",
+  "year": 2024,
+  "base": "US = 100",
+  "cities": {
+    "new-york-ny": {
+      "cbsa": "35620",
+      "area": "New York-Newark-Jersey City, NY-NJ",
+      "allItems": 112.6,
+      "goods": 110.3,
+      "housing": 148.6,
+      "utilities": 127.0,
+      "otherServices": 105.8
+    },
+    "san-francisco-ca": {
+      "cbsa": "41860",
+      "area": "San Francisco-Oakland-Fremont, CA",
+      "allItems": 115.6,
+      "goods": 108.5,
+      "housing": 194.7,
+      "utilities": 172.6,
+      "otherServices": 106.2
+    },
+    "los-angeles-ca": {
+      "cbsa": "31080",
+      "area": "Los Angeles-Long Beach-Anaheim, CA",
+      "allItems": 113.6,
+      "goods": 106.6,
+      "housing": 170.4,
+      "utilities": 158.6,
+      "otherServices": 104.4
+    },
+    "san-diego-ca": {
+      "cbsa": "41740",
+      "area": "San Diego-Chula Vista-Carlsbad, CA",
+      "allItems": 111.9,
+      "goods": 108.0,
+      "housing": 179.3,
+      "utilities": 174.2,
+      "otherServices": 99.6
+    },
+    "seattle-wa": {
+      "cbsa": "42660",
+      "area": "Seattle-Tacoma-Bellevue, WA",
+      "allItems": 111.1,
+      "goods": 104.0,
+      "housing": 151.3,
+      "utilities": 92.8,
+      "otherServices": 106.8
+    },
+    "boston-ma": {
+      "cbsa": "14460",
+      "area": "Boston-Cambridge-Newton, MA-NH",
+      "allItems": 108.3,
+      "goods": 99.7,
+      "housing": 148.4,
+      "utilities": 148.8,
+      "otherServices": 103.6
+    },
+    "washington-dc": {
+      "cbsa": "47900",
+      "area": "Washington-Arlington-Alexandria, DC-VA-MD-WV",
+      "allItems": 108.9,
+      "goods": 104.8,
+      "housing": 151.1,
+      "utilities": 106.7,
+      "otherServices": 102.3
+    },
+    "chicago-il": {
+      "cbsa": "16980",
+      "area": "Chicago-Naperville-Elgin, IL-IN",
+      "allItems": 103.6,
+      "goods": 107.3,
+      "housing": 112.0,
+      "utilities": 83.6,
+      "otherServices": 100.5
+    },
+    "miami-fl": {
+      "cbsa": "33100",
+      "area": "Miami-Fort Lauderdale-West Palm Beach, FL",
+      "allItems": 114.2,
+      "goods": 103.6,
+      "housing": 155.6,
+      "utilities": 97.2,
+      "otherServices": 109.1
+    },
+    "austin-tx": {
+      "cbsa": "12420",
+      "area": "Austin-Round Rock-San Marcos, TX",
+      "allItems": 98.1,
+      "goods": 93.8,
+      "housing": 120.4,
+      "utilities": 82.0,
+      "otherServices": 96.2
+    },
+    "dallas-tx": {
+      "cbsa": "19100",
+      "area": "Dallas-Fort Worth-Arlington, TX",
+      "allItems": 103.1,
+      "goods": 102.8,
+      "housing": 117.9,
+      "utilities": 90.7,
+      "otherServices": 99.7
+    },
+    "houston-tx": {
+      "cbsa": "26420",
+      "area": "Houston-Pasadena-The Woodlands, TX",
+      "allItems": 98.6,
+      "goods": 100.6,
+      "housing": 104.5,
+      "utilities": 95.3,
+      "otherServices": 95.6
+    },
+    "denver-co": {
+      "cbsa": "19740",
+      "area": "Denver-Aurora-Centennial, CO",
+      "allItems": 105.8,
+      "goods": 101.0,
+      "housing": 146.9,
+      "utilities": 87.9,
+      "otherServices": 99.4
+    },
+    "phoenix-az": {
+      "cbsa": "38060",
+      "area": "Phoenix-Mesa-Chandler, AZ",
+      "allItems": 103.3,
+      "goods": 95.0,
+      "housing": 121.2,
+      "utilities": 93.3,
+      "otherServices": 104.0
+    },
+    "atlanta-ga": {
+      "cbsa": "12060",
+      "area": "Atlanta-Sandy Springs-Roswell, GA",
+      "allItems": 100.1,
+      "goods": 100.4,
+      "housing": 111.0,
+      "utilities": 96.2,
+      "otherServices": 96.7
+    },
+    "portland-or": {
+      "cbsa": "38900",
+      "area": "Portland-Vancouver-Hillsboro, OR-WA",
+      "allItems": 105.4,
+      "goods": 105.2,
+      "housing": 125.1,
+      "utilities": 107.0,
+      "otherServices": 100.1
+    },
+    "philadelphia-pa": {
+      "cbsa": "37980",
+      "area": "Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",
+      "allItems": 102.6,
+      "goods": 96.8,
+      "housing": 113.1,
+      "utilities": 114.4,
+      "otherServices": 103.1
+    },
+    "nashville-tn": {
+      "cbsa": "34980",
+      "area": "Nashville-Davidson--Murfreesboro--Franklin, TN",
+      "allItems": 96.3,
+      "goods": 96.2,
+      "housing": 104.6,
+      "utilities": 72.0,
+      "otherServices": 95.1
+    },
+    "minneapolis-mn": {
+      "cbsa": "33460",
+      "area": "Minneapolis-St. Paul-Bloomington, MN-WI",
+      "allItems": 104.8,
+      "goods": 103.1,
+      "housing": 111.8,
+      "utilities": 93.5,
+      "otherServices": 104.4
+    },
+    "charlotte-nc": {
+      "cbsa": "16740",
+      "area": "Charlotte-Concord-Gastonia, NC-SC",
+      "allItems": 97.3,
+      "goods": 96.6,
+      "housing": 97.6,
+      "utilities": 89.2,
+      "otherServices": 98.2
+    },
+    "las-vegas-nv": {
+      "cbsa": "29820",
+      "area": "Las Vegas-Henderson-North Las Vegas, NV",
+      "allItems": 100.2,
+      "goods": 96.3,
+      "housing": 115.5,
+      "utilities": 90.6,
+      "otherServices": 98.7
+    },
+    "detroit-mi": {
+      "cbsa": "19820",
+      "area": "Detroit-Warren-Dearborn, MI",
+      "allItems": 100.3,
+      "goods": 98.8,
+      "housing": 94.7,
+      "utilities": 107.0,
+      "otherServices": 102.6
+    },
+    "san-antonio-tx": {
+      "cbsa": "41700",
+      "area": "San Antonio-New Braunfels, TX",
+      "allItems": 94.7,
+      "goods": 93.8,
+      "housing": 94.6,
+      "utilities": 82.2,
+      "otherServices": 96.2
+    },
+    "columbus-oh": {
+      "cbsa": "18140",
+      "area": "Columbus, OH",
+      "allItems": 95.5,
+      "goods": 93.6,
+      "housing": 87.9,
+      "utilities": 95.5,
+      "otherServices": 98.9
+    }
+  }
+}
