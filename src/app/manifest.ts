@@ -3,10 +3,10 @@ import { SITE_NAME } from "@/lib/seo/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE_NAME} — cost of living, city vs city`,
+    name: `${SITE_NAME} — mortgage and loan calculators`,
     short_name: SITE_NAME,
     description:
-      "Compare the cost of living, taxes and quality of life between cities worldwide.",
+      "Free mortgage, personal loan and car loan calculators.",
     start_url: "/",
     display: "standalone",
     background_color: "#faf6ee",

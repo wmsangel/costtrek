@@ -1,3 +1,5 @@
+import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
+import { contentIndexable as sectionReady } from "@/lib/seo/quality";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -18,6 +20,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = await getDictionary(locale);
+  if (!sectionReady("about")) return updatingMetadata(locale, "about", dict.legal.about, "rest");
   return pageMetadata({
     locale,
     path: "about",
@@ -35,6 +38,16 @@ export default async function AboutPage({
   if (!isLocale(locale)) notFound();
   const l = locale as Locale;
   const dict = await getDictionary(l);
+
+  if (!sectionReady("about"))
+    return (
+      <SectionUpdating
+        locale={l}
+        title={dict.legal.about}
+        stage="rest"
+        note={<>CostTrek · Igor Zagorodnyi · <a href="mailto:info@costtrek.com" className="underline">info@costtrek.com</a></>}
+      />
+    );
 
   return (
     <LegalShell locale={l} dict={dict} title={dict.legal.about} updated={UPDATED}>

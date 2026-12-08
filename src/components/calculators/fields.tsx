@@ -1,5 +1,6 @@
 "use client";
 
+import { useLabels } from "./labels";
 import { useMemo } from "react";
 
 export const CURRENCIES: Record<string, { symbol: string; code: string }> = {
@@ -29,9 +30,10 @@ export function CurrencySelect({
   value: string;
   onChange: (c: string) => void;
 }) {
+  const t = useLabels();
   return (
     <label className="flex items-center gap-2 text-sm">
-      <span className="text-[var(--muted)]">Currency</span>
+      <span className="text-[var(--muted)]">{t("Currency")}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -174,10 +176,11 @@ export function CalcShell({
   onCurrency?: (c: string) => void;
   children: React.ReactNode;
 }) {
+  const t = useLabels();
   return (
     <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-7">
       <div className="flex items-center justify-between gap-4">
-        <h2 className="display text-lg font-bold tracking-tight">Your numbers</h2>
+        <h2 className="display text-lg font-bold tracking-tight">{t("Your numbers")}</h2>
         {currency && onCurrency && (
           <CurrencySelect value={currency} onChange={onCurrency} />
         )}

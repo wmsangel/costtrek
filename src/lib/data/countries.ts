@@ -1,7 +1,12 @@
 import type { Country, OfficialEconomyField } from "./schema";
 
-// Headline tax/visa/economy figures per country. Real-ish and roughly current,
-// but PLACEHOLDER-grade — verify against primary sources before launch.
+// Headline tax/visa/economy figures per country. State on 08.12.2026:
+// - sourced: life expectancy and inflation (World Bank), average wage (OECD),
+//   minimum wage (Eurostat) — these are the only figures visitors see
+//   (lib/data/sourced.ts);
+// - not checked against primary sources: taxes, visas, salaries and the other
+//   fields here — hidden; they return with rebuild stage 4 (03.01.2027) after
+//   being checked against official sources with a date.
 // Adding a country = add one entry keyed by ISO-2 code.
 
 const SRC = [
@@ -853,7 +858,7 @@ const EXTRA: Record<string, Extra> = {
 // (`ert_bil_eur_m`). Pulled 2026-09-24. Countries with no statutory minimum
 // (AT, IT, CH…) aren't in the Eurostat table and keep their inline value.
 const EUR_USD = 1.1593;
-const EUROSTAT_MIN_WAGE_EUR: Record<string, number> = {
+export const EUROSTAT_MIN_WAGE_EUR: Record<string, number> = {
   FR: 1867, DE: 2343, NL: 2338, IE: 2391, ES: 1425, PT: 1073, PL: 1119,
   CZ: 923, HU: 906, GR: 1073, EE: 946, TR: 621,
 };

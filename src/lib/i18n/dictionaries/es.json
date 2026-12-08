@@ -108,11 +108,11 @@
     "more": "Política de cookies"
   },
   "home": {
-    "eyebrow": "Coste de vida, ciudad contra ciudad",
-    "titlePre": "¿Pensando en mudarte? Descubre lo que tu salario realmente ",
-    "titleEmph": "vale",
-    "titlePost": " allí.",
-    "subtitle": "Compara el coste de vida entre ciudades de todo el mundo y averigua el salario que necesitarías para mantener tu nivel de vida tras una mudanza.",
+    "eyebrow": "Calculadoras gratuitas",
+    "titlePre": "Conoce la ",
+    "titleEmph": "cuota",
+    "titlePost": " antes de firmar.",
+    "subtitle": "Calculadoras de hipoteca, préstamo personal y préstamo de coche que usan tus propias cifras. Las comparaciones de ciudades y países se están rehaciendo con datos con fuente.",
     "tagline": "{n} ciudades · 5 idiomas",
     "stats": {
       "cities": "Ciudades",
@@ -140,8 +140,8 @@
     "ledBy": "encabeza {city}",
     "personasTitle": "Según tu situación",
     "collectionsSub": "Ciudades ordenadas por lo que importa — coste, impuestos, seguridad y más.",
-    "browseTitle": "Explorar ciudades",
-    "browseSub": "Abre la página de cualquier ciudad."
+    "browseTitle": "Ciudades de EE. UU.",
+    "browseSub": "Dos cifras con fuente por ciudad: el nivel de precios de la BEA y el alquiler mediano del Census."
   },
   "continents": {
     "northAmerica": "América del Norte",
@@ -602,9 +602,9 @@
     }
   },
   "meta": {
-    "homeTitle": "CostTrek — compara el coste de vida entre ciudades",
+    "homeTitle": "CostTrek — calculadoras de hipoteca, préstamo y coche",
     "titleTemplate": "%s · CostTrek",
-    "homeDescription": "Compara el coste de vida entre ciudades de todo el mundo y averigua el salario que necesitarías para mantener tu nivel de vida tras una mudanza.",
+    "homeDescription": "Calculadoras gratuitas de hipoteca, préstamo personal y préstamo de coche. Las comparaciones de ciudades y países se están rehaciendo con datos con fuente.",
     "compareTitle": "{a} vs {b}: comparación del coste de vida",
     "compareDescription": "{bName} es un {pct} {word} que {aName}. Compara el coste de vida completo — alquiler, comida, transporte e impuestos — y descubre el salario neto que necesitarías en {bName} para mantener tu nivel de vida de {aName}.",
     "cityTitle": "Coste de vida en {city}: alquiler, precios y sueldo necesario",

@@ -16,8 +16,6 @@ import ThemeToggle from "@/components/ThemeToggle";
 import CookieBanner from "@/components/CookieBanner";
 import FeedbackFab from "@/components/FeedbackFab";
 import TravelpayoutsScript from "@/components/TravelpayoutsScript";
-import FeaturedPromo from "@/components/FeaturedPromo";
-import { buildFeatured } from "@/lib/featured";
 import Analytics from "@/components/Analytics";
 import ClickTracker from "@/components/ClickTracker";
 import NewYear from "@/components/NewYear";
@@ -180,22 +178,10 @@ export default async function LocaleLayout({
             </Link>
             <div className="flex items-center gap-2">
               <Link
-                href={`/${locale}/find-your-city`}
-                className="hidden sm:inline text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] px-2"
-              >
-                {dict.finder.nav}
-              </Link>
-              <Link
                 href={`/${locale}/calculators`}
                 className="hidden sm:inline text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] px-2"
               >
                 {dict.calculators.nav}
-              </Link>
-              <Link
-                href={`/${locale}/guides`}
-                className="hidden sm:inline text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] px-2"
-              >
-                {dict.guides.nav}
               </Link>
               <ThemeToggle />
               <LanguageDropdown current={locale} />
@@ -210,20 +196,11 @@ export default async function LocaleLayout({
                 Cost<span className="gradient-text">Trek</span>
               </p>
               <nav className="flex flex-wrap gap-x-5 gap-y-2">
-                <Link href={`/${locale}/find-your-city`} className="hover:text-[var(--foreground)]">
-                  {dict.finder.nav}
-                </Link>
                 <Link href={`/${locale}/calculators`} className="hover:text-[var(--foreground)]">
                   {dict.calculators.nav}
                 </Link>
-                <Link href={`/${locale}/guides`} className="hover:text-[var(--foreground)]">
-                  {dict.guides.nav}
-                </Link>
                 <Link href={`/${locale}/about`} className="hover:text-[var(--foreground)]">
                   {dict.legal.about}
-                </Link>
-                <Link href={`/${locale}/methodology`} className="hover:text-[var(--foreground)]">
-                  {dict.legal.methodology}
                 </Link>
                 <Link href={`/${locale}/support`} className="hover:text-[var(--foreground)]">
                   {dict.support.nav}
@@ -242,10 +219,6 @@ export default async function LocaleLayout({
                 </Link>
               </nav>
             </div>
-            <FeaturedPromo
-              items={buildFeatured(locale as Locale, dict)}
-              heading={dict.footer.featured}
-            />
             <div className="mt-6 space-y-1">
               <p>{dict.footer.line1}</p>
               <p>{dict.footer.line2}</p>

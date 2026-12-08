@@ -1,3 +1,5 @@
+import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
+import { contentIndexable as sectionReady } from "@/lib/seo/quality";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -26,6 +28,7 @@ export async function generateMetadata({
   const guide = getGuide(slug);
   if (!guide) return {};
   const c = localizedGuide(guide, locale);
+  if (!sectionReady(`guides/${slug}`)) return updatingMetadata(locale, `guides/${slug}`, c.title, "rest");
   return pageMetadata({
     locale,
     path: `guides/${slug}`,
@@ -50,6 +53,8 @@ export default async function GuidePage({
   const dict = await getDictionary(l);
   const c = localizedGuide(guide, l);
   const { Body } = c;
+
+  if (!sectionReady(`guides/${slug}`)) return <SectionUpdating locale={l} title={c.title} stage="rest" />;
 
   const others = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 2);
 

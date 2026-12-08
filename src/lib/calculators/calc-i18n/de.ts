@@ -3,11 +3,11 @@ import type { CalcText } from "./index";
 const de: Record<string, CalcText> = {
   "mortgage-calculator": {
     title: "Hypothekenrechner",
-    excerpt: "Schätzen Sie Ihre monatliche Hypothekenrate — Tilgung, Zinsen, Steuern und Versicherung — und sehen Sie, wie viel des Kredits über die Laufzeit auf Zinsen entfällt.",
+    excerpt: "Berechnen Sie Ihre monatliche Hypothekenrate — Tilgung, Zinsen, Steuern und Versicherung — und sehen Sie, wie viel des Kredits über die Laufzeit auf Zinsen entfällt.",
     intent: "Berechnen Sie die monatliche Rate einer Baufinanzierung, bevor Sie einen Antrag stellen.",
     intro: [
       "Dieser Hypothekenrechner zeigt die vollen monatlichen Kosten einer Baufinanzierung: Tilgung und Zinsen sowie optional Grundsteuer, Wohngebäudeversicherung und HOA-Gebühren. Passen Sie Kaufpreis, Anzahlung, Zinssatz und Laufzeit an und beobachten Sie, wie sich die Rate sofort aktualisiert.",
-      "Die Berechnung ist eine klassische Tilgung mit festem Zinssatz — exakt, keine Schätzung. Die einzigen Werte, die in der Praxis variieren, sind der Zinssatz, den ein Kreditgeber Ihnen bietet, sowie Ihre örtlichen Steuern und Versicherungen. Genau deshalb kann der Vergleich mehrerer Anbieter, bevor Sie einen Zinssatz festschreiben, über die Laufzeit des Kredits Tausende sparen."
+      "Die Berechnung ist eine klassische Tilgung mit festem Zinssatz — reine Arithmetik. Die einzigen Werte, die in der Praxis variieren, sind der Zinssatz, den ein Kreditgeber Ihnen bietet, sowie Ihre örtlichen Steuern und Versicherungen. Genau deshalb kann der Vergleich mehrerer Anbieter, bevor Sie einen Zinssatz festschreiben, über die Laufzeit des Kredits Tausende sparen."
     ],
     notes: [
       "Eine höhere Anzahlung senkt sowohl die Kreditsumme als auch oft den Zinssatz — und eine Anzahlung von 20 % oder mehr vermeidet in der Regel die private Hypothekenversicherung (PMI).",
@@ -99,7 +99,7 @@ const de: Record<string, CalcText> = {
   },
   "car-loan-calculator": {
     title: "Autokreditrechner",
-    excerpt: "Schätzen Sie Ihre monatliche Autorate inklusive Anzahlung, Inzahlungnahme und Umsatzsteuer — sowie die Gesamtkosten der Finanzierung.",
+    excerpt: "Berechnen Sie Ihre monatliche Autorate inklusive Anzahlung, Inzahlungnahme und Umsatzsteuer — sowie die Gesamtkosten der Finanzierung.",
     intent: "Kennen Sie die tatsächlichen monatlichen Kosten eines Autos, inklusive Steuer und Zinsen, bevor Sie zum Händler gehen.",
     intro: [
       "Dieser Autokreditrechner zeigt die monatliche Rate eines Autokredits nach Ihrer Anzahlung und Inzahlungnahme, wobei die Umsatzsteuer in den finanzierten Betrag eingerechnet wird. Passen Sie Preis, Laufzeit und effektiven Jahreszins an, um zu sehen, wie sich Rate und Gesamtzinsen ändern.",

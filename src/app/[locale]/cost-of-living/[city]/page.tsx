@@ -1,3 +1,6 @@
+import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
+import { contentIndexable as sectionReady } from "@/lib/seo/quality";
+import { usCityFacts } from "@/lib/data/sourced";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -54,6 +57,8 @@ export async function generateMetadata({
   if (!c) return {};
   const l = locale as Locale;
   const dict = await getDictionary(l);
+  if (!sectionReady(`cost-of-living/${c.slug}`))
+    return updatingMetadata(l, `cost-of-living/${c.slug}`, localizedCityLabel(l, c), c.countryCode === "US" ? "usCity" : "none");
   const index = Math.round(overallIndex(c));
   const path = `cost-of-living/${c.slug}`;
   const diff = index - 100;
@@ -87,6 +92,16 @@ export default async function CityPage({
   if (!c) notFound();
   const l = locale as Locale;
   const dict = await getDictionary(l);
+
+  if (!sectionReady(`cost-of-living/${c.slug}`))
+    return (
+      <SectionUpdating
+        locale={l}
+        title={localizedCityLabel(l, c)}
+        stage={c.countryCode === "US" ? "usCity" : "none"}
+        facts={usCityFacts(l, c.slug, localizedCityLabel(l, c))}
+      />
+    );
 
   const index = overallIndex(c);
   const roundedIndex = Math.round(index);

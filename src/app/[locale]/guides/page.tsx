@@ -1,3 +1,5 @@
+import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
+import { contentIndexable as sectionReady } from "@/lib/seo/quality";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -16,6 +18,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = await getDictionary(locale);
+  if (!sectionReady("guides")) return updatingMetadata(locale, "guides", dict.guides.nav, "rest");
   return pageMetadata({
     locale,
     path: "guides",
@@ -34,6 +37,8 @@ export default async function GuidesIndex({
   if (!isLocale(locale)) notFound();
   const l = locale as Locale;
   const dict = await getDictionary(l);
+
+  if (!sectionReady("guides")) return <SectionUpdating locale={l} title={dict.guides.nav} stage="rest" />;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">

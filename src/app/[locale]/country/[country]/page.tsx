@@ -1,3 +1,6 @@
+import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
+import { contentIndexable as sectionReady } from "@/lib/seo/quality";
+import { countryFacts } from "@/lib/data/sourced";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -73,6 +76,8 @@ export async function generateMetadata({
   const l = locale as Locale;
   const dict = await getDictionary(l);
   const name = cities[0] ? localizedCountry(l, cities[0]) : co.name;
+  if (!sectionReady(`country/${country}`))
+    return updatingMetadata(l, `country/${country}`, name, "countries");
   return pageMetadata({
     locale: l,
     path: `country/${country}`,
@@ -98,6 +103,9 @@ export default async function CountryPage({
   const cities = citiesOf(co.code);
   const name = cities[0] ? localizedCountry(l, cities[0]) : co.name;
   const nl = LOCALE_BCP47[l];
+
+  if (!sectionReady(`country/${country}`))
+    return <SectionUpdating locale={l} title={name} stage="countries" facts={countryFacts(l, co.code)} />;
 
   const taxes: [string, string, string?][] = [
     ["Income tax", `${co.taxes.incomeTax.topRate}%`, co.taxes.incomeTax.type],

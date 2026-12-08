@@ -10,7 +10,7 @@ export function organizationJsonLd() {
     url: SITE_URL,
     logo: `${SITE_URL}/icon`,
     description:
-      "Independent cost-of-living, tax and quality-of-life comparisons between cities and countries worldwide.",
+      "Independent project: financial calculators and sourced city and country reference figures.",
     sameAs: ["https://github.com/wmsangel/costtrek"],
     founder: { "@type": "Person", name: "Igor Zagorodnyi", url: "https://izagorodnyi.dev" },
     contactPoint: {

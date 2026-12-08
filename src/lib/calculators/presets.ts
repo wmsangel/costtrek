@@ -45,7 +45,7 @@ const CAR_PRESETS: CalcPreset[] = CAR_TERMS.map((months) => ({
   preset: `${months}-months`,
   title: `Car Loan Payment: ${months} Months (${months / 12}-Year Auto Loan)`,
   h1: `${months}-month car loan payment`,
-  description: `Estimate the monthly payment on a ${months}-month (${months / 12}-year) car loan by vehicle price and APR, including sales tax and trade-in.`,
+  description: `Calculate the monthly payment on a ${months}-month (${months / 12}-year) car loan by vehicle price and APR, including sales tax and trade-in.`,
   intro: `A ${months}-month car loan spreads the cost over ${months / 12} years — a lower monthly payment than a shorter term, but more total interest. The calculator below is preset to a ${months}-month term; adjust the price, APR and down payment, and the table shows the monthly payment across vehicle prices and rates at this term.`,
   init: months,
 }));

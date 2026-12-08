@@ -1,3 +1,6 @@
+import { calcDisclaimer } from "@/lib/calculators/disclaimer";
+import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
+import { contentIndexable as sectionReady } from "@/lib/seo/quality";
 import ToolTrack from "@/components/ToolTrack";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -44,6 +47,7 @@ export async function generateMetadata({
   // Presets are near-duplicate English templates across locales: point non-en
   // canonical at the English copy (es only) and omit hreflang clusters (en too).
   const l = locale as Locale;
+  if (!sectionReady(`calculators/${slug}`)) return updatingMetadata(l, `calculators/${slug}/${preset}`, p.h1, "rest");
   return pageMetadata({
     locale: l,
     path: `calculators/${slug}/${preset}`,
@@ -243,6 +247,8 @@ export default async function CalculatorPresetPage({
   const calc = localizedCalc(calcRaw, l);
   const dict = await getDictionary(l);
 
+  if (!sectionReady(`calculators/${slug}`)) return <SectionUpdating locale={l} title={p.h1} stage="rest" />;
+
   const widget =
     slug === "mortgage-calculator" ? (
       <MortgageCalculator initialPrice={p.init} />
@@ -344,9 +350,7 @@ export default async function CalculatorPresetPage({
       </p>
 
       <p className="mt-6 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-sm text-[var(--muted)]">
-        {SITE_NAME} provides general information, not financial advice. Results are
-        estimates based on the figures you enter; your actual rate, taxes and
-        insurance will vary.
+        {calcDisclaimer(l)}
       </p>
     </div>
   );

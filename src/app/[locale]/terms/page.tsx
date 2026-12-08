@@ -21,7 +21,7 @@ export async function generateMetadata({
     locale,
     path: "terms",
     title: dict.legal.terms,
-    description: `The terms for using ${SITE_NAME}, an independent cost-of-living comparison site. All figures are estimates for general guidance — not financial, tax or legal advice.`,
+    description: `The terms for using ${SITE_NAME}, an independent site with financial calculators and sourced reference figures — not financial, tax or legal advice.`,
   });
 }
 
@@ -46,10 +46,10 @@ export default async function TermsPage({
       </p>
       <h2>Informational use only</h2>
       <p>
-        All cost-of-living, tax and relocation figures are approximate estimates
-        provided for general information. They are not financial, tax, legal or
-        immigration advice. Verify anything important with an official source or a
-        qualified professional before making decisions.
+        Calculator results and any figures shown on the site are provided for
+        general information. They are not financial, tax, legal or immigration
+        advice. Verify anything important with an official source or a qualified
+        professional before making decisions.
       </p>
       <h2>No warranty</h2>
       <p>

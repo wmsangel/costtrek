@@ -7,7 +7,7 @@ import SupportPage from "@/components/SupportPage";
 
 const REPO_URL = "https://github.com/wmsangel/costtrek";
 const LINK_SNIPPET =
-  '<a href="https://costtrek.com/">CostTrek — compare the cost of living between cities</a>';
+  '<a href="https://costtrek.com/">CostTrek — mortgage and loan calculators</a>';
 
 export async function generateMetadata({
   params,

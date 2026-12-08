@@ -108,11 +108,11 @@
     "more": "Cookie-Richtlinie"
   },
   "home": {
-    "eyebrow": "Lebenshaltungskosten, Stadt gegen Stadt",
-    "titlePre": "Umzug geplant? Sieh, was dein Gehalt dort wirklich ",
-    "titleEmph": "wert",
-    "titlePost": " ist.",
-    "subtitle": "Vergleiche die Lebenshaltungskosten von Städten weltweit und finde heraus, welches Gehalt du brauchst, um nach einem Umzug deinen Lebensstandard zu halten.",
+    "eyebrow": "Kostenlose Rechner",
+    "titlePre": "Die Monats",
+    "titleEmph": "rate",
+    "titlePost": " vor der Unterschrift kennen.",
+    "subtitle": "Rechner für Hypothek, Privatkredit und Autokredit, die mit deinen eigenen Zahlen arbeiten. Städte- und Ländervergleiche werden auf belegten Daten neu aufgebaut.",
     "tagline": "{n} Städte · 5 Sprachen",
     "stats": {
       "cities": "Städte",
@@ -140,8 +140,8 @@
     "ledBy": "Spitzenreiter: {city}",
     "personasTitle": "Passend zu deiner Situation",
     "collectionsSub": "Städte sortiert nach dem, was zählt — Kosten, Steuern, Sicherheit und mehr.",
-    "browseTitle": "Städte durchsuchen",
-    "browseSub": "Öffne die Seite einer Stadt."
+    "browseTitle": "US-Städte",
+    "browseSub": "Zwei belegte Zahlen je Stadt: das Preisniveau der BEA und die Medianmiete des Census."
   },
   "continents": {
     "northAmerica": "Nordamerika",
@@ -602,9 +602,9 @@
     }
   },
   "meta": {
-    "homeTitle": "CostTrek — Lebenshaltungskosten von Städten vergleichen",
+    "homeTitle": "CostTrek — Rechner für Hypothek, Kredit und Autokredit",
     "titleTemplate": "%s · CostTrek",
-    "homeDescription": "Vergleiche die Lebenshaltungskosten von Städten weltweit und finde das Gehalt, das du brauchst, um nach einem Umzug deinen Lebensstandard zu halten.",
+    "homeDescription": "Kostenlose Rechner für Hypothek, Privatkredit und Autokredit. Städte- und Ländervergleiche werden auf belegten Daten neu aufgebaut.",
     "compareTitle": "{a} vs {b}: Vergleich der Lebenshaltungskosten",
     "compareDescription": "{bName} ist {pct} {word} als {aName}. Vergleiche die kompletten Lebenshaltungskosten — Miete, Essen, Transport und Steuern — und sieh, welches Nettogehalt du in {bName} bräuchtest, um deinen Lebensstandard aus {aName} zu halten.",
     "cityTitle": "Lebenshaltungskosten in {city}",

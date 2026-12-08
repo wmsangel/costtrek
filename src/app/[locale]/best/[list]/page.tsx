@@ -1,3 +1,5 @@
+import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
+import { contentIndexable as sectionReady } from "@/lib/seo/quality";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -65,6 +67,7 @@ export async function generateMetadata({
   const l = locale as Locale;
   const def = COLLECTIONS[list];
   const cd = dict.collections[def.dictKey];
+  if (!sectionReady(`best/${list}`)) return updatingMetadata(l, `best/${list}`, cd.title.replace(/ in$/, ""), "none");
   // Rich, data-driven meta description from the live ranking (top cities +
   // score + count) — fixes thin/short descriptions and matches "<metric> index"
   // style queries. Falls back to the static blurb if a hub is too sparse.
@@ -104,6 +107,8 @@ export default async function CollectionPage({
   const dict = await getDictionary(l);
   const def = COLLECTIONS[list];
   const cd = dict.collections[def.dictKey];
+  if (!sectionReady(`best/${list}`))
+    return <SectionUpdating locale={l} title={cd.title.replace(/ in$/, "")} stage="none" />;
   const rows = rankCities(list, 200); // full ranked list — richer hub + more links
   const nl = LOCALE_BCP47[l];
 

@@ -56,8 +56,8 @@ export default async function ContactPage({
       </p>
       <h2>About the site</h2>
       <p>
-        {SITE_NAME} is an independent, ad-supported project comparing the cost of
-        living, taxes and quality of life between cities and countries worldwide.
+        {SITE_NAME} is an independent, ad-supported project: financial
+        calculators and sourced reference figures.
       </p>
         </>
       ))}

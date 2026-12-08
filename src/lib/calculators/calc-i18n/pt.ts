@@ -7,7 +7,7 @@ const pt: Record<string, CalcText> = {
     intent: "Calcule a prestação mensal de um crédito habitação antes de pedir financiamento.",
     intro: [
       "Esta calculadora de crédito habitação mostra o custo mensal total de um empréstimo para habitação: capital e juros, mais imposto sobre o imóvel, seguro multirriscos e condomínio opcionais. Ajuste o preço, a entrada, a taxa de juro e o prazo para ver a prestação a atualizar-se instantaneamente.",
-      "O cálculo é uma amortização padrão de taxa fixa — exato, não uma estimativa. Os únicos valores que variam na prática são a taxa que o banco lhe oferece e os seus impostos e seguros locais, razão pela qual comparar alguns bancos antes de fixar uma taxa pode poupar milhares ao longo da vida do empréstimo.",
+      "O cálculo é uma amortização padrão de taxa fixa — aritmética exata. Os únicos valores que variam na prática são a taxa que o banco lhe oferece e os seus impostos e seguros locais, razão pela qual comparar alguns bancos antes de fixar uma taxa pode poupar milhares ao longo da vida do empréstimo.",
     ],
     notes: [
       "Uma entrada maior reduz tanto o montante do empréstimo como, muitas vezes, a taxa de juro — e uma entrada de 20% ou mais costuma evitar o seguro hipotecário privado (PMI).",

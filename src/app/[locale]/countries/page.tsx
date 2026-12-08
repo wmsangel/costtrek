@@ -1,3 +1,5 @@
+import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
+import { contentIndexable as sectionReady } from "@/lib/seo/quality";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -33,6 +35,8 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = await getDictionary(locale);
+  if (!sectionReady("countries"))
+    return updatingMetadata(locale, "countries", dict.countriesIndex.linkTitle, "countries");
   return pageMetadata({
     locale,
     path: "countries",
@@ -51,6 +55,9 @@ export default async function CountriesPage({
   if (!isLocale(locale)) notFound();
   const l = locale as Locale;
   const dict = await getDictionary(l);
+  if (!sectionReady("countries"))
+    return <SectionUpdating locale={l} title={dict.countriesIndex.linkTitle} stage="countries" />;
+
   const countries = countriesWithCities();
 
   const groups = CONTINENTS.map(({ name, key }) => ({

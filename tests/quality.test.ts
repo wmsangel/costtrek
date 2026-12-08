@@ -40,6 +40,11 @@ describe("build gate checkPage", () => {
     expect(checkPage("support", "<p>todo el mundo</p>")).toHaveLength(0);
   });
 
+  it("bans the same words on noindex pages but asks them for no sources block", () => {
+    expect(checkPage("best", "<p>estimaciones</p>", false)).toHaveLength(1);
+    expect(checkPage("compare", "<p>nothing here yet</p>", false)).toHaveLength(0);
+  });
+
   it("requires a sources block on data pages", () => {
     expect(checkPage("cost-of-living", "<p>BEA</p>")).toEqual(["no sources block"]);
     expect(checkPage("cost-of-living", '<p data-sources="">BEA 2023</p>')).toHaveLength(0);

@@ -108,11 +108,11 @@
     "more": "Politique de cookies"
   },
   "home": {
-    "eyebrow": "Coût de la vie, ville contre ville",
-    "titlePre": "Un déménagement en vue ? Découvrez ce que votre salaire y vaut ",
-    "titleEmph": "vraiment",
-    "titlePost": ".",
-    "subtitle": "Comparez le coût de la vie entre les villes du monde entier et trouvez le salaire dont vous auriez besoin pour conserver votre niveau de vie après un déménagement.",
+    "eyebrow": "Calculatrices gratuites",
+    "titlePre": "Connaissez la ",
+    "titleEmph": "mensualité",
+    "titlePost": " avant de signer.",
+    "subtitle": "Des calculatrices de prêt immobilier, prêt personnel et crédit auto qui utilisent vos propres chiffres. Les comparaisons de villes et de pays sont refaites sur des données sourcées.",
     "tagline": "{n} villes · 5 langues",
     "stats": {
       "cities": "Villes",
@@ -140,8 +140,8 @@
     "ledBy": "en tête : {city}",
     "personasTitle": "Selon votre profil",
     "collectionsSub": "Des villes classées selon ce qui compte — coût, impôts, sécurité et plus.",
-    "browseTitle": "Parcourir les villes",
-    "browseSub": "Ouvrez la page d’une ville."
+    "browseTitle": "Villes des États-Unis",
+    "browseSub": "Deux chiffres sourcés par ville : le niveau des prix du BEA et le loyer médian du Census."
   },
   "continents": {
     "northAmerica": "Amérique du Nord",
@@ -602,9 +602,9 @@
     }
   },
   "meta": {
-    "homeTitle": "CostTrek — comparez le coût de la vie entre les villes",
+    "homeTitle": "CostTrek — calculatrices de prêt immobilier, personnel et auto",
     "titleTemplate": "%s · CostTrek",
-    "homeDescription": "Comparez le coût de la vie entre les villes du monde entier et trouvez le salaire dont vous auriez besoin pour conserver votre niveau de vie après un déménagement.",
+    "homeDescription": "Calculatrices gratuites de prêt immobilier, prêt personnel et crédit auto. Les comparaisons de villes et de pays sont refaites sur des données sourcées.",
     "compareTitle": "{a} vs {b} : comparaison du coût de la vie",
     "compareDescription": "{bName} est {pct} {word} que {aName}. Comparez le coût de la vie complet — loyer, nourriture, transport et impôts — et voyez le salaire net qu’il vous faudrait à {bName} pour garder votre niveau de vie de {aName}.",
     "cityTitle": "Coût de la vie à {city}",

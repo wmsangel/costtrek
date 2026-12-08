@@ -1,3 +1,5 @@
+import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
+import { contentIndexable as sectionReady } from "@/lib/seo/quality";
 import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -120,6 +122,8 @@ export async function generateMetadata({
   const dict = await getDictionary(l);
   const aName = localizedCountryNameByCode(l, parsed.a.code, parsed.a.name);
   const bName = localizedCountryNameByCode(l, parsed.b.code, parsed.b.name);
+  if (!sectionReady(`compare-countries/${pair}`))
+    return updatingMetadata(l, `compare-countries/${pair}`, `${aName} / ${bName}`, "countries");
   const avgA = avgCostIndex(parsed.a.code);
   const avgB = avgCostIndex(parsed.b.code);
   const diff = avgA > 0 ? Math.round(((avgB - avgA) / avgA) * 100) : 0;
@@ -172,6 +176,9 @@ export default async function CompareCountriesPage({
   const nl = LOCALE_BCP47[l];
   const aName = localizedCountryNameByCode(l, a.code, a.name);
   const bName = localizedCountryNameByCode(l, b.code, b.name);
+
+  if (!sectionReady(`compare-countries/${pair}`))
+    return <SectionUpdating locale={l} title={`${aName} / ${bName}`} stage="countries" />;
 
   const groups = GROUPS.map((group) => {
     const rows = METRICS.filter((m) => m.group === group)

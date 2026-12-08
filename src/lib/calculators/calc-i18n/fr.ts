@@ -7,7 +7,7 @@ const fr: Record<string, CalcText> = {
     intent: "Calculez la mensualité d'un crédit immobilier avant de faire une demande.",
     intro: [
       "Ce calculateur de prêt immobilier affiche le coût mensuel complet d'un crédit immobilier : capital et intérêts, plus, en option, la taxe foncière, l'assurance habitation et les charges de copropriété (HOA). Ajustez le prix, l'apport, le taux d'intérêt et la durée pour voir la mensualité se mettre à jour instantanément.",
-      "Le calcul repose sur un amortissement standard à taux fixe — exact, et non une simple estimation. Les seuls chiffres qui varient dans la réalité sont le taux qu'un prêteur vous propose et vos taxes et assurances locales, c'est pourquoi comparer plusieurs prêteurs avant de bloquer un taux peut vous faire économiser des milliers de dollars sur toute la durée du prêt."
+      "Le calcul repose sur un amortissement standard à taux fixe — de l'arithmétique exacte. Les seuls chiffres qui varient dans la réalité sont le taux qu'un prêteur vous propose et vos taxes et assurances locales, c'est pourquoi comparer plusieurs prêteurs avant de bloquer un taux peut vous faire économiser des milliers de dollars sur toute la durée du prêt."
     ],
     notes: [
       "Un apport plus important réduit à la fois le montant emprunté et, souvent, le taux d'intérêt — et un apport de 20 % ou plus permet généralement d'éviter l'assurance hypothécaire privée (PMI).",

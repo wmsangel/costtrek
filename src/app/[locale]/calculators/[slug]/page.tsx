@@ -1,3 +1,6 @@
+import { calcDisclaimer } from "@/lib/calculators/disclaimer";
+import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
+import { contentIndexable as sectionReady } from "@/lib/seo/quality";
 import ToolTrack from "@/components/ToolTrack";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -66,6 +69,7 @@ export async function generateMetadata({
   const calcRaw = getCalculator(slug);
   if (!calcRaw) return {};
   const calc = localizedCalc(calcRaw, locale);
+  if (!sectionReady(`calculators/${slug}`)) return updatingMetadata(locale, `calculators/${slug}`, calc.title, "rest");
   return pageMetadata({
     locale,
     path: `calculators/${slug}`,
@@ -87,6 +91,8 @@ export default async function CalculatorPage({
   if (!calcRaw || !calcRaw.live) notFound();
   const calc = localizedCalc(calcRaw, l);
   const dict = await getDictionary(l);
+  if (!sectionReady(`calculators/${slug}`)) return <SectionUpdating locale={l} title={calc.title} stage="rest" />;
+
   const widget = widgetFor(slug, l);
 
   const softwareJsonLd = {
@@ -155,7 +161,8 @@ export default async function CalculatorPage({
 
       {(() => {
         const presets = CALC_PRESETS.filter((p) => p.calcSlug === slug);
-        if (presets.length === 0) return null;
+        // Preset pages exist in English only.
+        if (presets.length === 0 || l !== "en") return null;
         return (
           <section className="mt-10">
             <h2 className="mag-h2 text-xl mb-4">Popular</h2>
@@ -179,9 +186,7 @@ export default async function CalculatorPage({
       </div>
 
       <p className="mt-10 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-sm text-[var(--muted)]">
-        {SITE_NAME} provides general information, not financial advice. Results are
-        calculated from the figures you enter; your actual rate, taxes and
-        insurance will differ. Confirm details with a qualified lender or advisor.
+        {calcDisclaimer(l)}
       </p>
     </div>
   );

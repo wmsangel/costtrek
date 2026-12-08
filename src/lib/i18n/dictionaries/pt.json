@@ -108,11 +108,11 @@
     "more": "Política de cookies"
   },
   "home": {
-    "eyebrow": "Custo de vida, cidade contra cidade",
-    "titlePre": "A pensar em mudar-se? Veja quanto o seu salário realmente ",
-    "titleEmph": "vale",
-    "titlePost": " lá.",
-    "subtitle": "Compare o custo de vida entre cidades de todo o mundo e descubra o salário de que precisaria para manter o seu padrão de vida após uma mudança.",
+    "eyebrow": "Calculadoras gratuitas",
+    "titlePre": "Conheça a ",
+    "titleEmph": "prestação",
+    "titlePost": " antes de assinar.",
+    "subtitle": "Calculadoras de hipoteca, empréstimo pessoal e crédito automóvel que usam os seus próprios valores. As comparações de cidades e países estão a ser refeitas com dados com fonte.",
     "tagline": "{n} cidades · 5 idiomas",
     "stats": {
       "cities": "Cidades",
@@ -140,8 +140,8 @@
     "ledBy": "liderado por {city}",
     "personasTitle": "Para a sua situação",
     "collectionsSub": "Cidades ordenadas pelo que importa — custo, impostos, segurança e mais.",
-    "browseTitle": "Explorar cidades",
-    "browseSub": "Abra a página de qualquer cidade."
+    "browseTitle": "Cidades dos EUA",
+    "browseSub": "Dois números com fonte por cidade: o nível de preços do BEA e a renda mediana do Census."
   },
   "continents": {
     "northAmerica": "América do Norte",
@@ -602,9 +602,9 @@
     }
   },
   "meta": {
-    "homeTitle": "CostTrek — compare o custo de vida entre cidades",
+    "homeTitle": "CostTrek — calculadoras de hipoteca, empréstimo e carro",
     "titleTemplate": "%s · CostTrek",
-    "homeDescription": "Compare o custo de vida entre cidades de todo o mundo e descubra o salário de que precisaria para manter o seu padrão de vida após uma mudança.",
+    "homeDescription": "Calculadoras gratuitas de hipoteca, empréstimo pessoal e crédito automóvel. As comparações de cidades e países estão a ser refeitas com dados com fonte.",
     "compareTitle": "{a} vs {b}: comparação do custo de vida",
     "compareDescription": "{bName} é {pct} {word} que {aName}. Compare o custo de vida completo — renda, comida, transporte e impostos — e veja o salário líquido de que precisaria em {bName} para manter o seu padrão de vida de {aName}.",
     "cityTitle": "Custo de vida em {city}",

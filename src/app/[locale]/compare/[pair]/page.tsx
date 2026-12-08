@@ -1,3 +1,6 @@
+import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
+import { contentIndexable as sectionReady } from "@/lib/seo/quality";
+import { usCityFacts } from "@/lib/data/sourced";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -81,6 +84,8 @@ export async function generateMetadata({
   const l = locale as Locale;
   const dict = await getDictionary(l);
   const { a, b } = parsed;
+  if (!sectionReady(`compare/${a.slug}-vs-${b.slug}`))
+    return updatingMetadata(l, `compare/${a.slug}-vs-${b.slug}`, `${localizedCityLabel(l, a)} / ${localizedCityLabel(l, b)}`, a.countryCode === "US" && b.countryCode === "US" ? "usCompare" : "none");
   const path = `compare/${a.slug}-vs-${b.slug}`;
   const diff = Math.round(
     ((overallIndex(b) - overallIndex(a)) / overallIndex(a)) * 100,
@@ -126,6 +131,17 @@ export default async function ComparePage({
   // Reverse URL → 308 to the canonical (sorted) direction.
   if (a.slug > b.slug) permanentRedirect(`/${l}/compare/${b.slug}-vs-${a.slug}`);
   const dict = await getDictionary(l);
+
+  if (!sectionReady(`compare/${a.slug}-vs-${b.slug}`))
+    return (
+      <SectionUpdating
+        locale={l}
+        title={`${localizedCityLabel(l, a)} / ${localizedCityLabel(l, b)}`}
+        stage={a.countryCode === "US" && b.countryCode === "US" ? "usCompare" : "none"}
+        facts={[a, b].flatMap((c) => usCityFacts(l, c.slug, localizedCityLabel(l, c)))}
+        links={[a, b].map((c) => ({ href: `/${l}${cityPath(c)}`, label: localizedCityLabel(l, c) }))}
+      />
+    );
 
   const overallA = overallIndex(a);
   const overallB = overallIndex(b);

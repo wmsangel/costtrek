@@ -352,11 +352,11 @@ const de: Record<string, (p: { l: Locale }) => React.ReactNode> = {
       </p>
       <h2>Nur zu Informationszwecken</h2>
       <p>
-        Alle Angaben zu Lebenshaltungskosten, Steuern und Umzug sind ungefähre
-        Schätzwerte, die zur allgemeinen Information bereitgestellt werden. Sie
-        sind keine Finanz-, Steuer-, Rechts- oder Einwanderungsberatung.
-        Überprüfen Sie alles Wichtige bei einer offiziellen Quelle oder einer
-        qualifizierten Fachkraft, bevor Sie Entscheidungen treffen.
+        Rechnerergebnisse und die auf der Website gezeigten Zahlen dienen der
+        allgemeinen Information. Sie sind keine Finanz-, Steuer-, Rechts- oder
+        Einwanderungsberatung. Überprüfen Sie alles Wichtige bei einer
+        offiziellen Quelle oder einer qualifizierten Fachkraft, bevor Sie
+        Entscheidungen treffen.
       </p>
       <h2>Keine Gewährleistung</h2>
       <p>
@@ -441,9 +441,7 @@ const de: Record<string, (p: { l: Locale }) => React.ReactNode> = {
       </p>
       <h2>Über die Website</h2>
       <p>
-        CostTrek ist ein unabhängiges, werbefinanziertes Projekt, das
-        Lebenshaltungskosten, Steuern und Lebensqualität zwischen Städten und
-        Ländern weltweit vergleicht.
+        CostTrek ist ein unabhängiges, werbefinanziertes Projekt mit Finanzrechnern und belegten Referenzzahlen.
       </p>
     </>
   ),

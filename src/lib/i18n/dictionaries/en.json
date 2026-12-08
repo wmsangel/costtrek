@@ -107,11 +107,11 @@
     "more": "Cookie Policy"
   },
   "home": {
-    "eyebrow": "Cost of living, city vs city",
-    "titlePre": "Thinking of moving? See what your salary is really ",
-    "titleEmph": "worth",
-    "titlePost": " there.",
-    "subtitle": "Compare the cost of living between cities worldwide and find the salary you'd need to keep your standard of living after a move.",
+    "eyebrow": "Free calculators",
+    "titlePre": "Know the monthly ",
+    "titleEmph": "payment",
+    "titlePost": " before you sign.",
+    "subtitle": "Mortgage, personal loan and car loan calculators that work from your own figures. City and country comparisons are being rebuilt on sourced data.",
     "tagline": "{n} cities · 5 languages",
     "stats": {
       "cities": "Cities",
@@ -139,8 +139,8 @@
     "ledBy": "led by {city}",
     "personasTitle": "Best for your situation",
     "collectionsSub": "Cities ranked by what matters — cost, taxes, safety and more.",
-    "browseTitle": "Browse cities",
-    "browseSub": "Open any city page."
+    "browseTitle": "US cities",
+    "browseSub": "Two sourced figures per city: the BEA price level and the Census median rent."
   },
   "continents": {
     "northAmerica": "North America",
@@ -596,9 +596,9 @@
     }
   },
   "meta": {
-    "homeTitle": "CostTrek — compare the cost of living between cities",
+    "homeTitle": "CostTrek — mortgage, loan and car loan calculators",
     "titleTemplate": "%s · CostTrek",
-    "homeDescription": "Compare the cost of living between cities worldwide and find the salary you'd need to keep your standard of living after a move.",
+    "homeDescription": "Free mortgage, personal loan and car loan calculators. City and country comparisons are being rebuilt on sourced data.",
     "compareTitle": "{a} vs {b}: cost of living comparison",
     "compareDescription": "{bName} is {pct} {word} than {aName}. Compare the full cost of living — rent, food, transport and taxes — and see the net salary you’d need in {bName} to keep your {aName} standard of living.",
     "cityTitle": "Cost of living in {city}: rent, prices & salary needed",

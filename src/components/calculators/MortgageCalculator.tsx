@@ -1,5 +1,6 @@
 "use client";
 
+import { useLabels } from "./labels";
 import { useMemo, useState } from "react";
 import {
   computeMortgage,
@@ -76,6 +77,7 @@ export default function MortgageCalculator({
   initialPrice?: number;
 }) {
   const [currency, setCurrency] = useState("USD");
+  const t = useLabels();
   const [price, setPrice] = useState(initialPrice);
   const [down, setDown] = useState(Math.round(initialPrice * 0.2));
   const [rate, setRate] = useState(6.5);
@@ -116,9 +118,9 @@ export default function MortgageCalculator({
   return (
     <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-7">
       <div className="flex items-center justify-between gap-4">
-        <h2 className="display text-lg font-bold tracking-tight">Your numbers</h2>
+        <h2 className="display text-lg font-bold tracking-tight">{t("Your numbers")}</h2>
         <label className="flex items-center gap-2 text-sm">
-          <span className="text-[var(--muted)]">Currency</span>
+          <span className="text-[var(--muted)]">{t("Currency")}</span>
           <select
             value={currency}
             onChange={(e) => setCurrency(e.target.value)}
@@ -134,24 +136,24 @@ export default function MortgageCalculator({
       </div>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        <Field label="Home price" value={price} onChange={setPrice} prefix={symbol} step={1000} />
+        <Field label={t("Home price")} value={price} onChange={setPrice} prefix={symbol} step={1000} />
         <Field
-          label={`Down payment (${downPct}%)`}
+          label={`${t("Down payment")} (${downPct}%)`}
           value={down}
           onChange={setDown}
           prefix={symbol}
           step={1000}
         />
-        <Field label="Interest rate" value={rate} onChange={setRate} suffix="%" step={0.1} />
-        <Field label="Loan term" value={term} onChange={setTerm} suffix="yrs" step={1} />
-        <Field label="Property tax / yr" value={tax} onChange={setTax} prefix={symbol} step={100} />
-        <Field label="Home insurance / yr" value={insurance} onChange={setInsurance} prefix={symbol} step={100} />
-        <Field label="HOA / month" value={hoa} onChange={setHoa} prefix={symbol} step={10} />
+        <Field label={t("Interest rate")} value={rate} onChange={setRate} suffix="%" step={0.1} />
+        <Field label={t("Loan term")} value={term} onChange={setTerm} suffix={t("yrs")} step={1} />
+        <Field label={t("Property tax / yr")} value={tax} onChange={setTax} prefix={symbol} step={100} />
+        <Field label={t("Home insurance / yr")} value={insurance} onChange={setInsurance} prefix={symbol} step={100} />
+        <Field label={t("HOA / month")} value={hoa} onChange={setHoa} prefix={symbol} step={10} />
       </div>
 
       {/* Result */}
       <div className="mt-6 rounded-2xl bg-[var(--accent)] text-[var(--accent-fg)] p-5 sm:p-6">
-        <p className="text-sm font-semibold opacity-90">Monthly payment</p>
+        <p className="text-sm font-semibold opacity-90">{t("Monthly payment")}</p>
         <p className="display text-4xl sm:text-5xl font-black tabular-nums mt-1">
           {money.format(result.monthlyTotal)}
         </p>
@@ -159,19 +161,19 @@ export default function MortgageCalculator({
           <div className="h-full bg-black/45" style={{ width: `${piShare}%` }} />
         </div>
         <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
-          <Row label="Principal & interest" value={money.format(result.monthlyPrincipalInterest)} />
-          <Row label="Property tax" value={money.format(result.monthlyTax)} />
-          <Row label="Home insurance" value={money.format(result.monthlyInsurance)} />
-          <Row label="HOA" value={money.format(result.monthlyHoa)} />
+          <Row label={t("Principal & interest")} value={money.format(result.monthlyPrincipalInterest)} />
+          <Row label={t("Property tax")} value={money.format(result.monthlyTax)} />
+          <Row label={t("Home insurance")} value={money.format(result.monthlyInsurance)} />
+          <Row label={t("HOA")} value={money.format(result.monthlyHoa)} />
         </div>
       </div>
 
       {/* Totals */}
       <div className="mt-5 grid gap-3 sm:grid-cols-3">
-        <Stat label="Loan amount" value={money.format(result.loanAmount)} />
-        <Stat label="Total interest" value={money.format(result.totalInterest)} />
+        <Stat label={t("Loan amount")} value={money.format(result.loanAmount)} />
+        <Stat label={t("Total interest")} value={money.format(result.totalInterest)} />
         <Stat
-          label="Total of payments"
+          label={t("Total of payments")}
           value={money.format(result.totalOfPayments)}
         />
       </div>
@@ -180,16 +182,16 @@ export default function MortgageCalculator({
       {schedule.length > 0 && (
         <details className="mt-6 group">
           <summary className="cursor-pointer text-sm font-semibold text-[var(--accent)]">
-            Show yearly amortization
+            {t("Show yearly amortization")}
           </summary>
           <div className="mt-3 max-h-[320px] overflow-auto rounded-xl border border-[var(--border)]">
             <table className="w-full text-sm tabular-nums">
               <thead className="sticky top-0 bg-[var(--card)] text-left text-xs uppercase tracking-wider text-[var(--muted)]">
                 <tr>
-                  <th className="px-3 py-2 font-bold">Year</th>
-                  <th className="px-3 py-2 font-bold">Principal</th>
-                  <th className="px-3 py-2 font-bold">Interest</th>
-                  <th className="px-3 py-2 font-bold">Balance</th>
+                  <th className="px-3 py-2 font-bold">{t("Year")}</th>
+                  <th className="px-3 py-2 font-bold">{t("Principal")}</th>
+                  <th className="px-3 py-2 font-bold">{t("Interest")}</th>
+                  <th className="px-3 py-2 font-bold">{t("Balance")}</th>
                 </tr>
               </thead>
               <tbody>

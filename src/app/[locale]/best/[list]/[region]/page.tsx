@@ -1,3 +1,5 @@
+import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
+import { contentIndexable as sectionReady } from "@/lib/seo/quality";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -63,6 +65,8 @@ export async function generateMetadata({
   const def = COLLECTIONS[list];
   const cd = dict.collections[def.dictKey];
   const region_ = regionLabel(dict, region);
+  if (!sectionReady(`best/${list}/${region}`))
+    return updatingMetadata(l, `best/${list}/${region}`, regionTitle(dict, cd.title, region_), "none");
   const nl = LOCALE_BCP47[l];
   const ranked = rankCities(list, 200, region);
   const top = ranked.slice(0, 3).map((r) => localizedCityName(l, r.city));
@@ -102,6 +106,8 @@ export default async function RegionalCollectionPage({
   const def = COLLECTIONS[list];
   const cd = dict.collections[def.dictKey];
   const region_ = regionLabel(dict, region);
+  if (!sectionReady(`best/${list}/${region}`))
+    return <SectionUpdating locale={l} title={regionTitle(dict, cd.title, region_)} stage="none" />;
   const rows = rankCities(list, 200, region);
   if (rows.length === 0) notFound();
   const nl = LOCALE_BCP47[l];

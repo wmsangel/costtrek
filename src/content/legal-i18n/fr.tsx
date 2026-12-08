@@ -347,12 +347,11 @@ const fr: Record<string, (p: { l: Locale }) => React.ReactNode> = {
       </p>
       <h2>Usage informatif uniquement</h2>
       <p>
-        Tous les chiffres relatifs au coût de la vie, à la fiscalité et à la
-        relocalisation sont des estimations approximatives fournies à titre
-        d&apos;information générale. Ils ne constituent pas un conseil financier,
-        fiscal, juridique ou en matière d&apos;immigration. Vérifiez tout élément
-        important auprès d&apos;une source officielle ou d&apos;un professionnel
-        qualifié avant de prendre des décisions.
+        Les résultats des calculatrices et les chiffres affichés sur le site sont
+        fournis à titre d&apos;information générale. Ils ne constituent pas un
+        conseil financier, fiscal, juridique ou en matière d&apos;immigration.
+        Vérifiez tout élément important auprès d&apos;une source officielle ou
+        d&apos;un professionnel qualifié avant de prendre des décisions.
       </p>
       <h2>Aucune garantie</h2>
       <p>
@@ -435,9 +434,7 @@ const fr: Record<string, (p: { l: Locale }) => React.ReactNode> = {
       </p>
       <h2>À propos du site</h2>
       <p>
-        CostTrek est un projet indépendant financé par la publicité qui compare le
-        coût de la vie, la fiscalité et la qualité de vie entre les villes et les
-        pays du monde entier.
+        CostTrek est un projet indépendant financé par la publicité : calculatrices financières et chiffres de référence sourcés.
       </p>
     </>
   ),

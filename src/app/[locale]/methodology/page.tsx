@@ -1,3 +1,5 @@
+import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
+import { contentIndexable as sectionReady } from "@/lib/seo/quality";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -18,6 +20,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = await getDictionary(locale);
+  if (!sectionReady("methodology")) return updatingMetadata(locale, "methodology", dict.legal.methodology, "rest");
   return pageMetadata({
     locale,
     path: "methodology",
@@ -35,6 +38,8 @@ export default async function MethodologyPage({
   if (!isLocale(locale)) notFound();
   const l = locale as Locale;
   const dict = await getDictionary(l);
+
+  if (!sectionReady("methodology")) return <SectionUpdating locale={l} title={dict.legal.methodology} stage="rest" />;
 
   return (
     <LegalShell

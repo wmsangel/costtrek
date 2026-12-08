@@ -1,3 +1,5 @@
+import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
+import { contentIndexable as sectionReady } from "@/lib/seo/quality";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -31,6 +33,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = await getDictionary(locale as Locale);
+  if (!sectionReady("find-your-city")) return updatingMetadata(locale as Locale, "find-your-city", dict.finder.nav, "none");
   const n = buildFinderCities(locale as Locale).length;
   return pageMetadata({
     locale,
@@ -52,6 +55,8 @@ export default async function FindYourCityPage({
   const l = locale as Locale;
   const dict = await getDictionary(l);
   const f = dict.finder;
+
+  if (!sectionReady("find-your-city")) return <SectionUpdating locale={l} title={dict.finder.nav} stage="none" />;
 
   const cities = buildFinderCities(l);
   const regions = finderContinents(cities);

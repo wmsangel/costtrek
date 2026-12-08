@@ -345,11 +345,10 @@ const pt: Record<string, (p: { l: Locale }) => React.ReactNode> = {
       </p>
       <h2>Utilização apenas informativa</h2>
       <p>
-        Todos os valores de custo de vida, impostos e mudança de país são
-        estimativas aproximadas fornecidas para informação geral. Não constituem
-        aconselhamento financeiro, fiscal, jurídico ou de imigração. Confirme tudo
-        o que for importante junto de uma fonte oficial ou de um profissional
-        qualificado antes de tomar decisões.
+        Os resultados das calculadoras e os valores apresentados no site destinam-se
+        a informação geral. Não constituem aconselhamento financeiro, fiscal,
+        jurídico ou de imigração. Confirme tudo o que for importante junto de uma
+        fonte oficial ou de um profissional qualificado antes de tomar decisões.
       </p>
       <h2>Sem garantias</h2>
       <p>
@@ -432,9 +431,7 @@ const pt: Record<string, (p: { l: Locale }) => React.ReactNode> = {
       </p>
       <h2>Sobre o site</h2>
       <p>
-        A CostTrek é um projeto independente, financiado por publicidade, que
-        compara o custo de vida, os impostos e a qualidade de vida entre cidades e
-        países de todo o mundo.
+        A CostTrek é um projeto independente, financiado por publicidade: calculadoras financeiras e valores de referência com fonte.
       </p>
     </>
   ),
