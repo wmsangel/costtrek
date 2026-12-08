@@ -61,3 +61,13 @@
   нужны новые выгрузки — перед скачиванием спросить разрешение (файлы, источник, размер).
 - BEA планирует следующий релиз RPP на 10.12.2026.
 - Домен: решить до 23.06.2027 (задача 0mx5p7xa49, срок 01.06.2027).
+
+## Ежедневная рассылка Instagram-поста — выключена 08.12
+launchd `com.costtrek.social-daily` (бот в 08:07, `scripts/social/telegram-daily.mjs`) выгружен и отключён:
+Instagram и Pinterest на паузе для всей сети, кроме bilimjol (решение владельца 26.11). Файлы на месте.
+Включить обратно:
+
+```bash
+launchctl enable gui/$(id -u)/com.costtrek.social-daily
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.costtrek.social-daily.plist
+```
