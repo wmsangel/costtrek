@@ -29,7 +29,6 @@ describe("src/app/sitemap.ts", () => {
       expect(urls.has(`https://costtrek.com/${loc}/countries`)).toBe(true);
       expect(urls.has(`https://costtrek.com/${loc}/guides`)).toBe(true);
       expect(urls.has(`https://costtrek.com/${loc}/calculators`)).toBe(true);
-      expect(urls.has(`https://costtrek.com/${loc}/find-your-city`)).toBe(true);
     }
   });
 });

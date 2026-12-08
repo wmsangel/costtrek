@@ -1,3 +1,4 @@
+import { contentIndexable } from "@/lib/seo/quality";
 import type { Metadata } from "next";
 import {
   defaultLocale,
@@ -98,7 +99,9 @@ export function pageMetadata(opts: {
   modifiedTime?: string;
 }): Metadata {
   const { locale, title, description, path = "", ogType = "website" } = opts;
-  const canonicalLocale = opts.canonicalLocale ?? locale;
+  // Pages resting on our own estimates stay out of the index (see quality.ts).
+  const verified = contentIndexable(path);
+  const canonicalLocale = verified ? (opts.canonicalLocale ?? locale) : locale;
   const url = absUrl(canonicalLocale, path);
   const image = ogImageUrl(opts.ogImage ?? { title, sub: SITE_NAME });
   // fr/de/pt are noindex,follow site-wide (index-reduction — see config.ts);
@@ -106,11 +109,10 @@ export function pageMetadata(opts: {
   // When canonical points at another locale, explicitly allow indexing so we
   // don't emit canonical + noindex together (and so we override the layout's
   // locale-wide noindex for de/fr/pt).
-  const crossLocaleCanonical =
-    !!opts.canonicalLocale && opts.canonicalLocale !== locale;
+  const crossLocaleCanonical = canonicalLocale !== locale;
   const noindex = crossLocaleCanonical
     ? false
-    : opts.noindex || !localeIndexable(locale);
+    : opts.noindex || !verified || !localeIndexable(locale);
   return {
     title,
     description,
@@ -121,7 +123,7 @@ export function pageMetadata(opts: {
         : {}),
     alternates: {
       canonical: url,
-      ...(opts.noAlternates ? {} : { languages: languageAlternates(path) }),
+      ...(opts.noAlternates || !verified ? {} : { languages: languageAlternates(path) }),
     },
     openGraph: {
       type: ogType,

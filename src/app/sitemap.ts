@@ -7,6 +7,7 @@ import { GUIDES } from "@/content/guides";
 import { CALCULATORS } from "@/lib/calculators/registry";
 import { locales, localeIndexable } from "@/lib/i18n/config";
 import { absUrl, languageAlternates } from "@/lib/seo/site";
+import { contentIndexable } from "@/lib/seo/quality";
 import { cityPairInSitemap, countryPairInSitemap } from "@/lib/seo/indexable";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -78,6 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date().toISOString().slice(0, 10);
   const entries: MetadataRoute.Sitemap = [];
   for (const { path, priority } of paths) {
+    if (!contentIndexable(path)) continue; // unverified data is noindex — never advertise it
     const languages = languageAlternates(path);
     for (const locale of locales) {
       // Advertise only indexable locales (en/es). fr/de/pt are noindex,follow
