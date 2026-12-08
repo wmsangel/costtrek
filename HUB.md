@@ -1,6 +1,6 @@
 # CostTrek — хаб
 
-> ⛔ **Заморожен 08.12.2026 решением владельца. Новых задач не ставить.** [Разбор](research/RAZBOR-2026-12-08.md)
+> **Переделка с 08.12.2026** — [HANDOFF.md](HANDOFF.md) · [разбор](research/RAZBOR-2026-12-08.md)
 
 Витрина: https://claude.ai/artifact/KG1bhXaFN8PHcZfw5jK2cB
 Соцсети: https://claude.ai/artifact/FghuMMyJyHa33WouaVAQ4V

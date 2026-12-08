@@ -1,7 +1,6 @@
 # CostCompare
 
-> ⛔ **Проект заморожен 08.12.2026 решением владельца. Новых задач не ставить.**
-> Причины: [research/RAZBOR-2026-12-08.md](research/RAZBOR-2026-12-08.md). Сайт остаётся в проде.
+> **Переделка с 08.12.2026** — состояние и этапы: [HANDOFF.md](HANDOFF.md).
 
 Ad-revenue **cost-of-living, city-vs-city** comparison site — multilingual
 (en/de/fr/es/pt), worldwide SEO traffic, AdSense. Next.js 16 SSG + programmatic SEO.
