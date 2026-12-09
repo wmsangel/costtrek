@@ -25,16 +25,16 @@ export default function UsCityPage({ locale, slug }: { locale: TextLocale; slug:
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: ui.home, path: "" }, { name: ui.crumb, path: `cost-of-living/${slug}` }, { name, path: `cost-of-living/${slug}` }])} />
-      <header className="cover relative overflow-hidden">
-        <div className="mx-auto max-w-5xl px-4 pt-10 pb-24">
-          <p className="chip">{ui.crumb}</p>
-          <h1 className="font-display text-4xl sm:text-5xl mt-3">{ui.title}</h1>
-          <p className="mt-4 max-w-[62ch] text-lg">{txt.lead}</p>
-        </div>
-        <Mountains />
-      </header>
+      <div className="mx-auto max-w-5xl px-4 pt-4">
+        <header className="cover px-6 sm:px-10 py-10 sm:py-12">
+          <Mountains className="cover-mts text-[var(--mustard-ink)]" />
+          <p className="text-sm font-semibold uppercase tracking-wide opacity-80">{ui.crumb}</p>
+          <h1 className="font-display text-3xl sm:text-5xl mt-2 max-w-[22ch]">{ui.title}</h1>
+          <p className="mt-4 max-w-[62ch] text-base sm:text-lg pb-10">{txt.lead}</p>
+        </header>
+      </div>
 
-      <main className="mx-auto max-w-5xl px-4 pb-16">
+      <div className="mx-auto max-w-5xl px-4 pb-16">
         <section className="mt-10 grid gap-4 sm:grid-cols-3">
           <div className="bignum"><div className="n">{txt.n1(s.values.allItems)}</div><div className="k">{ui.priceLevel}</div></div>
           <div className="bignum"><div className="n">#{s.rank}</div><div className="k">{locale === "en" ? `of ${SOURCES.total} metros by price` : `de ${SOURCES.total} áreas por precio`}</div></div>
@@ -102,7 +102,7 @@ export default function UsCityPage({ locale, slug }: { locale: TextLocale; slug:
           </ul>
           <p className="mt-3">{ui.note}</p>
         </section>
-      </main>
+      </div>
     </>
   );
 }
