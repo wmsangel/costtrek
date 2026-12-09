@@ -98,3 +98,13 @@ Instagram и Pinterest на паузе для всей сети, кроме bili
 launchctl enable gui/$(id -u)/com.costtrek.social-daily
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.costtrek.social-daily.plist
 ```
+
+
+## Этап 2: черновик страницы города США (09.12.2026, не в проде)
+
+Готово, закрыто флагом: `PREVIEW_US_CITY=1 npx next dev` показывает новую страницу `/en|es/cost-of-living/<us-city>`; в CI и на проде флага нет, страница остаётся «в перестройке».
+- Данные: `src/lib/data/usCities.ts` (BEA RPP 2024 + Census ACS 2023 rent; места, разрывы, соседи считаются из этих файлов).
+- Текст: `src/lib/content/usCityText.ts` (en, es; абзац «Что выделяется» зависит от структуры цифр города: жильё / широкая наценка / дешевле среднего / около среднего).
+- Страница: `src/components/UsCityPage.tsx` (цифры, таблица, текст, аренда, соседи, калькуляторы с `cta_click`, FAQ, BreadcrumbList, блок источников с датами). Тест: `tests/us-city-draft.test.ts`.
+- Чтобы выпустить 13.12: добавить US-города в allow-list `contentIndexable` ТОЛЬКО для en/es (de/fr/pt остаются «в перестройке»), заменить `US_DRAFT` в `cost-of-living/[city]/page.tsx` на проверку allow-list, вернуть блок «Plan your move», прогнать check-index, проверить прод (200, canonical, hreflang), отправить адреса в IndexNow.
+- Не сделано: ключ Census (аренда пока ACS 2023 из старого файла), проверка визуала на телефоне.

@@ -1,6 +1,12 @@
 import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
 import { contentIndexable as sectionReady } from "@/lib/seo/quality";
 import { usCityFacts } from "@/lib/data/sourced";
+import UsCityPage from "@/components/UsCityPage";
+import { usCityStats } from "@/lib/data/usCities";
+import { usCityText, hasUsCityText } from "@/lib/content/usCityText";
+
+/** Stage-2 draft: set PREVIEW_US_CITY=1 locally to see the rebuilt US city page. Never set in CI/prod until 13.12. */
+const US_DRAFT = process.env.PREVIEW_US_CITY === "1";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -57,6 +63,11 @@ export async function generateMetadata({
   if (!c) return {};
   const l = locale as Locale;
   const dict = await getDictionary(l);
+  if (US_DRAFT && hasUsCityText(l) && usCityStats(c.slug)) {
+    const st = usCityStats(c.slug)!;
+    const t = usCityText(l, localizedCityLabel(l, c), st, []);
+    return pageMetadata({ locale: l, path: `cost-of-living/${c.slug}`, ogType: "article", title: t.ui.title, description: t.description, ogImage: { title: localizedCityName(l, c), sub: st.area, stat: t.pct(st.diff.allItems), tag: t.ui.crumb } });
+  }
   if (!sectionReady(`cost-of-living/${c.slug}`))
     return updatingMetadata(l, `cost-of-living/${c.slug}`, localizedCityLabel(l, c), c.countryCode === "US" ? "usCity" : "none");
   const index = Math.round(overallIndex(c));
@@ -92,6 +103,8 @@ export default async function CityPage({
   if (!c) notFound();
   const l = locale as Locale;
   const dict = await getDictionary(l);
+
+  if (US_DRAFT && hasUsCityText(l) && usCityStats(c.slug)) return <UsCityPage locale={l} slug={c.slug} />;
 
   if (!sectionReady(`cost-of-living/${c.slug}`))
     return (
