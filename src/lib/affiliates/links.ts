@@ -74,6 +74,59 @@ export const AFFILIATES: Record<string, Affiliate> = {
   safetywing: { url: "https://safetywing.com/nomad-insurance?referenceID=26588804&campaign=costtrek&utm_campaign=costtrek&utm_source=26588804&utm_medium=Ambassador", net: "direct" },
 };
 
+/**
+ * CheapOAir "flights to <city>" pages for US/CA cities, keyed by our city slug.
+ * Every path answered 200 with the matching destination in its search form on
+ * 2026-12-09 (checked in a browser). Where CheapOAir has no city page the airport
+ * page is used (JFK, DFW, DTW, YYZ, YUL). The page fills in the destination and
+ * takes the origin from the visitor's location; dates stay for the visitor to pick.
+ * A listing URL (/air/listing) was rejected: without an origin CheapOAir drops
+ * the destination and sends the visitor to the home page. No prices are shown.
+ */
+export const CHEAPOAIR_PAGES: Record<string, string> = {
+  "new-york-ny": "/airports/john-f-kennedy-international-airport-flights-jfk",
+  "san-francisco-ca": "/flights/cheap-flights-to-san-francisco-sfo-california",
+  "los-angeles-ca": "/flights/cheap-flights-to-los-angeles-lax-california",
+  "san-diego-ca": "/flights/cheap-flights-to-san-diego-san-california",
+  "seattle-wa": "/flights/cheap-flights-to-seattle-sea-washington",
+  "boston-ma": "/flights/cheap-flights-to-boston-bos-massachusetts",
+  "washington-dc": "/flights/cheap-flights-to-washington-dc-was-district-of-columbia",
+  "chicago-il": "/flights/cheap-flights-to-chicago-chi-illinois",
+  "miami-fl": "/flights/cheap-flights-to-miami-mia-florida",
+  "austin-tx": "/flights/cheap-flights-to-austin-aus-texas",
+  "dallas-tx": "/airports/dallas-fort-worth-international-airport-flights-dfw",
+  "houston-tx": "/flights/cheap-flights-to-houston-hou-texas",
+  "denver-co": "/flights/cheap-flights-to-denver-den-colorado",
+  "phoenix-az": "/flights/cheap-flights-to-phoenix-phx-arizona",
+  "atlanta-ga": "/flights/cheap-flights-to-atlanta-atl-georgia",
+  "portland-or": "/flights/cheap-flights-to-portland-pdx-oregon",
+  "philadelphia-pa": "/flights/cheap-flights-to-philadelphia-phl-pennsylvania",
+  "nashville-tn": "/flights/cheap-flights-to-nashville-bna-tennessee",
+  "minneapolis-mn": "/flights/cheap-flights-to-minneapolis-msp-minnesota",
+  "charlotte-nc": "/flights/cheap-flights-to-charlotte-clt-north-carolina",
+  "las-vegas-nv": "/flights/cheap-flights-to-las-vegas-las-nevada",
+  "detroit-mi": "/airports/detroit-metropolitan-wayne-county-airport-flights-dtw",
+  "san-antonio-tx": "/flights/cheap-flights-to-san-antonio-sat-texas",
+  "columbus-oh": "/flights/cheap-flights-to-columbus-cmh-ohio",
+  "toronto-ca": "/airports/toronto-pearson-international-airport-flights-yyz",
+  "vancouver-ca": "/flights/cheap-flights-to-vancouver-yvr-british-columbia",
+  "montreal-ca": "/airports/montreal-pierre-elliott-trudeau-international-airport-flights-yul",
+};
+
+/**
+ * Where /go/<id> sends a visitor from page `slug`. Almost always the registry
+ * URL; CheapOAir goes straight to the visitor's destination city when we have a
+ * verified page for it (the Indoleads deeplink takes the target in `?url=`,
+ * URL-encoded). Anything else keeps the general /flights page.
+ */
+export function destinationFor(id: string, aff: Affiliate, slug?: string): string {
+  if (id === "cheapoair" && slug && CHEAPOAIR_PAGES[slug]) {
+    const base = aff.url.split("?")[0];
+    return `${base}?url=${encodeURIComponent(`https://www.cheapoair.com${CHEAPOAIR_PAGES[slug]}`)}`;
+  }
+  return aff.url;
+}
+
 /** Reverse map: exact deeplink URL → id. Built once at module load. */
 export const ID_BY_URL: Record<string, string> = Object.fromEntries(
   Object.entries(AFFILIATES).map(([id, a]) => [a.url, id]),

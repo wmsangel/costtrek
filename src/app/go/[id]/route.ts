@@ -1,4 +1,4 @@
-import { AFFILIATES, withSub } from "@/lib/affiliates/links";
+import { AFFILIATES, destinationFor, withSub } from "@/lib/affiliates/links";
 import { goTokenValid } from "@/lib/affiliates/gotoken";
 
 /**
@@ -94,7 +94,7 @@ export async function GET(
     return new Response(null, { status: 204, headers: NOINDEX });
   }
 
-  const dest = withSub(aff.url, aff.net, slug, q);
+  const dest = withSub(destinationFor(ALIAS[id] ?? id, aff, slug), aff.net, slug, q);
   return new Response(null, {
     status: 302,
     headers: { Location: dest, ...NOINDEX },

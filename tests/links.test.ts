@@ -4,6 +4,8 @@ import {
   ID_BY_URL,
   goAttrs,
   withSub,
+  CHEAPOAIR_PAGES,
+  destinationFor,
   type AffiliateNet,
 } from "@/lib/affiliates/links";
 
@@ -97,5 +99,28 @@ describe("affiliates/links goAttrs + registry", () => {
     for (const [id, a] of Object.entries(AFFILIATES)) {
       expect(ALLOWED_NETS.has(a.net), `${id}:${a.net}`).toBe(true);
     }
+  });
+});
+
+describe("cheapoair destination", () => {
+  const aff = AFFILIATES.cheapoair;
+
+  it("deep-links a known city, URL-encoded, keeping the Indoleads base and p1", () => {
+    const out = withSub(destinationFor("cheapoair", aff, "miami-fl"), "indoleads", "miami-fl");
+    expect(out).toBe(
+      "https://z02o.xyz/6af529040c2e5?url=https%3A%2F%2Fwww.cheapoair.com%2Fflights%2Fcheap-flights-to-miami-mia-florida&p1=miami-fl",
+    );
+  });
+
+  it("falls back to /flights for other pages and other programs", () => {
+    expect(destinationFor("cheapoair", aff, "london-uk")).toBe(aff.url);
+    expect(destinationFor("cheapoair", aff, undefined)).toBe(aff.url);
+    expect(destinationFor("mytrip", AFFILIATES.mytrip, "miami-fl")).toBe(AFFILIATES.mytrip.url);
+  });
+
+  it("only maps to CheapOAir city or airport pages", () => {
+    expect(Object.keys(CHEAPOAIR_PAGES)).toHaveLength(27);
+    for (const path of Object.values(CHEAPOAIR_PAGES))
+      expect(path).toMatch(/^\/(flights\/cheap-flights-to|airports\/[a-z-]+-flights)-[a-z0-9-]+$/);
   });
 });
