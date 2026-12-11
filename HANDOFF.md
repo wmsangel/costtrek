@@ -117,3 +117,6 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.costtrek.social-dail
 - Код `Analytics.tsx` и `host.ts` не менялись с 02.12; в коммитах 14–24.11 изменений GA4 нет.
 - `ga4_daily` за 20.10–10.12: 6 дней по 1–3 сессии (свои визиты), реального потока не было. Без «да» на куки GA4 данные в отчёты не пишет (Consent Mode default denied), а настоящие посетители в основном отказываются или не отвечают. Источник правды по трафику: маячок izn-beacon и Cloudflare RUM.
 - Consent Mode не менялся (правило владельца). Если нужны сессии GA4 от всех — это решение владельца про consent default (риск для EEA/AdSense), не правка кода.
+
+## Проверочный день 11.12.2026 (прод)
+Googlebot-UA: 200 на home, es, hub калькуляторов, 3 калькулятора, contact/privacy/cookies/support (index,follow, свой canonical); города и сравнения noindex,follow; robots/sitemap/ads.txt 200; sitemap 18 URL, lastmod 09.12; CF-челленджа нет. Зеркало workers.dev закрыто (`workers_dev:false`). Сырых ключей перевода в 4760 собранных en/es-страницах нет. Выкачено == репозиторий (CI success ec98ab3, после него только .md). Партнёрских ссылок на проде нет (0 страниц с data-go), /go без жеста и для бота отдаёт 204; tests/links + go-cheapoair зелёные. Rakuten: кабинет просит логин, перенос на 18.12.
