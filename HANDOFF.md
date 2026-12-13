@@ -120,3 +120,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.costtrek.social-dail
 
 ## Проверочный день 11.12.2026 (прод)
 Googlebot-UA: 200 на home, es, hub калькуляторов, 3 калькулятора, contact/privacy/cookies/support (index,follow, свой canonical); города и сравнения noindex,follow; robots/sitemap/ads.txt 200; sitemap 18 URL, lastmod 09.12; CF-челленджа нет. Зеркало workers.dev закрыто (`workers_dev:false`). Сырых ключей перевода в 4760 собранных en/es-страницах нет. Выкачено == репозиторий (CI success ec98ab3, после него только .md). Партнёрских ссылок на проде нет (0 страниц с data-go), /go без жеста и для бота отдаёт 204; tests/links + go-cheapoair зелёные. Rakuten: кабинет просит логин, перенос на 18.12.
+
+
+## 13.12.2026: этап 2 выпущен
+Города США (24 метро) × en/es индексируются: данные BEA RPP 2024 + Census ACS 2023, источники и даты на странице, sitemap 66 URL, de/fr/pt и страны/сравнения/гиды остаются «в перестройке». В  разрешены только slug из . Блок «Plan your move» целиком не вернулся: на странице один блок рейсов CheapOair (, rel=sponsored, раскрытие, ). Клик-тест прод 13.12: ведёт на cheapoair.com/flights/cheap-flights-to-miami-mia-florida с партнёрскими параметрами. Следующее: p1 в отчёте Indoleads (14.12), стадия 3 (сравнения США, 20.12), сверка показов 27.12. GA4: из событий убраны city/top/region (тест tests/events-privacy.test.ts).
