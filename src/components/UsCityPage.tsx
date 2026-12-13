@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import TrackedLink from "@/components/TrackedLink";
 import Mountains from "@/components/Mountains";
 import { getCity, cityPath } from "@/lib/cities";
+import { AFFILIATES, goAttrs } from "@/lib/affiliates/links";
 import { localizedCityLabel, localizedCityName } from "@/lib/i18n/places";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { MEASURES, SOURCES, usCityStats } from "@/lib/data/usCities";
@@ -90,6 +91,22 @@ export default function UsCityPage({ locale, slug }: { locale: TextLocale; slug:
             <li><TrackedLink className="chip" placement="us-city-loan" href={`/${locale}/calculators/loan-calculator`}>{ui.loan}</TrackedLink></li>
             <li><TrackedLink className="chip" placement="us-city-car-loan" href={`/${locale}/calculators/car-loan-calculator`}>{ui.car}</TrackedLink></li>
           </ul>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="mag-h2 mb-3">{ui.flightsTitle}</h2>
+          <a
+            {...goAttrs(AFFILIATES.cheapoair.url, slug)}
+            rel="sponsored nofollow noopener"
+            target="_blank"
+            data-aff-item="cheapoair"
+            data-aff-placement="us-city-flights"
+            data-aff-platform="indoleads"
+            className="chip"
+          >
+            {ui.flightsLink}
+          </a>
+          <p className="mt-2 text-sm text-[var(--muted)] max-w-[70ch]">{ui.flightsNote}</p>
         </section>
 
         <Faq title={ui.faq} items={txt.faq} />

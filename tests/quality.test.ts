@@ -6,10 +6,10 @@ import { checkPage } from "../scripts/check-index.mjs";
 
 describe("contentIndexable", () => {
   it("allows only pages with no unsourced data", () => {
-    for (const p of ["", "contact", "privacy", "calculators", "calculators/loan-calculator"]) {
+    for (const p of ["", "contact", "privacy", "calculators", "calculators/loan-calculator", "cost-of-living/austin-tx"]) {
       expect(contentIndexable(p), p).toBe(true);
     }
-    for (const p of ["cost-of-living/austin-tx", "compare/austin-tx-vs-boston-ma", "country/spain", "countries",
+    for (const p of ["cost-of-living/london-uk", "cost-of-living/austin-tx/x", "compare/austin-tx-vs-boston-ma", "country/spain", "countries",
       "guides", "guides/x", "about", "methodology", "terms", "best/cheapest", "calculators/loan-calculator/10000",
       "calculators/take-home-pay-calculator", "some-new-section"]) {
       expect(contentIndexable(p), p).toBe(false);

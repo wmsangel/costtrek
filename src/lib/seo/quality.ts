@@ -7,6 +7,8 @@
  * Paths are locale-less, e.g. "calculators/loan-calculator".
  */
 
+import { US_CITY_SLUGS } from "@/lib/data/usCities";
+
 /** Calculators that are pure arithmetic on the visitor's own inputs. */
 const MATH_CALCULATORS = new Set(["loan-calculator", "mortgage-calculator", "car-loan-calculator"]);
 
@@ -15,6 +17,8 @@ const PLAIN_PAGES = new Set(["", "contact", "support", "privacy", "cookies"]);
 
 export function contentIndexable(path: string): boolean {
   const [section, slug, sub] = path.replace(/^\/+|\/+$/g, "").split("/");
+  // US city pages: built only from BEA RPP 2024 + Census ACS 2023 (stage 2, 13.12.2026).
+  if (section === "cost-of-living") return !!slug && !sub && US_CITY_SLUGS.has(slug);
   if (section === "calculators") return !slug || (!sub && MATH_CALCULATORS.has(slug));
   return !slug && PLAIN_PAGES.has(section);
 }
