@@ -66,6 +66,7 @@
 
 ## Сделано
 
+- **16.12 — IndexNow 403:** файл ключа отдаётся без редиректа (200, https, без www, text/plain, без лишних символов), host/keyLocation в запросе совпадают; api.indexnow.org отвечает UserForbiddedToAccessSite для host с www и без, POST и GET. Причина на стороне Bing/IndexNow (ключ не принят для сайта), скрипт не виноват. Обход: Bing Webmaster API SubmitUrlBatch (диспетчер), Yandex принимает. Пересмотреть при следующем разборе.
 - **16.12 (ср) — этап 3 досрочно:** 14 пар городов США (BEA RPP 2024 + ACS 2023) в индексе на en/es, 106 индексируемых страниц, sitemap 100; остальные пары noindex. prodom .ru → .com: заменена 1 ссылка (network.ts). События недели: данных мало (tool_opened 9 за 28д), добавлен tool_opened us-city-compare + cta_click us-compare-*.
 - **16.12 (ср) — суммы кредита:** открыты 6 страниц (5000, 10000, 15000, 20000, 25000, 50000) со своим текстом и FAQ, в sitemap (en), остальные суммы noindex; до: 18 показов за 28д, 0 кликов.
 - **14.12 (пн) — спрос и p1:** p1 виден в отчёте Indoleads (CheapOAir miami-fl 3 клика + verify-метки); de compare-countries noindex, задача Request Indexing закрыта как неактуальная; задачи на среду (пресеты кредита) и воскресенье (этап 3, compare США) поставлены с цифрами «до».
