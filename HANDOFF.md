@@ -124,3 +124,9 @@ Googlebot-UA: 200 на home, es, hub калькуляторов, 3 кальку�
 
 ## 13.12.2026: этап 2 выпущен
 Города США (24 метро) × en/es индексируются: данные BEA RPP 2024 + Census ACS 2023, источники и даты на странице, sitemap 66 URL; de/fr/pt, страны, сравнения и гиды остаются «в перестройке». В `src/lib/seo/quality.ts` для раздела cost-of-living разрешены только slug из `src/lib/data/usCities.ts`. Блок «Plan your move» целиком не вернулся: на странице один блок рейсов CheapOair (`/go/cheapoair`, rel=sponsored, раскрытие, `data-aff-placement=us-city-flights`). Клик-тест на проде 13.12: ведёт на cheapoair.com/flights/cheap-flights-to-miami-mia-florida с партнёрскими параметрами. Дальше: p1 в отчёте Indoleads (14.12), этап 3 (сравнения США, 20.12), сверка показов 27.12. GA4: из событий убраны city/top/region (тест `tests/events-privacy.test.ts`).
+
+## 16.12: страницы сумм кредита и сравнения США
+
+- Суммы кредита: открыты 5000/10000/15000/20000/25000/50000 (own text, FAQ; `src/lib/content/loanAmountText.ts`, `OPEN_LOAN_AMOUNTS` в quality.ts). Стоп-критерий 15.01.2027.
+- Сравнения США: `src/lib/data/usCompare.ts` (список пар PAIRS), `src/lib/content/usCompareText.ts`, `src/components/UsComparePage.tsx`; en/es индексируются, de/fr/pt и остальные пары — SectionUpdating noindex. Расширять список только по показам GSC и с разной подачей текста.
+- Munich: noindex до этапа 4 (03.01.2027), официальных данных по категориям нет.
