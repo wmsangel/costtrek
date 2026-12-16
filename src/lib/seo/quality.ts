@@ -8,15 +8,22 @@
  */
 
 import { US_CITY_SLUGS } from "@/lib/data/usCities";
+import { OPEN_AMOUNTS } from "@/lib/content/loanAmountText";
 
 /** Calculators that are pure arithmetic on the visitor's own inputs. */
 const MATH_CALCULATORS = new Set(["loan-calculator", "mortgage-calculator", "car-loan-calculator"]);
+
+/** Loan amounts (URL segment) with their own text and indexable. */
+export const OPEN_LOAN_AMOUNTS = new Set(OPEN_AMOUNTS.map(String));
 
 /** Pages with no data of ours on them. */
 const PLAIN_PAGES = new Set(["", "contact", "support", "privacy", "cookies"]);
 
 export function contentIndexable(path: string): boolean {
-  const [section, slug, sub] = path.replace(/^\/+|\/+$/g, "").split("/");
+  const [section, slug, sub, extra] = path.replace(/^\/+|\/+$/g, "").split("/");
+  // Loan-amount pages open to the index: pure arithmetic, own text per amount (14.12.2026 decision).
+  // 30-day check: if impressions on these do not grow, return them to noindex.
+  if (section === "calculators" && slug === "loan-calculator" && sub) return !extra && OPEN_LOAN_AMOUNTS.has(sub);
   // US city pages: built only from BEA RPP 2024 + Census ACS 2023 (stage 2, 13.12.2026).
   if (section === "cost-of-living") return !!slug && !sub && US_CITY_SLUGS.has(slug);
   if (section === "calculators") return !slug || (!sub && MATH_CALCULATORS.has(slug));

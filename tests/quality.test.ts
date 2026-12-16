@@ -6,12 +6,12 @@ import { checkPage } from "../scripts/check-index.mjs";
 
 describe("contentIndexable", () => {
   it("allows only pages with no unsourced data", () => {
-    for (const p of ["", "contact", "privacy", "calculators", "calculators/loan-calculator", "cost-of-living/austin-tx"]) {
+    for (const p of ["", "contact", "privacy", "calculators", "calculators/loan-calculator", "cost-of-living/austin-tx", "calculators/loan-calculator/15000", "calculators/loan-calculator/50000"]) {
       expect(contentIndexable(p), p).toBe(true);
     }
     for (const p of ["cost-of-living/london-uk", "cost-of-living/austin-tx/x", "compare/austin-tx-vs-boston-ma", "country/spain", "countries",
-      "guides", "guides/x", "about", "methodology", "terms", "best/cheapest", "calculators/loan-calculator/10000",
-      "calculators/take-home-pay-calculator", "some-new-section"]) {
+      "guides", "guides/x", "about", "methodology", "terms", "best/cheapest", "calculators/loan-calculator/30000",
+      "calculators/take-home-pay-calculator", "calculators/loan-calculator/30000", "calculators/loan-calculator/15000/x", "calculators/mortgage-calculator/400000", "some-new-section"]) {
       expect(contentIndexable(p), p).toBe(false);
     }
   });

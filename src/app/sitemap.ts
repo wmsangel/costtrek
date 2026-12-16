@@ -7,7 +7,7 @@ import { GUIDES } from "@/content/guides";
 import { CALCULATORS } from "@/lib/calculators/registry";
 import { locales, localeIndexable } from "@/lib/i18n/config";
 import { absUrl, languageAlternates } from "@/lib/seo/site";
-import { contentIndexable } from "@/lib/seo/quality";
+import { contentIndexable, OPEN_LOAN_AMOUNTS } from "@/lib/seo/quality";
 import { cityPairInSitemap, countryPairInSitemap } from "@/lib/seo/indexable";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -36,7 +36,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   // Calculator preset permutations (e.g. mortgage-calculator/400000) are
   // near-duplicate templated pages — Google marks them "discovered, not
-  // indexed". Kept live + internally linked, but no longer advertised.
+  // indexed". Kept live + internally linked, but not advertised, except the
+  // loan amounts that have their own text and impressions (OPEN_LOAN_AMOUNTS).
+  for (const a of OPEN_LOAN_AMOUNTS) paths.push({ path: `calculators/loan-calculator/${a}`, priority: 0.5 });
 
   const countryList = countriesWithCities();
   for (const a of countryList) {
@@ -86,6 +88,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       // (index-reduction) — left out of hreflang alternates and not
       // listed as their own sitemap URLs so we don't submit noindex pages.
       if (!localeIndexable(locale)) continue;
+      // Amount pages: es canonicalises to en, so only en is advertised.
+      if (/^calculators\/loan-calculator\/\d+$/.test(path) && locale !== "en") continue;
       entries.push({
         url: absUrl(locale, path),
         lastModified,

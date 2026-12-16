@@ -20,6 +20,7 @@ import ElectricityCalculator from "@/components/calculators/ElectricityCalculato
 import { getCalculator } from "@/lib/calculators/registry";
 import { localizedCalc } from "@/lib/calculators/calc-i18n";
 import { CALC_PRESETS, getPreset, LOAN_AMOUNTS } from "@/lib/calculators/presets";
+import { loanAmountContent } from "@/lib/content/loanAmountText";
 import { monthlyPayment } from "@/lib/calculators/mortgage";
 import { computeSalary } from "@/lib/calculators/salary";
 import { computeElectricity } from "@/lib/calculators/electricity";
@@ -249,6 +250,8 @@ export default async function CalculatorPresetPage({
 
   if (!sectionReady(`calculators/${slug}`)) return <SectionUpdating locale={l} title={p.h1} stage="rest" />;
 
+  const amountText = slug === "loan-calculator" && l === "en" ? loanAmountContent(p.init) : null;
+
   const widget =
     slug === "mortgage-calculator" ? (
       <MortgageCalculator initialPrice={p.init} />
@@ -316,6 +319,14 @@ export default async function CalculatorPresetPage({
 
       <PresetTable slug={slug} init={p.init} />
 
+      {amountText && (
+        <section className="mt-8">
+          <h2 className="mag-h2 text-xl mb-3">{p.h1.charAt(0).toUpperCase() + p.h1.slice(1)}: what to know</h2>
+          <p className="max-w-[70ch] leading-relaxed">{amountText.use}</p>
+          <p className="mt-3 max-w-[70ch] leading-relaxed">{amountText.insight}</p>
+        </section>
+      )}
+
       {slug === "loan-calculator" && (
         <section className="mt-8" aria-label={dict.calculators.otherLoanAmounts}>
           <h2 className="mag-h2 text-xl mb-3">{dict.calculators.otherLoanAmounts}</h2>
@@ -337,7 +348,7 @@ export default async function CalculatorPresetPage({
       <OfferSlot heading={calc.offersHeading} offers={calc.offers} sponsored={dict.calculators.sponsored} badgeLabel={dict.calculators.sponsoredBadge} />
 
       <div className="mt-10">
-        <Faq title={dict.faq.title} items={calc.faq} />
+        <Faq title={dict.faq.title} items={amountText ? [...amountText.faq, ...calc.faq] : calc.faq} />
       </div>
 
       <p className="mt-8">
