@@ -1,6 +1,10 @@
 import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
 import { contentIndexable as sectionReady } from "@/lib/seo/quality";
 import { usCityFacts } from "@/lib/data/sourced";
+import UsComparePage from "@/components/UsComparePage";
+import { usPairStats, OPEN_US_PAIRS } from "@/lib/data/usCompare";
+import { usCompareText, } from "@/lib/content/usCompareText";
+import { hasUsCityText } from "@/lib/content/usCityText";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -21,6 +25,7 @@ import {
   flagEmoji,
   overallIndex,
   parsePair,
+  getCity,
   type City,
 } from "@/lib/cities";
 import Mountains from "@/components/Mountains";
@@ -65,7 +70,13 @@ export function generateStaticParams() {
       params.push({ pair: `${a.slug}-vs-${b.slug}` });
     }
   }
+  // Open US pairs (stage 3) are always prerendered.
+  for (const k of OPEN_US_PAIRS) if (!params.some((x) => x.pair === k)) params.push({ pair: k });
   return params;
+}
+
+function localizedPair(slug: string) {
+  return getCity(slug)!;
 }
 
 function signedPct(n: number): string {
@@ -84,7 +95,12 @@ export async function generateMetadata({
   const l = locale as Locale;
   const dict = await getDictionary(l);
   const { a, b } = parsed;
-  if (!sectionReady(`compare/${a.slug}-vs-${b.slug}`))
+  const usPair = usPairStats(a.slug, b.slug);
+  if (usPair && sectionReady(`compare/${a.slug}-vs-${b.slug}`) && hasUsCityText(l)) {
+    const t = usCompareText(l, localizedCityName(l, localizedPair(usPair.hi.slug)), localizedCityName(l, localizedPair(usPair.lo.slug)), usPair);
+    return pageMetadata({ locale: l, path: `compare/${a.slug}-vs-${b.slug}`, ogType: "article", title: t.ui.title, description: t.description, ogImage: { title: `${localizedCityName(l, a)} vs ${localizedCityName(l, b)}`, sub: t.ui.crumb, stat: `${t.n1(usPair.gapPct)}%`, tag: t.ui.crumb } });
+  }
+  if (!sectionReady(`compare/${a.slug}-vs-${b.slug}`) || usPair)
     return updatingMetadata(l, `compare/${a.slug}-vs-${b.slug}`, `${localizedCityLabel(l, a)} / ${localizedCityLabel(l, b)}`, a.countryCode === "US" && b.countryCode === "US" ? "usCompare" : "none");
   const path = `compare/${a.slug}-vs-${b.slug}`;
   const diff = Math.round(
@@ -132,7 +148,10 @@ export default async function ComparePage({
   if (a.slug > b.slug) permanentRedirect(`/${l}/compare/${b.slug}-vs-${a.slug}`);
   const dict = await getDictionary(l);
 
-  if (!sectionReady(`compare/${a.slug}-vs-${b.slug}`))
+  const usPairR = usPairStats(a.slug, b.slug);
+  if (usPairR && sectionReady(`compare/${a.slug}-vs-${b.slug}`) && hasUsCityText(l))
+    return <UsComparePage locale={l} a={a.slug} b={b.slug} />;
+  if (!sectionReady(`compare/${a.slug}-vs-${b.slug}`) || usPairR)
     return (
       <SectionUpdating
         locale={l}

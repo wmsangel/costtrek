@@ -8,6 +8,7 @@ import { CALCULATORS } from "@/lib/calculators/registry";
 import { locales, localeIndexable } from "@/lib/i18n/config";
 import { absUrl, languageAlternates } from "@/lib/seo/site";
 import { contentIndexable, OPEN_LOAN_AMOUNTS } from "@/lib/seo/quality";
+import { OPEN_US_PAIRS } from "@/lib/data/usCompare";
 import { cityPairInSitemap, countryPairInSitemap } from "@/lib/seo/indexable";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -75,6 +76,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       paths.push({ path: comparePath(a, b).replace(/^\//, ""), priority: 0.6 });
     }
   }
+
+  for (const key of OPEN_US_PAIRS) if (!paths.some((x) => x.path === `compare/${key}`)) paths.push({ path: `compare/${key}`, priority: 0.6 });
 
   // Build date — the sitemap is regenerated on every deploy, so this reflects
   // the latest content refresh rather than a stale hardcoded date.

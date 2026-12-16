@@ -64,7 +64,7 @@ export const NETWORK_SITES: NetworkSite[] = [
     emoji: "🩺",
   },
   {
-    url: "https://prodom-expert.ru/",
+    url: "https://prodom-expert.com/",
     name: "ДомЭксперт",
     tagline: "Home repair & interior design",
     emoji: "🔨",
