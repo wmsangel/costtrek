@@ -182,7 +182,7 @@
     "nav": "Calculadoras",
     "title": "Calculadoras financieras",
     "subtitle": "Calculadoras gratuitas e instantáneas de hipoteca, préstamos personales y préstamos de coche, con las cifras explicadas.",
-    "metaDesc": "Calculadoras gratuitas e instantáneas para tu mudanza al extranjero — presupuesto mensual del hogar por ciudad, salario necesario, costes de hipoteca y préstamos y más, cada resultado desglosado y explicado.",
+    "metaDesc": "Calculadoras gratuitas e instantáneas de hipoteca, préstamo personal y préstamo de coche, con cada resultado desglosado y explicado.",
     "sponsored": "Patrocinado — podemos recibir una comisión de estos socios, sin coste para ti.",
     "sponsoredBadge": "Patrocinado",
     "otherLoanAmounts": "Otras cuantías de préstamo"
@@ -602,9 +602,9 @@
     }
   },
   "meta": {
-    "homeTitle": "CostTrek — calculadoras de hipoteca, préstamo y coche",
+    "homeTitle": "CostTrek — coste de vida en 24 ciudades de EE. UU., hipoteca y préstamos",
     "titleTemplate": "%s · CostTrek",
-    "homeDescription": "Calculadoras gratuitas de hipoteca, préstamo personal y préstamo de coche. Las comparaciones de ciudades y países se están rehaciendo con datos con fuente.",
+    "homeDescription": "Coste de vida en 24 áreas metropolitanas de EE. UU. con datos oficiales de BEA y Census, 14 comparaciones entre ciudades y calculadoras gratuitas de hipoteca, préstamo personal y de coche.",
     "compareTitle": "{a} vs {b}: comparación del coste de vida",
     "compareDescription": "{bName} es un {pct} {word} que {aName}. Compara el coste de vida completo — alquiler, comida, transporte e impuestos — y descubre el salario neto que necesitarías en {bName} para mantener tu nivel de vida de {aName}.",
     "cityTitle": "Coste de vida en {city}: alquiler, precios y sueldo necesario",

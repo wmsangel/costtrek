@@ -182,7 +182,7 @@
     "nav": "Rechner",
     "title": "Finanzrechner",
     "subtitle": "Kostenlose Sofortrechner für Hypotheken, Privatkredite und Autokredite – mit erklärten Zahlen.",
-    "metaDesc": "Kostenlose Sofort-Rechner für deinen Umzug ins Ausland — monatliches Haushaltsbudget nach Stadt, das nötige Gehalt, Hypotheken- und Kreditkosten und mehr, jedes Ergebnis aufgeschlüsselt und erklärt.",
+    "metaDesc": "Kostenlose Sofort-Rechner für Hypothek, Privatkredit und Autokredit, jedes Ergebnis aufgeschlüsselt und erklärt.",
     "sponsored": "Anzeige — wir erhalten ggf. eine Provision von diesen Partnern, ohne Mehrkosten für dich.",
     "sponsoredBadge": "Anzeige",
     "otherLoanAmounts": "Andere Kreditbeträge"
@@ -602,9 +602,9 @@
     }
   },
   "meta": {
-    "homeTitle": "CostTrek — Rechner für Hypothek, Kredit und Autokredit",
+    "homeTitle": "CostTrek — Lebenshaltungskosten in 24 US-Städten, Hypothek- und Kreditrechner",
     "titleTemplate": "%s · CostTrek",
-    "homeDescription": "Kostenlose Rechner für Hypothek, Privatkredit und Autokredit. Städte- und Ländervergleiche werden auf belegten Daten neu aufgebaut.",
+    "homeDescription": "Lebenshaltungskosten in 24 US-Metropolregionen nach offiziellen Daten von BEA und Census, 14 Städtevergleiche und kostenlose Rechner für Hypothek, Privatkredit und Autokredit.",
     "compareTitle": "{a} vs {b}: Vergleich der Lebenshaltungskosten",
     "compareDescription": "{bName} ist {pct} {word} als {aName}. Vergleiche die kompletten Lebenshaltungskosten — Miete, Essen, Transport und Steuern — und sieh, welches Nettogehalt du in {bName} bräuchtest, um deinen Lebensstandard aus {aName} zu halten.",
     "cityTitle": "Lebenshaltungskosten in {city}",

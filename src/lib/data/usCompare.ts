@@ -63,3 +63,8 @@ export function usPairStats(x: string, y: string): UsPairStats | null {
     rentGap: hi.rent && lo.rent ? { hi: hi.rent.value, lo: lo.rent.value } : null,
   };
 }
+
+/** Open pairs as [slug, slug], optionally only those that include `slug`. */
+export function openPairs(slug?: string): [string, string][] {
+  return PAIRS.filter(([x, y]) => !slug || x === slug || y === slug).map(([x, y]) => (x < y ? [x, y] : [y, x]));
+}

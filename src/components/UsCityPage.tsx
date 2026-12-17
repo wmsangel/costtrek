@@ -9,6 +9,7 @@ import { localizedCityLabel, localizedCityName } from "@/lib/i18n/places";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { MEASURES, SOURCES, usCityStats } from "@/lib/data/usCities";
 import { usCityText, type TextLocale } from "@/lib/content/usCityText";
+import UsPairLinks from "@/components/UsPairLinks";
 
 /**
  * City page for the 24 US metros, built only from BEA RPP and Census ACS figures
@@ -83,6 +84,8 @@ export default function UsCityPage({ locale, slug }: { locale: TextLocale; slug:
             </ul>
           </section>
         )}
+
+        <UsPairLinks locale={locale} slug={slug} placement="us-city-pair" title={locale === "en" ? `Compare ${name} with another city` : `Compara ${name} con otra ciudad`} />
 
         <section className="mt-10">
           <h2 className="mag-h2 mb-3">{ui.toolsTitle}</h2>

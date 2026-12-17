@@ -16,8 +16,8 @@ import type { SourcedFact } from "@/lib/data/sourced";
 
 /** Planned return date per rebuild stage (see HANDOFF.md); null = not scheduled. */
 const RETURN_DATE = {
-  usCity: "2026-12-13",
-  usCompare: "2026-12-20",
+  usCity: null,
+  usCompare: null,
   countries: "2027-01-03",
   rest: "2027-01-17",
   none: null,

@@ -1,3 +1,4 @@
+import UsPairLinks from "@/components/UsPairLinks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -117,6 +118,15 @@ export default async function Home({
           ))}
         </div>
       </section>
+
+      {(l === "en" || l === "es") && (
+        <UsPairLinks
+          locale={l}
+          placement="home-pair"
+          title={l === "en" ? "❖ Compare two US cities" : "❖ Compara dos ciudades de EE. UU."}
+          sub={l === "en" ? "Price levels side by side from official BEA data, with the income needed for the same purchasing power." : "Niveles de precios lado a lado con datos oficiales de BEA y el ingreso necesario para el mismo poder adquisitivo."}
+        />
+      )}
 
       <NetworkStrip heading={dict.footer.network} />
     </div>

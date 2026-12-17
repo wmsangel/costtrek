@@ -182,7 +182,7 @@
     "nav": "Calculadoras",
     "title": "Calculadoras financeiras",
     "subtitle": "Calculadoras gratuitas e instantâneas de hipoteca, empréstimo pessoal e financiamento de carro, com os números explicados.",
-    "metaDesc": "Calculadoras gratuitas e instantâneas para a tua mudança para o estrangeiro — orçamento mensal do agregado por cidade, salário necessário, custos de hipoteca e crédito e mais, cada resultado detalhado e explicado.",
+    "metaDesc": "Calculadoras gratuitas e instantâneas de hipoteca, empréstimo pessoal e crédito automóvel, cada resultado detalhado e explicado.",
     "sponsored": "Patrocinado — podemos receber uma comissão destes parceiros, sem custo para si.",
     "sponsoredBadge": "Patrocinado",
     "otherLoanAmounts": "Outros montantes de empréstimo"
@@ -602,9 +602,9 @@
     }
   },
   "meta": {
-    "homeTitle": "CostTrek — calculadoras de hipoteca, empréstimo e carro",
+    "homeTitle": "CostTrek — custo de vida em 24 cidades dos EUA, calculadoras de empréstimo",
     "titleTemplate": "%s · CostTrek",
-    "homeDescription": "Calculadoras gratuitas de hipoteca, empréstimo pessoal e crédito automóvel. As comparações de cidades e países estão a ser refeitas com dados com fonte.",
+    "homeDescription": "Custo de vida em 24 áreas metropolitanas dos EUA com dados oficiais do BEA e do Census, 14 comparações entre cidades e calculadoras gratuitas de hipoteca, empréstimo pessoal e crédito automóvel.",
     "compareTitle": "{a} vs {b}: comparação do custo de vida",
     "compareDescription": "{bName} é {pct} {word} que {aName}. Compare o custo de vida completo — renda, comida, transporte e impostos — e veja o salário líquido de que precisaria em {bName} para manter o seu padrão de vida de {aName}.",
     "cityTitle": "Custo de vida em {city}",

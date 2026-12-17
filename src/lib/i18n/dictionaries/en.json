@@ -181,7 +181,7 @@
     "nav": "Calculators",
     "title": "Financial calculators",
     "subtitle": "Free, instant calculators for mortgages, personal loans and car loans — with the numbers explained.",
-    "metaDesc": "Free, instant calculators for your move abroad — work out a monthly household budget by city, the salary you need, mortgage and loan costs and more, with every result broken down and explained.",
+    "metaDesc": "Free, instant mortgage, personal loan and car loan calculators, with every result broken down and explained.",
     "sponsored": "Sponsored — we may earn a commission from these partners, at no cost to you.",
     "sponsoredBadge": "Sponsored",
     "otherLoanAmounts": "Other loan amounts"
@@ -596,9 +596,9 @@
     }
   },
   "meta": {
-    "homeTitle": "CostTrek — mortgage, loan and car loan calculators",
+    "homeTitle": "CostTrek — cost of living in 24 US cities, mortgage and loan calculators",
     "titleTemplate": "%s · CostTrek",
-    "homeDescription": "Free mortgage, personal loan and car loan calculators. City and country comparisons are being rebuilt on sourced data.",
+    "homeDescription": "Cost of living in 24 US metro areas from official BEA and Census data, 14 city-vs-city comparisons, and free mortgage, personal loan and car loan calculators.",
     "compareTitle": "{a} vs {b}: cost of living comparison",
     "compareDescription": "{bName} is {pct} {word} than {aName}. Compare the full cost of living — rent, food, transport and taxes — and see the net salary you’d need in {bName} to keep your {aName} standard of living.",
     "cityTitle": "Cost of living in {city}: rent, prices & salary needed",

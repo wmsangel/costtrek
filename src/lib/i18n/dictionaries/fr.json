@@ -182,7 +182,7 @@
     "nav": "Calculateurs",
     "title": "Calculateurs financiers",
     "subtitle": "Des calculateurs gratuits et instantanés pour prêts immobiliers, crédits, salaire et coûts du quotidien — chiffres expliqués.",
-    "metaDesc": "Des calculateurs gratuits et instantanés pour votre expatriation — budget mensuel d'un foyer par ville, salaire nécessaire, coûts de prêt immobilier et de crédit et plus, chaque résultat détaillé et expliqué.",
+    "metaDesc": "Calculatrices gratuites et instantanées de prêt immobilier, prêt personnel et crédit auto, chaque résultat détaillé et expliqué.",
     "sponsored": "Sponsorisé — nous pouvons percevoir une commission de ces partenaires, sans coût pour vous.",
     "sponsoredBadge": "Sponsorisé",
     "otherLoanAmounts": "Autres montants de prêt"
@@ -602,9 +602,9 @@
     }
   },
   "meta": {
-    "homeTitle": "CostTrek — calculatrices de prêt immobilier, personnel et auto",
+    "homeTitle": "CostTrek — coût de la vie dans 24 villes des États-Unis, calculatrices de prêt",
     "titleTemplate": "%s · CostTrek",
-    "homeDescription": "Calculatrices gratuites de prêt immobilier, prêt personnel et crédit auto. Les comparaisons de villes et de pays sont refaites sur des données sourcées.",
+    "homeDescription": "Coût de la vie dans 24 aires métropolitaines des États-Unis d'après les données officielles du BEA et du Census, 14 comparaisons de villes et calculatrices gratuites de prêt immobilier, prêt personnel et crédit auto.",
     "compareTitle": "{a} vs {b} : comparaison du coût de la vie",
     "compareDescription": "{bName} est {pct} {word} que {aName}. Comparez le coût de la vie complet — loyer, nourriture, transport et impôts — et voyez le salaire net qu’il vous faudrait à {bName} pour garder votre niveau de vie de {aName}.",
     "cityTitle": "Coût de la vie à {city}",
