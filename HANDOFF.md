@@ -130,3 +130,8 @@ Googlebot-UA: 200 на home, es, hub калькуляторов, 3 кальку�
 - Суммы кредита: открыты 5000/10000/15000/20000/25000/50000 (own text, FAQ; `src/lib/content/loanAmountText.ts`, `OPEN_LOAN_AMOUNTS` в quality.ts). Стоп-критерий 15.01.2027.
 - Сравнения США: `src/lib/data/usCompare.ts` (список пар PAIRS), `src/lib/content/usCompareText.ts`, `src/components/UsComparePage.tsx`; en/es индексируются, de/fr/pt и остальные пары — SectionUpdating noindex. Расширять список только по показам GSC и с разной подачей текста.
 - Munich: noindex до этапа 4 (03.01.2027), официальных данных по категориям нет.
+
+## 17.12: разбор идей
+
+- Сделано: s1 ссылки на пары (UsPairLinks), s3 мета главной, s4 мета хаба калькуляторов, s5 даты заглушек (usCity/usCompare = null).
+- Очередь: f2+s2 разделы /cost-of-living/ (23.12), f1 salary-converter (30.12), этап 4 пары стран по показам (03.01), Yollacalls (17.01).
