@@ -16,7 +16,7 @@
 `@costtrek` → если занят: `@costtrek.app` → `@getcosttrek`.
 
 ## 4. Bio (≤150)
-> Compare the real cost of living between cities worldwide. Rent, salaries, taxes — what a move actually costs. Free tools, no hype 👇
+> Cost of living in 24 US metro areas from official data (BEA, Census). Compare cities, loan and mortgage calculators. Sources on every page 👇
 
 Честный тон, сразу понятно «что получишь» + стрелка на ссылку.
 

@@ -21,7 +21,8 @@ import sharp from "sharp";
 import { mkdir, writeFile, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PLAN, BRAND } from "./plan.mjs";
+const planArg = process.argv.includes("--plan") ? process.argv[process.argv.indexOf("--plan") + 1] : "./plan.mjs";
+const { PLAN, BRAND } = await import(planArg);
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, "out");
@@ -127,12 +128,14 @@ function tplCover(w, h, s) {
 }
 
 function tplText(w, h, s) {
-  const headLines = wrap(s.heading, 56, w - PAD * 2, 700);
-  const bodyLines = wrap(s.body, 38, w - PAD * 2, 400);
-  let y = PAD + 120;
-  const head = tspans(headLines, PAD, y, 64, `font-family="${FONT}" font-weight="700" font-size="56" fill="${C.ink}"`);
-  y += headLines.length * 64 + 34;
-  const body = tspans(bodyLines, PAD, y, 54, `font-family="${FONT}" font-weight="400" font-size="38" fill="${C.inkSoft}"`);
+  const tall = h > 1500;
+  const hs = tall ? 72 : 60, bs = tall ? 52 : 44;
+  const headLines = wrap(s.heading, hs, w - PAD * 2, 700);
+  const bodyLines = wrap(s.body, bs, w - PAD * 2, 400);
+  let y = tall ? 520 : PAD + 150;
+  const head = tspans(headLines, PAD, y, hs + 10, `font-family="${FONT}" font-weight="700" font-size="${hs}" fill="${C.ink}"`);
+  y += headLines.length * (hs + 10) + 44;
+  const body = tspans(bodyLines, PAD, y, bs + 18, `font-family="${FONT}" font-weight="400" font-size="${bs}" fill="${C.inkSoft}"`);
   return svgDoc(
     w,
     h,
@@ -261,7 +264,7 @@ async function main() {
   const manifest = [];
   for (const post of PLAN) {
     if (ONLY && !post.id.startsWith(ONLY)) continue;
-    const size = post.kind === "story" ? STORY : FEED;
+    const size = post.kind === "story" || post.kind === "reel" ? STORY : FEED;
     const dir = join(OUT, post.id);
     await mkdir(dir, { recursive: true });
     const slides = post.slides;
@@ -275,6 +278,9 @@ async function main() {
     manifest.push({
       id: post.id,
       day: post.day,
+      date: post.date,
+      format: post.format || post.kind,
+      page: post.page,
       rubric: post.rubric,
       kind: post.kind,
       link: post.link,
