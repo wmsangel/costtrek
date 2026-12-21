@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import UsPairLinks from "@/components/UsPairLinks";
 import type { Locale } from "@/lib/i18n/config";
 import { LOCALE_BCP47 } from "@/lib/i18n/config";
 import { CALCULATORS } from "@/lib/calculators/registry";
@@ -105,6 +106,14 @@ export default function SectionUpdating({
             </li>
           ))}
         </ul>
+      )}
+      {(locale === "en" || locale === "es") && (
+        <UsPairLinks
+          locale={locale}
+          placement="stub-pair"
+          title={locale === "en" ? "US city comparisons that are ready" : "Comparaciones entre ciudades de EE. UU. ya disponibles"}
+          sub={locale === "en" ? "Price levels from BEA 2024 and median rent from the Census ACS, with sources on each page." : "Niveles de precios de la BEA 2024 y alquiler mediano del Census ACS, con las fuentes en cada página."}
+        />
       )}
       <section className="mt-10">
         <h2 className="mag-h2 text-xl mb-3">{t.calcs}</h2>
