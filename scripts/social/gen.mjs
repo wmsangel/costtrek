@@ -109,7 +109,9 @@ const svgDoc = (w, h, body) =>
 
 // ---- templates -------------------------------------------------------------
 function tplCover(w, h, s) {
-  const titleLines = wrap(s.title, 74, w - PAD * 2, 700);
+  // The profile grid shows a 3:4 crop, which cuts 135px off each side of a square cover.
+  const X = w === h ? 170 : PAD;
+  const titleLines = wrap(s.title, 74, w - X * 2, 700);
   const tY = h - PAD - (titleLines.length - 1) * 82 - 24;
   return svgDoc(
     w,
@@ -119,11 +121,11 @@ function tplCover(w, h, s) {
        <stop offset="1" stop-color="#241f1b"/></linearGradient></defs>
      <rect width="${w}" height="${h}" fill="url(#g)"/>
      <path d="M0 ${h} L0 ${h - 150} C ${w * 0.3} ${h - 250}, ${w * 0.6} ${h - 90}, ${w} ${h - 200} L ${w} ${h} Z" fill="${C.accent}" opacity="0.18"/>
-     <rect x="${PAD}" y="${PAD}" width="60" height="6" rx="3" fill="${C.accent}"/>
-     ${wordmark(PAD, PAD + 52, true)}
-     ${kicker(PAD, tY - 80, s.rubric, "#e3a07f")}
-     ${tspans(titleLines, PAD, tY, 82, `font-family="${FONT}" font-weight="700" font-size="74" fill="#fff"`)}
-     <text x="${PAD}" y="${h - PAD + 20}" font-family="${FONT}" font-weight="500" font-size="26" fill="rgba(255,255,255,0.6)">${esc(BRAND.domain)} · swipe →</text>`,
+     <rect x="${X}" y="${PAD}" width="60" height="6" rx="3" fill="${C.accent}"/>
+     ${wordmark(X, PAD + 52, true)}
+     ${kicker(X, tY - 80, s.rubric, "#e3a07f")}
+     ${tspans(titleLines, X, tY, 82, `font-family="${FONT}" font-weight="700" font-size="74" fill="#fff"`)}
+     <text x="${X}" y="${h - PAD + 20}" font-family="${FONT}" font-weight="500" font-size="26" fill="rgba(255,255,255,0.6)">${esc(BRAND.domain)} · swipe →</text>`,
   );
 }
 
