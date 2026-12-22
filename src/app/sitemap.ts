@@ -64,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const co = getCountry(code);
     if (co) paths.push({ path: `country/${countrySlug(co)}`, priority: 0.7 });
   }
+  paths.push({ path: "cost-of-living", priority: 0.8 });
   for (const c of CITIES) {
     paths.push({ path: cityPath(c).replace(/^\//, ""), priority: 0.7 });
   }

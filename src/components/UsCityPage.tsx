@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
 import TrackedLink from "@/components/TrackedLink";
@@ -26,8 +27,9 @@ export default function UsCityPage({ locale, slug }: { locale: TextLocale; slug:
 
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(locale, [{ name: ui.home, path: "" }, { name: ui.crumb, path: `cost-of-living/${slug}` }, { name, path: `cost-of-living/${slug}` }])} />
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: ui.home, path: "" }, { name: ui.crumb, path: "cost-of-living" }, { name, path: `cost-of-living/${slug}` }])} />
       <div className="mx-auto max-w-5xl px-4 pt-4">
+        <Breadcrumbs items={[{ name: ui.home, href: `/${locale}` }, { name: locale === "en" ? "Cost of living" : "Coste de vida", href: `/${locale}/cost-of-living` }, { name }]} />
         <header className="cover px-6 sm:px-10 py-10 sm:py-12">
           <Mountains className="cover-mts text-[var(--mustard-ink)]" />
           <p className="text-sm font-semibold uppercase tracking-wide opacity-80">{ui.crumb}</p>

@@ -28,7 +28,7 @@ export function contentIndexable(path: string): boolean {
   // US city-vs-city pages: curated pairs on BEA RPP + Census ACS (stage 3, 16.12.2026).
   if (section === "compare") return !!slug && !sub && OPEN_US_PAIRS.has(slug);
   // US city pages: built only from BEA RPP 2024 + Census ACS 2023 (stage 2, 13.12.2026).
-  if (section === "cost-of-living") return !!slug && !sub && US_CITY_SLUGS.has(slug);
+  if (section === "cost-of-living") return !sub && (!slug || US_CITY_SLUGS.has(slug));
   if (section === "calculators") return !slug || (!sub && MATH_CALCULATORS.has(slug));
   return !slug && PLAIN_PAGES.has(section);
 }

@@ -284,3 +284,22 @@ h1, h2, h3, .display {
 @media (prefers-reduced-motion: reduce) {
   .ny-garland { animation: none; }
 }
+
+/* New Year greeting strip: own explicit colours, identical in both themes. */
+.ny-banner { display: none; }
+html[data-ny] .ny-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 2px 8px 2px 16px;
+  background: #1f2a44;
+  color: #fff6dc;
+  border-bottom: 3px solid #f4c020;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.ny-banner p { padding: 6px 0; }
+.ny-banner a { color: #ffd34d; font-weight: 700; text-decoration: underline; white-space: nowrap; }
+.ny-banner button { flex: none; width: 44px; height: 44px; font-size: 1.5rem; color: #fff6dc; cursor: pointer; }
+@media print { html[data-ny] .ny-banner { display: none; } }

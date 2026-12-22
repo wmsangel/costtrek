@@ -19,6 +19,8 @@ import TravelpayoutsScript from "@/components/TravelpayoutsScript";
 import Analytics from "@/components/Analytics";
 import ClickTracker from "@/components/ClickTracker";
 import NewYear from "@/components/NewYear";
+import NewYearBanner from "@/components/NewYearBanner";
+import { NY_SCRIPT } from "@/lib/newYear";
 import JsonLd from "@/components/JsonLd";
 import {
   OG_LOCALE,
@@ -132,6 +134,8 @@ export default async function LocaleLayout({
   return (
     <html
       lang={LOCALE_BCP47[locale]}
+      // The theme and New Year scripts set data attributes before hydration.
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} h-full antialiased`}
     >
       <head>
@@ -165,8 +169,10 @@ export default async function LocaleLayout({
             __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}}catch(e){}})();`,
           }}
         />
+        <script dangerouslySetInnerHTML={{ __html: NY_SCRIPT }} />
         <JsonLd data={organizationJsonLd()} />
         <div className="h-1.5 bg-[var(--accent-2)]" />
+        <NewYearBanner locale={locale as Locale} />
         <header className="relative border-b border-[var(--border)]">
           <NewYear />
           <div className="mx-auto max-w-5xl px-4 h-16 flex items-center justify-between">
@@ -177,6 +183,14 @@ export default async function LocaleLayout({
               Cost<span className="gradient-text">Trek</span>
             </Link>
             <div className="flex items-center gap-2">
+              {(locale === "en" || locale === "es") && (
+                <Link
+                  href={`/${locale}/cost-of-living`}
+                  className="inline-flex items-center min-h-[44px] text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] px-2"
+                >
+                  {locale === "en" ? "US cities" : "Ciudades"}
+                </Link>
+              )}
               <Link
                 href={`/${locale}/calculators`}
                 className="hidden sm:inline text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] px-2"

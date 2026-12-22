@@ -2,12 +2,15 @@ import { describe, expect, it } from "vitest";
 import { PLAN } from "../scripts/social/plan-4w.mjs";
 import { contentIndexable } from "@/lib/seo/quality";
 
+type Post = { id: string; date: string; format: string; page: string; link: string; caption: string; hashtags: string; slides: unknown[] };
+const POSTS = PLAN as Post[];
+
 const BANNED = /placeholder|lorem ipsum|\bTODO\b|\bFIXME\b|\bTBD\b|coming soon|estimat/i;
 
 describe("Instagram 4-week plan", () => {
   it("links only to indexable pages, with a source and no stub words", () => {
     const dates = new Set<string>();
-    for (const p of PLAN as any[]) {
+    for (const p of POSTS) {
       expect(contentIndexable(p.page.replace(/^\/(en|es)\/?/, "")), p.id).toBe(true);
       expect(p.link).toContain("utm_source=instagram");
       expect(`${p.caption} ${JSON.stringify(p.slides)}`).not.toMatch(BANNED);
@@ -19,7 +22,7 @@ describe("Instagram 4-week plan", () => {
   });
 
   it("follows the network rules: 5 hashtags, own captions, reels at least half and two a week", () => {
-    const plan = PLAN as any[];
+    const plan = POSTS;
     for (const p of plan) expect(p.hashtags.split(" ").filter((t: string) => t.startsWith("#")), p.id).toHaveLength(5);
     expect(new Set(plan.map((p) => p.hashtags)).size).toBe(plan.length);
     expect(new Set(plan.map((p) => p.caption.slice(0, 25))).size).toBe(plan.length);

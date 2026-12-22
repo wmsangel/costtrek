@@ -1,4 +1,5 @@
 import Faq from "@/components/Faq";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import TrackedLink from "@/components/TrackedLink";
 import ToolTrack from "@/components/ToolTrack";
@@ -25,8 +26,9 @@ export default function UsComparePage({ locale, a, b }: { locale: TextLocale; a:
 
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(locale, [{ name: ui.home, path: "" }, { name: ui.crumb, path }, { name: ui.title, path }])} />
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: ui.home, path: "" }, { name: locale === "en" ? "Cost of living" : "Coste de vida", path: "cost-of-living" }, { name: ui.title, path }])} />
       <div className="mx-auto max-w-5xl px-4 pt-4">
+        <Breadcrumbs items={[{ name: ui.home, href: `/${locale}` }, { name: locale === "en" ? "Cost of living" : "Coste de vida", href: `/${locale}/cost-of-living` }, { name: ui.title }]} />
         <header className="cover px-6 sm:px-10 py-10 sm:py-12">
           <Mountains className="cover-mts text-[var(--mustard-ink)]" />
           <p className="text-sm font-semibold uppercase tracking-wide opacity-80">{ui.crumb}</p>
