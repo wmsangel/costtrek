@@ -17,4 +17,19 @@ describe("Instagram 4-week plan", () => {
     }
     expect(PLAN.length).toBe(12);
   });
+
+  it("follows the network rules: 5 hashtags, own captions, reels at least half and two a week", () => {
+    const plan = PLAN as any[];
+    for (const p of plan) expect(p.hashtags.split(" ").filter((t: string) => t.startsWith("#")), p.id).toHaveLength(5);
+    expect(new Set(plan.map((p) => p.hashtags)).size).toBe(plan.length);
+    expect(new Set(plan.map((p) => p.caption.slice(0, 25))).size).toBe(plan.length);
+    const reels = plan.filter((p) => p.format === "reel");
+    expect(reels.length * 2).toBeGreaterThanOrEqual(plan.length);
+    for (let w = 0; w < 4; w++) {
+      const from = Date.parse("2026-12-19") + w * 7 * 864e5;
+      const week = reels.filter((p) => Date.parse(p.date) >= from && Date.parse(p.date) < from + 7 * 864e5);
+      // Week one opened with a carousel that was already published.
+      expect(week.length, `week ${w + 1}`).toBeGreaterThanOrEqual(w === 0 ? 1 : 2);
+    }
+  });
 });

@@ -18,6 +18,8 @@
  * Output: scripts/social/out/<post-id>/<n>.png  +  out/manifest.json
  */
 import sharp from "sharp";
+import { spawn, execFileSync } from "node:child_process";
+import { once } from "node:events";
 import { mkdir, writeFile, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -50,6 +52,22 @@ const FEED = { w: 1080, h: 1080 };
 const STORY = { w: 1080, h: 1920 };
 const PAD = 96;
 
+const FPS = 30, HOLD = 3.6, FADE = 0.4;
+
+// ---- reel animation -------------------------------------------------------
+// T is the time in seconds inside one slide; null renders the finished still.
+// Elements slide in one after another and then hold; the background never moves.
+let T = null;
+let lastSlide = false;
+const A = (order, content) => {
+  if (T === null) return content;
+  const p = Math.min(1, Math.max(0, (T - 0.1 - order * 0.22) / 0.6));
+  // Text leaves before the cross-fade, so two slides never overlap (the last one stays).
+  const out = lastSlide ? 1 : Math.min(1, Math.max(0, (HOLD - FADE - T) / 0.25));
+  const e = (1 - (1 - p) ** 3) * out;
+  return `<g opacity="${e.toFixed(3)}" transform="translate(${(-70 * (1 - e)).toFixed(1)},0)">${content}</g>`;
+};
+
 // ---- helpers ---------------------------------------------------------------
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -76,12 +94,12 @@ function wrap(text, fontSize, maxWidth, weight = 400) {
   return out;
 }
 
-function tspans(lines, x, startY, lineH, attrs) {
+function tspans(lines, x, startY, lineH, attrs, order = null) {
   return lines
-    .map(
-      (ln, i) =>
-        `<text x="${x}" y="${startY + i * lineH}" ${attrs}>${esc(ln)}</text>`,
-    )
+    .map((ln, i) => {
+      const t = `<text x="${x}" y="${startY + i * lineH}" ${attrs}>${esc(ln)}</text>`;
+      return order === null ? t : A(order + i, t);
+    })
     .join("");
 }
 
@@ -112,7 +130,10 @@ function tplCover(w, h, s) {
   // The profile grid shows a 3:4 crop, which cuts 135px off each side of a square cover.
   const X = w === h ? 170 : PAD;
   const titleLines = wrap(s.title, 74, w - X * 2, 700);
-  const tY = h - PAD - (titleLines.length - 1) * 82 - 24;
+  const tall = h > 1500;
+  // Reels keep the text clear of the app's bottom and right-hand controls.
+  const tY = tall ? 900 : h - PAD - (titleLines.length - 1) * 82 - 24;
+  const top = tall ? 240 : PAD;
   return svgDoc(
     w,
     h,
@@ -121,11 +142,11 @@ function tplCover(w, h, s) {
        <stop offset="1" stop-color="#241f1b"/></linearGradient></defs>
      <rect width="${w}" height="${h}" fill="url(#g)"/>
      <path d="M0 ${h} L0 ${h - 150} C ${w * 0.3} ${h - 250}, ${w * 0.6} ${h - 90}, ${w} ${h - 200} L ${w} ${h} Z" fill="${C.accent}" opacity="0.18"/>
-     <rect x="${X}" y="${PAD}" width="60" height="6" rx="3" fill="${C.accent}"/>
-     ${wordmark(X, PAD + 52, true)}
-     ${kicker(X, tY - 80, s.rubric, "#e3a07f")}
-     ${tspans(titleLines, X, tY, 82, `font-family="${FONT}" font-weight="700" font-size="74" fill="#fff"`)}
-     <text x="${X}" y="${h - PAD + 20}" font-family="${FONT}" font-weight="500" font-size="26" fill="rgba(255,255,255,0.6)">${esc(BRAND.domain)} · swipe →</text>`,
+     <rect x="${X}" y="${top}" width="60" height="6" rx="3" fill="${C.accent}"/>
+     ${wordmark(X, top + 52, true)}
+     ${A(0, kicker(X, tY - 80, s.rubric, "#e3a07f"))}
+     ${tspans(titleLines, X, tY, 82, `font-family="${FONT}" font-weight="700" font-size="74" fill="#fff"`, 1)}
+     ${A(4, `<text x="${X}" y="${tall ? tY + titleLines.length * 82 + 40 : h - PAD + 20}" font-family="${FONT}" font-weight="500" font-size="26" fill="rgba(255,255,255,0.6)">${esc(BRAND.domain)}${tall ? "" : " · swipe →"}</text>`)}`,
   );
 }
 
@@ -135,9 +156,9 @@ function tplText(w, h, s) {
   const headLines = wrap(s.heading, hs, w - PAD * 2, 700);
   const bodyLines = wrap(s.body, bs, w - PAD * 2, 400);
   let y = tall ? 520 : PAD + 150;
-  const head = tspans(headLines, PAD, y, hs + 10, `font-family="${FONT}" font-weight="700" font-size="${hs}" fill="${C.ink}"`);
+  const head = tspans(headLines, PAD, y, hs + 10, `font-family="${FONT}" font-weight="700" font-size="${hs}" fill="${C.ink}"`, 0);
   y += headLines.length * (hs + 10) + 44;
-  const body = tspans(bodyLines, PAD, y, bs + 18, `font-family="${FONT}" font-weight="400" font-size="${bs}" fill="${C.inkSoft}"`);
+  const body = tspans(bodyLines, PAD, y, bs + 18, `font-family="${FONT}" font-weight="400" font-size="${bs}" fill="${C.inkSoft}"`, headLines.length + 1);
   return svgDoc(
     w,
     h,
@@ -179,15 +200,18 @@ function tplChecklist(w, h, s) {
 
 function tplCta(w, h, s) {
   const titleLines = wrap(s.title, 70, w - PAD * 2, 700);
-  let y = PAD + 150;
-  const title = tspans(titleLines, PAD, y, 80, `font-family="${FONT}" font-weight="700" font-size="70" fill="#fff"`);
+  const tall = h > 1500;
+  let y = tall ? 620 : PAD + 150;
+  const plateY = tall ? 1340 : h - PAD - 96;
+  const title = tspans(titleLines, PAD, y, 80, `font-family="${FONT}" font-weight="700" font-size="70" fill="#fff"`, 0);
   y += titleLines.length * 80 + 30;
   let sub = "";
   if (s.subtitle) {
     const subLines = wrap(s.subtitle, 36, w - PAD * 2, 400);
-    sub = tspans(subLines, PAD, y, 50, `font-family="${FONT}" font-weight="400" font-size="36" fill="rgba(255,255,255,0.9)"`);
+    sub = tspans(subLines, PAD, y, 50, `font-family="${FONT}" font-weight="400" font-size="36" fill="rgba(255,255,255,0.9)"`, titleLines.length);
   }
-  const plate = s.link || BRAND.domain;
+  // A long path does not fit the pill; the full link is in the caption and the bio.
+  const plate = s.link && s.link.length <= 34 ? s.link : BRAND.domain;
   return svgDoc(
     w,
     h,
@@ -195,10 +219,10 @@ function tplCta(w, h, s) {
      <rect x="${PAD}" y="${PAD}" width="60" height="6" rx="3" fill="#fff" opacity="0.8"/>
      ${wordmark(PAD, PAD + 52, true, "rgba(255,255,255,0.72)")}
      ${title}${sub}
-     <g>
-       <rect x="${PAD}" y="${h - PAD - 96}" width="${Math.min(w - PAD * 2, 120 + plate.length * 20)}" height="72" rx="36" fill="#fff"/>
-       <text x="${PAD + 36}" y="${h - PAD - 50}" font-family="${FONT}" font-weight="600" font-size="32" fill="${C.accent}">${esc(plate)} ↗</text>
-     </g>`,
+     ${A(titleLines.length + 2, `<g>
+       <rect x="${PAD}" y="${plateY}" width="${Math.min(w - PAD * 2, 120 + plate.length * 20)}" height="72" rx="36" fill="#fff"/>
+       <text x="${PAD + 36}" y="${plateY + 46}" font-family="${FONT}" font-weight="600" font-size="32" fill="${C.accent}">${esc(plate)} ↗</text>
+     </g>`)}`,
   );
 }
 
@@ -260,6 +284,42 @@ async function render(slide, size, file) {
   await sharp(Buffer.from(svg)).png().toFile(file);
 }
 
+
+/** One clip per slide (animated text), joined with soft cross-fades. */
+async function renderReel(post, dir) {
+  const clips = [];
+  for (let i = 0; i < post.slides.length; i++) {
+    const slide = post.slides[i];
+    lastSlide = i === post.slides.length - 1;
+    const clip = join(dir, `clip${i}.mp4`);
+    const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-",
+      "-vf", "format=yuv420p", "-c:v", "libx264", clip], { stdio: ["pipe", "inherit", "inherit"] });
+    const done = new Promise((ok, fail) => ff.on("close", (c) => (c ? fail(new Error(`ffmpeg ${c}`)) : ok())));
+    let frame = null;
+    for (let n = 0; n < HOLD * FPS; n++) {
+      T = n / FPS;
+      // Once everything has arrived the frame stops changing, so reuse it.
+      if (n <= 2.6 * FPS || n >= (HOLD - FADE - 0.3) * FPS || !frame) frame = await sharp(Buffer.from(TEMPLATES[slide.type](STORY.w, STORY.h, slide))).png().toBuffer();
+      if (!ff.stdin.write(frame)) await once(ff.stdin, "drain");
+    }
+    ff.stdin.end();
+    await done;
+    clips.push(clip);
+  }
+  T = null;
+  let chain = "", last = "[0:v]";
+  for (let i = 1; i < clips.length; i++) {
+    chain += `${last}[${i}:v]xfade=transition=fade:duration=${FADE}:offset=${(i * (HOLD - FADE)).toFixed(2)}[x${i}];`;
+    last = `[x${i}]`;
+  }
+  await mkdir(join(OUT, "reels"), { recursive: true });
+  const file = join(OUT, "reels", `${post.id}.mp4`);
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...clips.flatMap((c) => ["-i", c]), "-filter_complex", chain.slice(0, -1),
+    "-map", last, "-c:v", "libx264", "-r", String(FPS), "-pix_fmt", "yuv420p", "-movflags", "+faststart", file]);
+  for (const c of clips) await rm(c);
+  process.stdout.write(`  ✓ reels/${post.id}.mp4\n`);
+}
+
 async function main() {
   await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
@@ -277,6 +337,7 @@ async function main() {
       files.push(`${post.id}/${name}`);
       process.stdout.write(`  ✓ ${post.id}/${name}\n`);
     }
+    if (post.kind === "reel") await renderReel(post, dir);
     manifest.push({
       id: post.id,
       day: post.day,
