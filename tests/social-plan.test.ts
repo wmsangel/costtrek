@@ -18,7 +18,7 @@ describe("Instagram 4-week plan", () => {
       expect(dates.has(p.date)).toBe(false);
       dates.add(p.date);
     }
-    expect(PLAN.length).toBe(12);
+    expect(PLAN.length).toBe(13);
   });
 
   it("follows the network rules: 5 hashtags, own captions, reels at least half and two a week", () => {

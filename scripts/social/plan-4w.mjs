@@ -91,6 +91,18 @@ export const PLAN = [
   pair("d02", "Tue", "2026-12-22", "reel", "san-francisco-ca", "seattle-wa",
     (v) => `Weighing a move between ${v.L} and ${v.H}? Official price levels put them at ${v.lo} and ${v.hi} (US = 100), a ${v.gap}% difference overall. The widest single gap is in ${v.part} (${v.partHi} vs ${v.partLo}). On that basis ${v.base} in ${v.L} matches about ${v.eq} in ${v.H}, before taxes. Which of the two are you leaning to?`,
     "#sanfrancisco #seattle #costofliving #techjobs #relocation"),
+  {
+    id: "n01", day: "Wed", date: "2026-12-23", format: "reel", kind: "reel", rubric: "New on CostTrek",
+    page: "/en/cost-of-living", link: `costtrek.com/en/cost-of-living?utm_source=instagram&utm_medium=social&utm_campaign=news`,
+    caption: `New on CostTrek: all 24 US metro areas in one table. Sort by price level or median rent, type your income to see what matches it elsewhere, and take the whole thing home as a CSV. Link in bio.\n\n${SRC_BEA}`,
+    hashtags: "#newfeature #datatable #uscities #movingplanner #salarycomparison",
+    slides: [
+      { type: "cover", rubric: "New on CostTrek", title: "24 US metros\nin one table" },
+      { type: "text", heading: "Sort it your way", body: `By price level, housing, goods, utilities or median rent. Today the top is ${NAME[top[0]]} at ${n1(C(top[0]).allItems)} (US = 100).` },
+      { type: "text", heading: "Add your income", body: `Pick where you live and see the same purchasing power in every metro. $100,000 in ${NAME[bottom[0]]} matches about ${usd(Math.round((100000 * C(top[0]).allItems) / C(bottom[0]).allItems / 100) * 100)} in ${NAME[top[0]]}, before taxes.` },
+      { type: "cta", title: "Free, with CSV download", subtitle: "Sources shown on the page", link: "costtrek.com/en/cost-of-living" },
+    ],
+  },
   pair("d03", "Thu", "2026-12-24", "reel", "austin-tx", "dallas-tx",
     (v) => `Two Texas metros, two price tags. ${v.H} sits at ${v.hi} against ${v.lo} for ${v.L}, so ${v.H} runs ${v.gap}% higher. The four groups differ most in ${v.part}: ${v.partHi} vs ${v.partLo}. The rent figures for both are on the comparison page, link in bio.`,
     "#austin #dallas #texasliving #movingtotexas #costofliving"),

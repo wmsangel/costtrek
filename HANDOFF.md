@@ -141,3 +141,10 @@ Googlebot-UA: 200 на home, es, hub калькуляторов, 3 кальку�
 - План: scripts/social/plan-4w.mjs (цифры считаются из JSON источников), AUTOPOST.md, ig-posted.json, reel.mjs. Старый plan.mjs (Сингапур, Дубай, оценки) не использовать: ссылки на скрытые гайды и цифры без источника.
 - Задача по расписанию costtrek-ig-autopost (сб/вт/чт 14:00), создана новой (режим прав сессии у неё не сохранён, при запуске может спрашивать).
 - Ежедневная рассылка бота (launchd com.costtrek.social-daily) остаётся выключенной.
+
+## 22.12
+
+- Хаб /cost-of-living/: src/app/[locale]/cost-of-living/page.tsx, usHubText.ts, UsMetroTable.tsx (события tool us-metro-table, download csv).
+- Новогодняя полоса: NewYearBanner.tsx + src/lib/newYear.ts, окно 24.12.2026–10.01.2027, потом не показывается (код можно удалить).
+- Instagram: gen.mjs сам собирает mp4 рилсов (reel.mjs удалён); правила сети в izn.project.stats/rhythm/IG-RULES.md.
+- Осталось из плана: salary-converter (30.12).
