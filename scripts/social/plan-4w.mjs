@@ -98,7 +98,7 @@ export const PLAN = [
     hashtags: "#newfeature #datatable #uscities #movingplanner #salarycomparison",
     slides: [
       { type: "cover", rubric: "New on CostTrek", title: "24 US metros\nin one table" },
-      { type: "text", heading: "Sort it your way", body: `By price level, housing, goods, utilities or median rent. Today the top is ${NAME[top[0]]} at ${n1(C(top[0]).allItems)} (US = 100).` },
+      { type: "text", heading: "Sort it your way", body: `By price level, housing, goods, utilities or median rent. In the 2024 figures the top is ${NAME[top[0]]} at ${n1(C(top[0]).allItems)} (US = 100).` },
       { type: "text", heading: "Add your income", body: `Pick where you live and see the same purchasing power in every metro. $100,000 in ${NAME[bottom[0]]} matches about ${usd(Math.round((100000 * C(top[0]).allItems) / C(bottom[0]).allItems / 100) * 100)} in ${NAME[top[0]]}, before taxes.` },
       { type: "cta", title: "Free, with CSV download", subtitle: "Sources shown on the page", link: "costtrek.com/en/cost-of-living" },
     ],

@@ -21,6 +21,13 @@ describe("Instagram 4-week plan", () => {
     expect(PLAN.length).toBe(13);
   });
 
+  it("dates posts only on days the schedule runs (Tue, Thu, Sat)", () => {
+    // n01 was dated a Wednesday by mistake and goes out as a catch-up on 24.12.
+    for (const p of POSTS.filter((x) => x.id !== "n01")) {
+      expect([2, 4, 6], p.id).toContain(new Date(`${p.date}T00:00:00Z`).getUTCDay());
+    }
+  });
+
   it("follows the network rules: 5 hashtags, own captions, reels at least half and two a week", () => {
     const plan = POSTS;
     for (const p of plan) expect(p.hashtags.split(" ").filter((t: string) => t.startsWith("#")), p.id).toHaveLength(5);
