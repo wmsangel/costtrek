@@ -270,6 +270,10 @@ export default async function LocaleLayout({
           strategy="afterInteractive"
           src="https://b.izntools.com/b.js"
         />
+        {/* New Year snow and snowman along the bottom edge (owner, 2026-12-23). Shared network
+            script, switches itself off after 2027-01-14 — remove this line then. Canvas is
+            pointer-events:none, z-index 40; the feedback FAB is raised to 41 to draw above it. */}
+        <Script id="izn-snow" strategy="afterInteractive" src="https://b.izntools.com/snow.js" />
         <Script
           id="cf-beacon"
           strategy="afterInteractive"

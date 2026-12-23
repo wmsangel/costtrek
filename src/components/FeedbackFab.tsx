@@ -67,7 +67,7 @@ export default function FeedbackFab({
   return (
     <div
       ref={ref}
-      className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2 print:hidden"
+      className="fixed bottom-4 right-4 z-[41] flex flex-col items-end gap-2 print:hidden"
     >
       {open && (
         <div className="flex flex-col gap-1 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2 shadow-[var(--shadow-lg)]">
