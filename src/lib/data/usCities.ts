@@ -45,6 +45,12 @@ export type UsCityStats = {
   neighbours: { slug: string; allItems: number }[];
 };
 
+/** All-items and housing price level for every published year. */
+export function priceHistory(slug: string): { years: number[]; allItems: number[]; housing: number[] } | null {
+  const h = (bea.history as Record<string, { allItems: number[]; housing: number[] }>)[slug];
+  return h ? { years: bea.years, ...h } : null;
+}
+
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
 export function usCityStats(slug: string): UsCityStats | null {

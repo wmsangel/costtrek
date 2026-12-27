@@ -1,3 +1,4 @@
+import { SOURCES } from "@/lib/data/usCities";
 import Link from "next/link";
 import type { Metadata } from "next";
 import UsPairLinks from "@/components/UsPairLinks";
@@ -112,7 +113,7 @@ export default function SectionUpdating({
           locale={locale}
           placement="stub-pair"
           title={locale === "en" ? "US city comparisons that are ready" : "Comparaciones entre ciudades de EE. UU. ya disponibles"}
-          sub={locale === "en" ? "Price levels from BEA 2024 and median rent from the Census ACS, with sources on each page." : "Niveles de precios de la BEA 2024 y alquiler mediano del Census ACS, con las fuentes en cada página."}
+          sub={locale === "en" ? `Price levels from BEA ${SOURCES.bea.year} and median rent from the Census ACS, with sources on each page.` : `Niveles de precios de la BEA ${SOURCES.bea.year} y alquiler mediano del Census ACS, con las fuentes en cada página.`}
         />
       )}
       <section className="mt-10">

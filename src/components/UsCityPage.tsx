@@ -11,6 +11,8 @@ import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { MEASURES, SOURCES, usCityStats } from "@/lib/data/usCities";
 import { usCityText, type TextLocale } from "@/lib/content/usCityText";
 import UsPairLinks from "@/components/UsPairLinks";
+import PriceHistory from "@/components/PriceHistory";
+import { priceHistoryText } from "@/lib/content/priceHistoryText";
 
 /**
  * City page for the 24 US metros, built only from BEA RPP and Census ACS figures
@@ -24,6 +26,7 @@ export default function UsCityPage({ locale, slug }: { locale: TextLocale; slug:
   const neighbours = s.neighbours.map((n) => getCity(n.slug)).filter((c): c is NonNullable<typeof c> => !!c);
   const txt = usCityText(locale, localizedCityLabel(locale, city), s, neighbours.map((c) => localizedCityLabel(locale, c)));
   const { ui } = txt;
+  const history = priceHistoryText(locale, name, slug);
 
   return (
     <>
@@ -62,6 +65,8 @@ export default function UsCityPage({ locale, slug }: { locale: TextLocale; slug:
             </table>
           </div>
         </section>
+
+        {history && <PriceHistory locale={locale} slug={slug} data={history} />}
 
         <section className="mt-12">
           <h2 className="mag-h2 mb-3">{ui.standsTitle}</h2>

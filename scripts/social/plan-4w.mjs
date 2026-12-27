@@ -1,7 +1,7 @@
 /**
  * CostTrek Instagram plan, 4 weeks (12 posts, 19.12.2026-14.01.2027), 3 a week
  * (Sat, Tue, Thu) at 14:00 Bishkek. Every number is computed here from the same two
- * sources the site uses: BEA Regional Price Parities 2024 (released 19.02.2026) and
+ * sources the site uses: BEA Regional Price Parities (year and release date from bea-rpp.json) and
  * Census ACS 2023 median gross rent. Nothing is typed by hand, so nothing can drift
  * from the site. Each post links to a live, indexable page of costtrek.com.
  */
@@ -53,7 +53,7 @@ function pair(id, day, date, format, x, y, text, hashtags) {
       { type: "text", heading: `${H} is ${n1(gap)}% above ${L}`, body: `Price level ${n1(C(hi).allItems)} in ${H} against ${n1(C(lo).allItems)} in ${L} (US average = 100).` },
       { type: "text", heading: `The gap sits in ${label[big].toLowerCase()}`, body: `${label[big]}: ${n1(C(hi)[big])} in ${H}, ${n1(C(lo)[big])} in ${L}. The other three groups differ by less.` },
       { type: "text", heading: "Same purchasing power", body: `${usd(100000)} in ${L} is about ${usd(eq)} in ${H}, going by the all-items price levels. Taxes are not included.` },
-      { type: "cta", title: "Full comparison with rent and sources", subtitle: "BEA 2024, Census ACS 2023", link: `costtrek.com/en/compare/${key}` },
+      { type: "cta", title: "Full comparison with rent and sources", subtitle: `BEA ${bea.year}, Census ACS 2023`, link: `costtrek.com/en/compare/${key}` },
     ],
   };
 }
@@ -98,7 +98,7 @@ export const PLAN = [
     hashtags: "#newfeature #datatable #uscities #movingplanner #salarycomparison",
     slides: [
       { type: "cover", rubric: "New on CostTrek", title: "24 US metros\nin one table" },
-      { type: "text", heading: "Sort it your way", body: `By price level, housing, goods, utilities or median rent. In the 2024 figures the top is ${NAME[top[0]]} at ${n1(C(top[0]).allItems)} (US = 100).` },
+      { type: "text", heading: "Sort it your way", body: `By price level, housing, goods, utilities or median rent. In the ${bea.year} figures the top is ${NAME[top[0]]} at ${n1(C(top[0]).allItems)} (US = 100).` },
       { type: "text", heading: "Add your income", body: `Pick where you live and see the same purchasing power in every metro. $100,000 in ${NAME[bottom[0]]} matches about ${usd(Math.round((100000 * C(top[0]).allItems) / C(bottom[0]).allItems / 100) * 100)} in ${NAME[top[0]]}, before taxes.` },
       { type: "cta", title: "Free, with CSV download", subtitle: "Sources shown on the page", link: "costtrek.com/en/cost-of-living" },
     ],

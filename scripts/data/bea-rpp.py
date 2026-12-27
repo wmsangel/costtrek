@@ -4,6 +4,7 @@ Usage: python3 -I scripts/data/bea-rpp.py <path/to/MARPP.zip> <retrieved YYYY-MM
 Source: https://apps.bea.gov/regional/zip/MARPP.zip (read as data, never extracted).
 """
 import csv, hashlib, io, json, re, sys, zipfile
+from datetime import datetime
 from pathlib import Path
 
 # City slug -> CBSA code of its metropolitan statistical area.
@@ -23,6 +24,11 @@ name = next(n for n in archive.namelist() if re.fullmatch(r"MARPP_MSA_\d{4}_\d{4
 rows = list(csv.reader(io.StringIO(archive.read(name).decode("utf-8", "replace"))))
 header = rows[0]
 year = header[-1]
+years = [h for h in header if re.fullmatch(r"\d{4}", h)]
+# The release date is printed in the file's own footer ("Last updated: December 10, 2026-- ...").
+stamp = next(m.group(1) for r in rows for c in r if (m := re.search(r"Last updated: (\w+ \d{1,2}, \d{4})", c)))
+released = datetime.strptime(stamp, "%B %d, %Y").date().isoformat()
+history = {}
 by_code = {}
 for row in rows[1:]:
     if len(row) != len(header):
@@ -33,17 +39,21 @@ for row in rows[1:]:
     if line:
         m = by_code.setdefault(code, {"area": r["GeoName"].replace(" (Metropolitan Statistical Area)", "").strip()})
         m[line] = round(float(r[year]), 1)
+        if line in ("allItems", "housing") and code in CBSA.values():
+            history.setdefault(code, {})[line] = [round(float(r[y]), 1) for y in years]
 
 out = {
     "source": "U.S. Bureau of Economic Analysis, Regional Price Parities by metropolitan statistical area",
     "url": "https://apps.bea.gov/regional/zip/MARPP.zip",
     "page": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
-    "released": "2026-02-19",
+    "released": released,
     "retrieved": retrieved,
     "sha256": hashlib.sha256(zip_path.read_bytes()).hexdigest(),
     "year": int(year),
     "base": "US = 100",
     "cities": {slug: {"cbsa": code, **by_code[code]} for slug, code in CBSA.items()},
+    "years": [int(y) for y in years],
+    "history": {slug: history[code] for slug, code in CBSA.items()},
 }
 dest = Path(__file__).resolve().parents[2] / "src/lib/data/sources/bea-rpp.json"
 dest.write_text(json.dumps(out, indent=2) + "\n")

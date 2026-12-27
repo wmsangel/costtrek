@@ -7,7 +7,7 @@ const BANNED = /placeholder|lorem ipsum|\bTODO\b|\bFIXME\b|\bTBD\b|coming soon|\
 describe("US city page draft (stage 2)", () => {
   it("covers all 24 metros with sourced figures", () => {
     expect(US_CITY_SLUGS.size).toBe(24);
-    expect(SOURCES.bea.year).toBe(2024);
+    expect(SOURCES.bea.year).toBe(2025);
     for (const slug of US_CITY_SLUGS) {
       const s = usCityStats(slug)!;
       expect(s.rank).toBeGreaterThanOrEqual(1);
@@ -26,7 +26,7 @@ describe("US city page draft (stage 2)", () => {
         const t = usCityText(l, slug, s, ["A", "B"]);
         const all = [t.lead, t.stands, t.rent ?? "", t.near ?? "", ...t.faq.map((f) => f.q + f.a), t.ui.bea, t.ui.acs, t.ui.note].join(" ");
         expect(all, `${slug}/${l}`).not.toMatch(BANNED);
-        expect(t.lead).toContain("2024");
+        expect(t.lead).toContain("2025");
         expect(t.faq.length).toBeGreaterThanOrEqual(3);
       }
     }
