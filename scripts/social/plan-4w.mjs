@@ -114,8 +114,20 @@ export const PLAN = [
     `Housing is the part of the bill that varies most between US metros. Biggest gap between the housing price level and the all-items level: ${byGap.map((s) => `${NAME[s]} (+${n1(gapOf(s))})`).join(", ")}. Link in bio.`,
     "/en", SRC_BEA, "#housingcosts #rentvsbuy #homebuying #usmetros #personalfinance"),
   pair("d05", "Tue", "2026-12-29", "reel", "new-york-ny", "miami-fl",
-    (v) => `Surprise for anyone who thinks sunshine comes cheaper: ${v.H} has the higher price level, ${v.hi} against ${v.lo} in ${v.L} (US = 100). The ${v.gap}% gap hides a wider one in ${v.part}: ${v.partHi} vs ${v.partLo}. Save this before you compare job offers.`,
+    (v) => `New York or Miami? On overall prices they are close: ${v.hi} for ${v.H} against ${v.lo} for ${v.L} (US = 100), ${v.gap}% apart. The split is much wider in ${v.part}: ${v.partHi} vs ${v.partLo}. Save this before you compare job offers.`,
     "#miami #newyork #movingtoflorida #joboffer #costofliving"),
+  {
+    id: "n02", day: "Tue", date: "2026-12-29", format: "reel", kind: "reel", rubric: "New on CostTrek",
+    page: "/en/cost-of-living/austin-tx", link: `costtrek.com/en/cost-of-living/austin-tx?utm_source=instagram&utm_medium=social&utm_campaign=news`,
+    caption: `The ${bea.year} official price levels are in, and every US city page now shows its history since ${bea.years[0]}. Austin example: ${n1(bea.history["austin-tx"].allItems[0])} then, ${n1(C("austin-tx").allItems)} now against a US average of 100, while its housing level rose from ${n1(bea.history["austin-tx"].housing[0])} to ${n1(C("austin-tx").housing)}. Link in bio.\n\n${SRC_BEA}`,
+    hashtags: "#austintexas #datarelease #housingmarket #pricehistory #uscities",
+    slides: [
+      { type: "cover", rubric: "New on CostTrek", title: `${bea.year} price data\nis live` },
+      { type: "text", heading: `Since ${bea.years[0]}`, body: "Each of the 24 metro pages now charts its price level year by year, compared with the US average of the same year." },
+      { type: "text", heading: "Austin, for example", body: `All items: ${n1(bea.history["austin-tx"].allItems[0])} in ${bea.years[0]}, ${n1(C("austin-tx").allItems)} in ${bea.year}. Housing: ${n1(bea.history["austin-tx"].housing[0])} then, ${n1(C("austin-tx").housing)} now.` },
+      { type: "cta", title: "See your metro", subtitle: "Chart, yearly table and CSV", link: "costtrek.com/en/cost-of-living" },
+    ],
+  },
   ranking("d06", "Thu", "2026-12-31", "reel", "Median rent,\n24 US metros",
     [
       { type: "text", heading: "Highest median gross rent", body: rented.slice(0, 5).map((s) => `${NAME[s]}: ${usd(rent(s))} a month`).join("\n") },

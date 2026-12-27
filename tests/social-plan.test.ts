@@ -15,10 +15,14 @@ describe("Instagram 4-week plan", () => {
       expect(p.link).toContain("utm_source=instagram");
       expect(`${p.caption} ${JSON.stringify(p.slides)}`).not.toMatch(BANNED);
       if (!/loan/.test(p.id) && p.id !== "d12") expect(p.caption, p.id).toMatch(/Source:/);
-      expect(dates.has(p.date)).toBe(false);
-      dates.add(p.date);
+      // A news post may share the day with a regular one (two a day at most).
+      if (!p.id.startsWith("n")) {
+        expect(dates.has(p.date), p.id).toBe(false);
+        dates.add(p.date);
+      }
+      expect(POSTS.filter((x) => x.date === p.date).length, p.date).toBeLessThanOrEqual(2);
     }
-    expect(PLAN.length).toBe(13);
+    expect(PLAN.length).toBe(14);
   });
 
   it("dates posts only on days the schedule runs (Tue, Thu, Sat)", () => {
