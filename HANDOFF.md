@@ -148,3 +148,9 @@ Googlebot-UA: 200 на home, es, hub калькуляторов, 3 кальку�
 - Новогодняя полоса: NewYearBanner.tsx + src/lib/newYear.ts, окно 24.12.2026–10.01.2027, потом не показывается (код можно удалить).
 - Instagram: gen.mjs сам собирает mp4 рилсов (reel.mjs удалён); правила сети в izn.project.stats/rhythm/IG-RULES.md.
 - Осталось из плана: salary-converter (30.12).
+
+## 27.12.2026: данные BEA 2025 и история цен
+
+- `scripts/data/bea-rpp.py <MARPP.zip> <дата>` берёт год и дату выпуска из файла и пишет ряд 2008–… (all items, housing). Следующий выпуск BEA ждать в декабре 2027; после обновления проверить подписи будущих постов (формулировки «кто дороже» могут перевернуться).
+- Блок на городской странице: `PriceHistory.tsx` + `priceHistoryText.ts`.
+- Отчёт «что у нас своё»: `research/own-value-2026-12.md`.
