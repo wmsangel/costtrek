@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Mountains from "@/components/Mountains";
-import NetworkStrip from "@/components/NetworkStrip";
 import {
   CITIES,
   cityPath,
@@ -128,7 +127,6 @@ export default async function Home({
         />
       )}
 
-      <NetworkStrip heading={dict.footer.network} />
     </div>
   );
 }
