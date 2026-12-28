@@ -52,19 +52,19 @@ const es: Record<string, (p: { l: Locale }) => React.ReactNode> = {
           >
             Regional Price Parities de la BEA
           </a>{" "}
-          reales (todos los conceptos, EE.&nbsp;UU. = 100, 2023).
+          reales (todos los conceptos, EE.&nbsp;UU. = 100, 2025).
         </li>
         <li>
           <strong>Los alquileres de las áreas metropolitanas de EE.&nbsp;UU.</strong>{" "}
           utilizan el alquiler bruto medio real del{" "}
           <a
-            href="https://data.census.gov/table?q=B25064"
+            href="https://censusreporter.org/tables/B25064/"
             rel="noopener"
             target="_blank"
           >
             U.S. Census Bureau ACS
           </a>{" "}
-          (2023).
+          (2024, Census Reporter).
         </li>
         <li>
           <strong>
@@ -167,20 +167,19 @@ const es: Record<string, (p: { l: Locale }) => React.ReactNode> = {
           >
             Regional Price Parities de la BEA
           </a>{" "}
-          (todos los conceptos, EE.&nbsp;UU. = 100, 2023, el último año en que la
-          BEA publicó las RPP metropolitanas).
+          (todos los conceptos, EE.&nbsp;UU. = 100, 2025).
         </li>
         <li>
           <strong>Alquileres metropolitanos de EE.&nbsp;UU. — reales.</strong> El
           alquiler bruto medio del{" "}
           <a
-            href="https://data.census.gov/table?q=B25064"
+            href="https://censusreporter.org/tables/B25064/"
             rel="noopener"
             target="_blank"
           >
             U.S. Census Bureau ACS
           </a>{" "}
-          (2023).
+          (2024, Census Reporter).
         </li>
         <li>
           <strong>Impuestos y visados — recopilados.</strong> Los resúmenes de

@@ -1,11 +1,11 @@
 /**
  * Sourced figures for the 24 US metros, derived only from the BEA Regional Price
  * Parities file (`sources/bea-rpp.json`) and the Census ACS median gross rent
- * (`sources/price-parities-2026-08.json`). Nothing here is estimated: ranks,
+ * (`sources/acs-rent.json`). Nothing here is estimated: ranks,
  * gaps and neighbours are computed from those two sources.
  */
 import bea from "./sources/bea-rpp.json";
-import census from "./sources/price-parities-2026-08.json";
+import acsRent from "./sources/acs-rent.json";
 
 export type Measure = "allItems" | "goods" | "housing" | "utilities" | "otherServices";
 export const MEASURES: Measure[] = ["allItems", "housing", "goods", "utilities", "otherServices"];
@@ -15,15 +15,19 @@ type Row = { slug: string; area: string } & Record<Measure, number> & { rent: nu
 
 const ROWS: Row[] = Object.entries(bea.cities).map(([slug, c]) => {
   const city = c as { area: string } & Record<Measure, number>;
-  const acs = census.usMetros.find((m) => m.citySlug === slug);
-  return { slug, area: city.area, allItems: city.allItems, goods: city.goods, housing: city.housing, utilities: city.utilities, otherServices: city.otherServices, rent: acs?.medianGrossRentUsd ?? null };
+  return { slug, area: city.area, allItems: city.allItems, goods: city.goods, housing: city.housing, utilities: city.utilities, otherServices: city.otherServices, rent: (acsRent.rents as Record<string, { value: number }>)[slug]?.value ?? null };
 });
 
 export const US_CITY_SLUGS = new Set(ROWS.map((r) => r.slug));
 
 export const SOURCES = {
   bea: { year: bea.year, released: bea.released, retrieved: bea.retrieved, url: bea.page, file: bea.url },
-  acs: { year: 2023, retrieved: "2026-08-18", url: "https://data.census.gov/table?q=B25064" },
+  // Census ACS 1-year, table B25064, read through the Census Reporter mirror.
+  acs: {
+    year: acsRent.year,
+    retrieved: acsRent.retrieved,
+    url: `${acsRent.page}&geo_ids=${Object.values(bea.cities).map((c) => "31000US" + c.cbsa).join(",")}`,
+  },
   total: ROWS.length,
 };
 
@@ -49,6 +53,12 @@ export type UsCityStats = {
 export function priceHistory(slug: string): { years: number[]; allItems: number[]; housing: number[] } | null {
   const h = (bea.history as Record<string, { allItems: number[]; housing: number[] }>)[slug];
   return h ? { years: bea.years, ...h } : null;
+}
+
+/** Census Reporter table page for the given metros. */
+export function rentUrl(...slugs: string[]): string {
+  const ids = slugs.map((s) => (acsRent.rents as Record<string, { cbsa: string }>)[s]?.cbsa).filter(Boolean);
+  return `${acsRent.page}&geo_ids=${ids.map((id) => "31000US" + id).join(",")}`;
 }
 
 const r1 = (n: number) => Math.round(n * 10) / 10;

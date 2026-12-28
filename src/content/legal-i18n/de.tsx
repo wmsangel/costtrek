@@ -47,19 +47,19 @@ const de: Record<string, (p: { l: Locale }) => React.ReactNode> = {
           >
             BEA Regional Price Parities
           </a>{" "}
-          gekoppelt (alle Posten, USA = 100, 2023).
+          gekoppelt (alle Posten, USA = 100, 2025).
         </li>
         <li>
           <strong>US-Metropolen-Mieten</strong> verwenden die tatsächliche
           mittlere Bruttomiete des{" "}
           <a
-            href="https://data.census.gov/table?q=B25064"
+            href="https://censusreporter.org/tables/B25064/"
             rel="noopener"
             target="_blank"
           >
             U.S. Census Bureau ACS
           </a>{" "}
-          (2023).
+          (2024, Census Reporter).
         </li>
         <li>
           <strong>Kategorie-Aufschlüsselungen, Mietschätzungen für
@@ -164,20 +164,19 @@ const de: Record<string, (p: { l: Locale }) => React.ReactNode> = {
           >
             BEA Regional Price Parities
           </a>{" "}
-          (alle Posten, USA = 100, 2023 — das letzte Jahr, für das die BEA
-          Metropolen-RPPs veröffentlicht hat).
+          (alle Posten, USA = 100, 2025).
         </li>
         <li>
           <strong>US-Metropolen-Mieten — tatsächlich.</strong> Mittlere
           Bruttomiete des{" "}
           <a
-            href="https://data.census.gov/table?q=B25064"
+            href="https://censusreporter.org/tables/B25064/"
             rel="noopener"
             target="_blank"
           >
             U.S. Census Bureau ACS
           </a>{" "}
-          (2023).
+          (2024, Census Reporter).
         </li>
         <li>
           <strong>Steuern &amp; Visa — zusammengestellt.</strong> Übersichten

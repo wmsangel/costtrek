@@ -1,3 +1,4 @@
+import { SOURCES } from "@/lib/data/usCities";
 import SectionUpdating, { updatingMetadata } from "@/components/SectionUpdating";
 import { contentIndexable as sectionReady } from "@/lib/seo/quality";
 import { usCityFacts } from "@/lib/data/sourced";
@@ -251,7 +252,7 @@ export default async function CityPage({
           <span className="font-semibold text-[var(--foreground)]">
             ${c.medianGrossRentUsd.toLocaleString(LOCALE_BCP47[l])}/mo
           </span>{" "}
-          · <span className="text-xs">U.S. Census ACS 2023</span>
+          · <span className="text-xs">U.S. Census ACS {SOURCES.acs.year}, Census Reporter</span>
         </p>
       )}
 

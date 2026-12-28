@@ -96,7 +96,7 @@ export function usCompareText(l: TextLocale, hiName: string, loName: string, p: 
           mortgage: "Mortgage calculator", loan: "Loan calculator", car: "Car loan calculator",
           sourcesTitle: "Sources",
           bea: `U.S. Bureau of Economic Analysis, Regional Price Parities by metropolitan area, ${year} (released ${longDate(l, SOURCES.bea.released)}, retrieved ${longDate(l, SOURCES.bea.retrieved)}).`,
-          acs: `U.S. Census Bureau, American Community Survey ${SOURCES.acs.year}, table B25064, median gross rent (retrieved ${longDate(l, SOURCES.acs.retrieved)}).`,
+          acs: `U.S. Census Bureau, American Community Survey ${SOURCES.acs.year}, table B25064, median gross rent, 1-year data, taken from Census Reporter, an open mirror of ACS data (retrieved ${longDate(l, SOURCES.acs.retrieved)}).`,
           note: `Metro areas used: ${p.hi.area} and ${p.lo.area}. The income comparison uses the all-items price levels and ignores taxes. Housing covers rents paid by tenants and an imputed rental value for owner-occupied homes.`,
         }
       : {
@@ -109,7 +109,7 @@ export function usCompareText(l: TextLocale, hiName: string, loName: string, p: 
           mortgage: "Calculadora de hipoteca", loan: "Calculadora de préstamos", car: "Calculadora de préstamos para coche",
           sourcesTitle: "Fuentes",
           bea: `Oficina de Análisis Económico de EE. UU. (BEA), paridades regionales de precios por área metropolitana, ${year} (publicado el ${longDate(l, SOURCES.bea.released)}, consultado el ${longDate(l, SOURCES.bea.retrieved)}).`,
-          acs: `Oficina del Censo de EE. UU., Encuesta sobre la Comunidad Estadounidense ${SOURCES.acs.year}, tabla B25064, alquiler bruto mediano (consultado el ${longDate(l, SOURCES.acs.retrieved)}).`,
+          acs: `Oficina del Censo de EE. UU., Encuesta sobre la Comunidad Estadounidense ${SOURCES.acs.year}, tabla B25064, alquiler bruto mediano, datos de un año, tomados de Census Reporter, un espejo abierto de los datos de la ACS (consultado el ${longDate(l, SOURCES.acs.retrieved)}).`,
           note: `Áreas metropolitanas utilizadas: ${p.hi.area} y ${p.lo.area}. La comparación de ingresos usa los niveles generales de precios y no incluye impuestos. La vivienda incluye los alquileres pagados por inquilinos y un valor de alquiler imputado para las viviendas ocupadas por sus propietarios.`,
         };
 

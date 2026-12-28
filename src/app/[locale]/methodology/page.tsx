@@ -121,19 +121,18 @@ export default async function MethodologyPage({
               >
                 BEA Regional Price Parities
               </a>{" "}
-              (all items, US = 100, 2023 — the last year BEA published metro
-              RPPs).
+              (all items, US = 100, 2025).
             </li>
             <li>
               <strong>US metro rents — real.</strong> Median gross rent from the{" "}
               <a
-                href="https://data.census.gov/table?q=B25064"
+                href="https://censusreporter.org/tables/B25064/"
                 rel="noopener"
                 target="_blank"
               >
                 U.S. Census Bureau ACS
               </a>{" "}
-              (2023).
+              (2024, Census Reporter).
             </li>
             <li>
               <strong>Taxes &amp; visas — compiled.</strong> Headline income-tax,

@@ -1,0 +1,131 @@
+{
+  "source": "U.S. Census Bureau, American Community Survey 1-year, table B25064 (median gross rent)",
+  "via": "Census Reporter",
+  "api": "https://api.censusreporter.org/1.0/data/show/latest",
+  "page": "https://censusreporter.org/data/table/?table=B25064",
+  "release": "acs2024_1yr",
+  "year": 2024,
+  "retrieved": "2026-12-28",
+  "rents": {
+    "new-york-ny": {
+      "cbsa": "35620",
+      "value": 1851,
+      "marginOfError": 10
+    },
+    "san-francisco-ca": {
+      "cbsa": "41860",
+      "value": 2435,
+      "marginOfError": 26
+    },
+    "los-angeles-ca": {
+      "cbsa": "31080",
+      "value": 2114,
+      "marginOfError": 13
+    },
+    "san-diego-ca": {
+      "cbsa": "41740",
+      "value": 2336,
+      "marginOfError": 20
+    },
+    "seattle-wa": {
+      "cbsa": "42660",
+      "value": 2050,
+      "marginOfError": 25
+    },
+    "boston-ma": {
+      "cbsa": "14460",
+      "value": 2093,
+      "marginOfError": 27
+    },
+    "washington-dc": {
+      "cbsa": "47900",
+      "value": 2037,
+      "marginOfError": 21
+    },
+    "chicago-il": {
+      "cbsa": "16980",
+      "value": 1469,
+      "marginOfError": 13
+    },
+    "miami-fl": {
+      "cbsa": "33100",
+      "value": 2083,
+      "marginOfError": 21
+    },
+    "austin-tx": {
+      "cbsa": "12420",
+      "value": 1784,
+      "marginOfError": 20
+    },
+    "dallas-tx": {
+      "cbsa": "19100",
+      "value": 1718,
+      "marginOfError": 13
+    },
+    "houston-tx": {
+      "cbsa": "26420",
+      "value": 1469,
+      "marginOfError": 15
+    },
+    "denver-co": {
+      "cbsa": "19740",
+      "value": 1943,
+      "marginOfError": 24
+    },
+    "phoenix-az": {
+      "cbsa": "38060",
+      "value": 1819,
+      "marginOfError": 19
+    },
+    "atlanta-ga": {
+      "cbsa": "12060",
+      "value": 1770,
+      "marginOfError": 16
+    },
+    "portland-or": {
+      "cbsa": "38900",
+      "value": 1767,
+      "marginOfError": 18
+    },
+    "philadelphia-pa": {
+      "cbsa": "37980",
+      "value": 1567,
+      "marginOfError": 20
+    },
+    "nashville-tn": {
+      "cbsa": "34980",
+      "value": 1627,
+      "marginOfError": 28
+    },
+    "minneapolis-mn": {
+      "cbsa": "33460",
+      "value": 1444,
+      "marginOfError": 21
+    },
+    "charlotte-nc": {
+      "cbsa": "16740",
+      "value": 1594,
+      "marginOfError": 26
+    },
+    "las-vegas-nv": {
+      "cbsa": "29820",
+      "value": 1739,
+      "marginOfError": 18
+    },
+    "detroit-mi": {
+      "cbsa": "19820",
+      "value": 1248,
+      "marginOfError": 18
+    },
+    "san-antonio-tx": {
+      "cbsa": "41700",
+      "value": 1422,
+      "marginOfError": 25
+    },
+    "columbus-oh": {
+      "cbsa": "18140",
+      "value": 1359,
+      "marginOfError": 17
+    }
+  }
+}

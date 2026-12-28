@@ -101,7 +101,7 @@ export function usCityText(l: TextLocale, name: string, s: UsCityStats, neighbou
           flightsNote: "Partner link: CostTrek may earn a commission if you book, at no extra cost to you. Prices are shown by the partner, not by CostTrek.",
           sourcesTitle: "Sources",
           bea: `U.S. Bureau of Economic Analysis, Regional Price Parities by metropolitan area, ${year} (released ${longDate(l, SOURCES.bea.released)}, retrieved ${longDate(l, SOURCES.bea.retrieved)}).`,
-          acs: `U.S. Census Bureau, American Community Survey ${SOURCES.acs.year}, table B25064, median gross rent (retrieved ${longDate(l, SOURCES.acs.retrieved)}).`,
+          acs: `U.S. Census Bureau, American Community Survey ${SOURCES.acs.year}, table B25064, median gross rent, 1-year data, taken from Census Reporter, an open mirror of ACS data (retrieved ${longDate(l, SOURCES.acs.retrieved)}).`,
           note: `Metro area used: ${s.area}. Housing covers rents paid by tenants and an imputed rental value for owner-occupied homes. Ranks compare the ${total} US metros covered on CostTrek.`,
           rentRow: "Median gross rent per month", perMonth: "per month",
         }
@@ -117,7 +117,7 @@ export function usCityText(l: TextLocale, name: string, s: UsCityStats, neighbou
           flightsNote: "Enlace de afiliado: CostTrek puede recibir una comisión si reservas, sin coste adicional para ti. Los precios los muestra el socio, no CostTrek.",
           sourcesTitle: "Fuentes",
           bea: `Oficina de Análisis Económico de EE. UU. (BEA), paridades regionales de precios por área metropolitana, ${year} (publicado el ${longDate(l, SOURCES.bea.released)}, consultado el ${longDate(l, SOURCES.bea.retrieved)}).`,
-          acs: `Oficina del Censo de EE. UU., Encuesta sobre la Comunidad Estadounidense ${SOURCES.acs.year}, tabla B25064, alquiler bruto mediano (consultado el ${longDate(l, SOURCES.acs.retrieved)}).`,
+          acs: `Oficina del Censo de EE. UU., Encuesta sobre la Comunidad Estadounidense ${SOURCES.acs.year}, tabla B25064, alquiler bruto mediano, datos de un año, tomados de Census Reporter, un espejo abierto de los datos de la ACS (consultado el ${longDate(l, SOURCES.acs.retrieved)}).`,
           note: `Área metropolitana utilizada: ${s.area}. La vivienda incluye los alquileres pagados por inquilinos y un valor de alquiler imputado para las viviendas ocupadas por sus propietarios. Las posiciones comparan las ${total} áreas de EE. UU. de CostTrek.`,
           rentRow: "Alquiler bruto mediano al mes", perMonth: "al mes",
         };

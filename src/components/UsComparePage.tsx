@@ -9,6 +9,7 @@ import { localizedCityLabel, localizedCityName } from "@/lib/i18n/places";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { MEASURES } from "@/lib/data/usCities";
 import { usPairStats } from "@/lib/data/usCompare";
+import { rentUrl } from "@/lib/data/usCities";
 import { usCompareText } from "@/lib/content/usCompareText";
 import type { TextLocale } from "@/lib/content/usCityText";
 
@@ -116,7 +117,7 @@ export default function UsComparePage({ locale, a, b }: { locale: TextLocale; a:
           <h2 className="font-semibold text-[var(--foreground)] mb-2">{ui.sourcesTitle}</h2>
           <ul className="list-disc pl-5 space-y-1">
             <li>{ui.bea}</li>
-            {t.rent && <li>{ui.acs}</li>}
+            {t.rent && <li><a href={rentUrl(p.hi.slug, p.lo.slug)} rel="noopener">{ui.acs}</a></li>}
           </ul>
           <p className="mt-3">{ui.note}</p>
         </section>

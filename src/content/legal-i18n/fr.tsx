@@ -47,19 +47,19 @@ const fr: Record<string, (p: { l: Locale }) => React.ReactNode> = {
           >
             parités de prix régionales du BEA
           </a>{" "}
-          (tous articles, US = 100, 2023).
+          (tous articles, US = 100, 2025).
         </li>
         <li>
           <strong>Les loyers dans les métropoles américaines</strong> utilisent le
           loyer brut médian réel issu de l&apos;{" "}
           <a
-            href="https://data.census.gov/table?q=B25064"
+            href="https://censusreporter.org/tables/B25064/"
             rel="noopener"
             target="_blank"
           >
             enquête ACS de l&apos;U.S. Census Bureau
           </a>{" "}
-          (2023).
+          (2024, Census Reporter).
         </li>
         <li>
           <strong>Les ventilations par catégorie, les estimations de loyer pour un
@@ -160,20 +160,19 @@ const fr: Record<string, (p: { l: Locale }) => React.ReactNode> = {
           >
             parités de prix régionales du BEA
           </a>{" "}
-          (tous articles, US = 100, 2023 — la dernière année pour laquelle le BEA a
-          publié des RPP métropolitaines).
+          (tous articles, US = 100, 2025).
         </li>
         <li>
           <strong>Loyers des métropoles américaines — réel.</strong> Loyer brut
           médian issu de l&apos;{" "}
           <a
-            href="https://data.census.gov/table?q=B25064"
+            href="https://censusreporter.org/tables/B25064/"
             rel="noopener"
             target="_blank"
           >
             enquête ACS de l&apos;U.S. Census Bureau
           </a>{" "}
-          (2023).
+          (2024, Census Reporter).
         </li>
         <li>
           <strong>Fiscalité &amp; visas — compilé.</strong> Les résumés sur

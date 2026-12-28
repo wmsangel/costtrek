@@ -2,7 +2,7 @@
  * CostTrek Instagram plan, 4 weeks (12 posts, 19.12.2026-14.01.2027), 3 a week
  * (Sat, Tue, Thu) at 14:00 Bishkek. Every number is computed here from the same two
  * sources the site uses: BEA Regional Price Parities (year and release date from bea-rpp.json) and
- * Census ACS 2023 median gross rent. Nothing is typed by hand, so nothing can drift
+ * Census ACS median gross rent (via Census Reporter). Nothing is typed by hand, so nothing can drift
  * from the site. Each post links to a live, indexable page of costtrek.com.
  */
 import { readFileSync } from "node:fs";
@@ -13,7 +13,7 @@ export const BRAND = { name: "CostTrek", domain: "costtrek.com", accent: "#9c5a3
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const bea = JSON.parse(readFileSync(join(ROOT, "src/lib/data/sources/bea-rpp.json"), "utf8"));
-const acs = JSON.parse(readFileSync(join(ROOT, "src/lib/data/sources/price-parities-2026-08.json"), "utf8"));
+const acs = JSON.parse(readFileSync(join(ROOT, "src/lib/data/sources/acs-rent.json"), "utf8"));
 
 const NAME = {
   "new-york-ny": "New York", "los-angeles-ca": "Los Angeles", "chicago-il": "Chicago", "miami-fl": "Miami",
@@ -24,11 +24,11 @@ const NAME = {
   "philadelphia-pa": "Philadelphia", "nashville-tn": "Nashville", "columbus-oh": "Columbus", "san-antonio-tx": "San Antonio",
 };
 const C = (s) => bea.cities[s];
-const rent = (s) => acs.usMetros.find((m) => m.citySlug === s)?.medianGrossRentUsd ?? null;
+const rent = (s) => acs.rents[s]?.value ?? null;
 const n1 = (n) => n.toFixed(1);
 const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const SRC_BEA = `Source: U.S. Bureau of Economic Analysis, Regional Price Parities ${bea.year} (US average = 100).`;
-const SRC_ACS = "Source: U.S. Census Bureau, American Community Survey 2023, table B25064.";
+const SRC_ACS = `Source: U.S. Census Bureau, American Community Survey ${acs.year}, table B25064 (via ${acs.via}).`;
 const UTM = (id) => `utm_source=instagram&utm_medium=social&utm_campaign=${id}`;
 const url = (path, id) => `costtrek.com${path}?${UTM(id)}`;
 
@@ -53,7 +53,7 @@ function pair(id, day, date, format, x, y, text, hashtags) {
       { type: "text", heading: `${H} is ${n1(gap)}% above ${L}`, body: `Price level ${n1(C(hi).allItems)} in ${H} against ${n1(C(lo).allItems)} in ${L} (US average = 100).` },
       { type: "text", heading: `The gap sits in ${label[big].toLowerCase()}`, body: `${label[big]}: ${n1(C(hi)[big])} in ${H}, ${n1(C(lo)[big])} in ${L}. The other three groups differ by less.` },
       { type: "text", heading: "Same purchasing power", body: `${usd(100000)} in ${L} is about ${usd(eq)} in ${H}, going by the all-items price levels. Taxes are not included.` },
-      { type: "cta", title: "Full comparison with rent and sources", subtitle: `BEA ${bea.year}, Census ACS 2023`, link: `costtrek.com/en/compare/${key}` },
+      { type: "cta", title: "Full comparison with rent and sources", subtitle: `BEA ${bea.year}, Census ACS ${acs.year}`, link: `costtrek.com/en/compare/${key}` },
     ],
   };
 }

@@ -8,7 +8,7 @@ import { getCity, cityPath } from "@/lib/cities";
 import { AFFILIATES, goAttrs } from "@/lib/affiliates/links";
 import { localizedCityLabel, localizedCityName } from "@/lib/i18n/places";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
-import { MEASURES, SOURCES, usCityStats } from "@/lib/data/usCities";
+import { MEASURES, rentUrl, SOURCES, usCityStats } from "@/lib/data/usCities";
 import { usCityText, type TextLocale } from "@/lib/content/usCityText";
 import UsPairLinks from "@/components/UsPairLinks";
 import PriceHistory from "@/components/PriceHistory";
@@ -125,7 +125,7 @@ export default function UsCityPage({ locale, slug }: { locale: TextLocale; slug:
           <h2 className="font-semibold text-[var(--foreground)] mb-2">{ui.sourcesTitle}</h2>
           <ul className="list-disc pl-5 space-y-1">
             <li><a href={SOURCES.bea.url} rel="noopener">{ui.bea}</a></li>
-            {s.rent && <li><a href={SOURCES.acs.url} rel="noopener">{ui.acs}</a></li>}
+            {s.rent && <li><a href={rentUrl(slug)} rel="noopener">{ui.acs}</a></li>}
           </ul>
           <p className="mt-3">{ui.note}</p>
         </section>

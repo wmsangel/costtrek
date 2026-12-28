@@ -36,7 +36,7 @@ describe("source links", () => {
 
   it("does not let the list of unverified sources grow unnoticed", () => {
     const unverified = Object.keys(LINKS).filter((u) => LINKS[u].status === "unverified");
-    expect(unverified).toEqual(["https://data.census.gov/table?q=B25064"]);
+    expect(unverified).toEqual([]);
     for (const v of Object.values(LINKS)) expect(["content", "response", "unverified"]).toContain(v.status);
   });
 

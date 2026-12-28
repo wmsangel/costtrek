@@ -1,7 +1,8 @@
 /** Figures that carry a named source and a retrieval date — the only ones shown while sections are rebuilt. */
 import bea from "./sources/bea-rpp.json";
 import wb from "./sources/worldbank.json";
-import census from "./sources/price-parities-2026-08.json";
+import acsRent from "./sources/acs-rent.json";
+import { rentUrl } from "./usCities";
 import { EUROSTAT_MIN_WAGE_EUR, getCountry, officialSource } from "./countries";
 import { LOCALE_BCP47, type Locale } from "@/lib/i18n/config";
 
@@ -27,9 +28,9 @@ export function usCityFacts(locale: Locale, slug: string, city: string): Sourced
   const out: SourcedFact[] = [
     { label: t.rpp.replace("{city}", city), value: decimal(locale, metro.allItems), source: `U.S. Bureau of Economic Analysis, Regional Price Parities ${bea.year}`, url: bea.page, retrieved: bea.retrieved },
   ];
-  const acs = census.usMetros.find((x) => x.citySlug === slug);
-  if (acs?.medianGrossRentUsd) {
-    out.push({ label: t.rent.replace("{city}", city), value: money(locale, acs.medianGrossRentUsd, "USD"), source: `U.S. Census Bureau, American Community Survey ${acs.rentYear}, table B25064`, url: "https://data.census.gov/table?q=B25064", retrieved: "2026-08-18" });
+  const rent = (acsRent.rents as Record<string, { value: number }>)[slug];
+  if (rent) {
+    out.push({ label: t.rent.replace("{city}", city), value: money(locale, rent.value, "USD"), source: `U.S. Census Bureau, American Community Survey ${acsRent.year}, table B25064 (via ${acsRent.via})`, url: rentUrl(slug), retrieved: acsRent.retrieved });
   }
   return out;
 }

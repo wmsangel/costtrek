@@ -90,18 +90,18 @@ export default async function AboutPage({
           >
             BEA Regional Price Parities
           </a>{" "}
-          (all items, US = 100, 2023).
+          (all items, US = 100, 2025).
         </li>
         <li>
           <strong>US metro rents</strong> use the real median gross rent from the{" "}
           <a
-            href="https://data.census.gov/table?q=B25064"
+            href="https://censusreporter.org/tables/B25064/"
             rel="noopener"
             target="_blank"
           >
             U.S. Census Bureau ACS
           </a>{" "}
-          (2023).
+          (2024, Census Reporter).
         </li>
         <li>
           <strong>Category breakdowns, 1-bedroom rent estimates and

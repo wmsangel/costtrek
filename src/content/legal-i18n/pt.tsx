@@ -47,19 +47,19 @@ const pt: Record<string, (p: { l: Locale }) => React.ReactNode> = {
           >
             BEA Regional Price Parities
           </a>{" "}
-          (todos os itens, EUA = 100, 2023).
+          (todos os itens, EUA = 100, 2025).
         </li>
         <li>
           <strong>As rendas nas áreas metropolitanas dos EUA</strong> utilizam a
           renda bruta mediana real do{" "}
           <a
-            href="https://data.census.gov/table?q=B25064"
+            href="https://censusreporter.org/tables/B25064/"
             rel="noopener"
             target="_blank"
           >
             U.S. Census Bureau ACS
           </a>{" "}
-          (2023).
+          (2024, Census Reporter).
         </li>
         <li>
           <strong>As repartições por categoria, as estimativas de renda de
@@ -163,20 +163,19 @@ const pt: Record<string, (p: { l: Locale }) => React.ReactNode> = {
           >
             BEA Regional Price Parities
           </a>{" "}
-          (todos os itens, EUA = 100, 2023 — o último ano em que a BEA publicou
-          as RPP metropolitanas).
+          (todos os itens, EUA = 100, 2025).
         </li>
         <li>
           <strong>Rendas nas áreas metropolitanas dos EUA — real.</strong> A
           renda bruta mediana do{" "}
           <a
-            href="https://data.census.gov/table?q=B25064"
+            href="https://censusreporter.org/tables/B25064/"
             rel="noopener"
             target="_blank"
           >
             U.S. Census Bureau ACS
           </a>{" "}
-          (2023).
+          (2024, Census Reporter).
         </li>
         <li>
           <strong>Impostos &amp; vistos — compilados.</strong> Resumos gerais do
