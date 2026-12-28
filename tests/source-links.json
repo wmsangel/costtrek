@@ -1,0 +1,22 @@
+{
+  "_note": "Every external source link in src/, with exactly what was done to check it on 2026-12-28. A new link fails tests/source-links.test.ts until it is added here with an honest status: 'content' = the page or file was read and matches what the site says; 'response' = it only answered, the content was not read; 'unverified' = could not be opened.",
+  "links": {
+    "https://api.worldbank.org/v2": { "status": "content", "how": "the World Bank figures were fetched from this API by scripts/data/worldbank.py" },
+    "https://adssettings.google.com": { "status": "content", "how": "opened in a browser: Google ad settings" },
+    "https://aima.gov.pt": { "status": "content", "how": "opened in a browser: AIMA agency site" },
+    "https://apps.bea.gov/regional/zip/MARPP.zip": { "status": "content", "how": "file downloaded and read on 2026-12-27" },
+    "https://data.census.gov/table?q=B25064": { "status": "unverified", "how": "the Census site refused access from this computer; the 2023 rent figures were not compared with the source" },
+    "https://data.worldbank.org": { "status": "content", "how": "World Bank Data site, seen through its indicator pages" },
+    "https://data.worldbank.org/indicator/${indicator}?locations=${code}": { "status": "content", "how": "two Turkiye indicator pages opened; figures compared through the World Bank API" },
+    "https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table": { "status": "response", "how": "table page was still loading in the browser; all minimum wage figures matched the Eurostat API" },
+    "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en": { "status": "content", "how": "opened in a browser: Short-stay calculator" },
+    "https://optout.aboutads.info": { "status": "content", "how": "opened in a browser: WebChoices opt-out tool" },
+    "https://optout.networkadvertising.org": { "status": "response", "how": "answered with the page title 'How to Opt Out - The NAI'" },
+    "https://travel-europe.europa.eu/en/ees": { "status": "response", "how": "opened in a browser: title 'Entry/Exit System (EES)'" },
+    "https://travel-europe.europa.eu/en/etias": { "status": "content", "how": "opened in a browser: official ETIAS page" },
+    "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area": { "status": "response", "how": "answered with the title 'Regional Price Parities by State and Metro Area'; figures matched the BEA data file" },
+    "https://www.bea.gov/sites/default/files/2024-12/rpp1224.pdf": { "status": "response", "how": "answered 200; not read (internal data note only, not shown on the site)" },
+    "https://www.oecd.org/en/data/indicators/average-annual-wages.html": { "status": "content", "how": "opened in a browser; all 20 wage figures matched the OECD API" },
+    "https://www.youronlinechoices.eu": { "status": "response", "how": "answered with the title 'Your Online Choices'" }
+  }
+}

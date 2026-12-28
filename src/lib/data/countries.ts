@@ -1,3 +1,4 @@
+import worldBank from "./sources/worldbank.json";
 import type { Country, OfficialEconomyField } from "./schema";
 
 // Headline tax/visa/economy figures per country. State on 08.12.2026:
@@ -806,51 +807,47 @@ export const COUNTRIES = {
 export type CountryCode = keyof typeof COUNTRIES;
 
 // Supplementary country facts, merged into COUNTRIES at load.
-// gdp / life / inflation are REAL World Bank Open Data (GDP per capita current
-// US$ + GDP-per-capita 2025 est., life expectancy 2024, CPI inflation 2025).
-// null = World Bank had no value (keep the inline estimate / omit).
+// GDP per capita (2025), life expectancy (2024) and CPI inflation (2025) come
+// from data/sources/worldbank.json, rebuilt by scripts/data/worldbank.py.
+// Do not type World Bank figures by hand. A missing value = no official figure.
 // lgbtqAcceptance is a coarse, factual legal-climate indicator, shown neutrally.
-type Extra = {
-  gdp: number | null;
-  life: number;
-  inflation: number | null;
-  lgbtq: "high" | "moderate" | "low" | "restricted";
-};
+type Extra = { lgbtq: "high" | "moderate" | "low" | "restricted" };
+type WorldBankValues = { gdp?: number; life?: number; inflation?: number };
 const EXTRA: Record<string, Extra> = {
-  US: { gdp: 90027, life: 78.9, inflation: null, lgbtq: "high" },
-  GB: { gdp: 57602, life: 81.4, inflation: 3.9, lgbtq: "high" },
-  FR: { gdp: 48986, life: 83.0, inflation: 0.9, lgbtq: "high" },
-  DE: { gdp: 60496, life: 80.8, inflation: 2.2, lgbtq: "high" },
-  NL: { gdp: 73684, life: 82.0, inflation: 3.3, lgbtq: "high" },
-  IE: { gdp: 131592, life: 83.0, inflation: 2.2, lgbtq: "high" },
-  ES: { gdp: 38627, life: 83.9, inflation: 2.7, lgbtq: "high" },
-  PT: { gdp: 32082, life: 82.4, inflation: 2.3, lgbtq: "high" },
-  IT: { gdp: 43309, life: 83.9, inflation: 1.5, lgbtq: "moderate" },
-  CH: { gdp: 114769, life: 84.4, inflation: 0.2, lgbtq: "high" },
-  CA: { gdp: 55698, life: 82.1, inflation: 2.1, lgbtq: "high" },
-  AE: { gdp: null, life: 83.1, inflation: 1.3, lgbtq: "restricted" },
-  SG: { gdp: 98814, life: 83.3, inflation: 0.9, lgbtq: "low" },
-  JP: { gdp: 35951, life: 84.0, inflation: 3.2, lgbtq: "moderate" },
-  AU: { gdp: 65130, life: 83.1, inflation: 2.9, lgbtq: "high" },
-  TH: { gdp: 8057, life: 76.6, inflation: -0.1, lgbtq: "moderate" },
-  MX: { gdp: 13889, life: 75.3, inflation: 3.8, lgbtq: "moderate" },
-  PL: { gdp: 28420, life: 78.4, inflation: 3.8, lgbtq: "low" },
-  AR: { gdp: 14898, life: 77.5, inflation: null, lgbtq: "high" },
-  IN: { gdp: 2702, life: 72.2, inflation: 2.4, lgbtq: "low" },
-  KG: { gdp: 3081, life: 72.4, inflation: 8.2, lgbtq: "low" },
-  TR: { gdp: 15666, life: 77.5, inflation: 44.0, lgbtq: "low" },
-  ID: { gdp: 4981, life: 71.3, inflation: 2.8, lgbtq: "low" },
-  CO: { gdp: 6976, life: 73.7, inflation: 5.2, lgbtq: "high" },
-  GE: { gdp: 8120, life: 73.3, inflation: 2.5, lgbtq: "low" },
-  BR: { gdp: 10296, life: 75.9, inflation: 4.5, lgbtq: "high" },
-  CZ: { gdp: 31368, life: 79.8, inflation: 2.4, lgbtq: "moderate" },
-  AT: { gdp: 56505, life: 81.6, inflation: 3.0, lgbtq: "high" },
-  HU: { gdp: 23320, life: 76.9, inflation: 3.7, lgbtq: "low" },
-  GR: { gdp: 23565, life: 81.8, inflation: 2.6, lgbtq: "moderate" },
-  EE: { gdp: 29824, life: 78.9, inflation: 3.5, lgbtq: "moderate" },
-  MY: { gdp: 12000, life: 76.3, inflation: 2.0, lgbtq: "low" },
-  VN: { gdp: 4347, life: 74.6, inflation: 3.6, lgbtq: "moderate" },
-  KR: { gdp: 35563, life: 83.6, inflation: 2.3, lgbtq: "low" },
+  US: { lgbtq: "high" },
+  GB: { lgbtq: "high" },
+  FR: { lgbtq: "high" },
+  DE: { lgbtq: "high" },
+  NL: { lgbtq: "high" },
+  IE: { lgbtq: "high" },
+  ES: { lgbtq: "high" },
+  PT: { lgbtq: "high" },
+  IT: { lgbtq: "moderate" },
+  CH: { lgbtq: "high" },
+  CA: { lgbtq: "high" },
+  AE: { lgbtq: "restricted" },
+  SG: { lgbtq: "low" },
+  JP: { lgbtq: "moderate" },
+  AU: { lgbtq: "high" },
+  TH: { lgbtq: "moderate" },
+  MX: { lgbtq: "moderate" },
+  PL: { lgbtq: "low" },
+  AR: { lgbtq: "high" },
+  IN: { lgbtq: "low" },
+  KG: { lgbtq: "low" },
+  TR: { lgbtq: "low" },
+  ID: { lgbtq: "low" },
+  CO: { lgbtq: "high" },
+  GE: { lgbtq: "low" },
+  BR: { lgbtq: "high" },
+  CZ: { lgbtq: "moderate" },
+  AT: { lgbtq: "high" },
+  HU: { lgbtq: "low" },
+  GR: { lgbtq: "moderate" },
+  EE: { lgbtq: "moderate" },
+  MY: { lgbtq: "low" },
+  VN: { lgbtq: "moderate" },
+  KR: { lgbtq: "low" },
 };
 // REAL statutory monthly minimum wage — Eurostat `earn_mw_cur`, 2026-S2, EUR
 // (countries paying 14 salaries — ES, PT, GR — are annualised ÷ 12 by
@@ -866,16 +863,16 @@ export const EUROSTAT_MIN_WAGE_EUR: Record<string, number> = {
 for (const [code, ex] of Object.entries(EXTRA)) {
   const c = (COUNTRIES as Record<string, Country>)[code];
   if (!c) continue;
-  const official: NonNullable<NonNullable<Country["economy"]>["official"]> = {
-    lifeExpectancyYears: "World Bank 2024",
-  };
-  if (ex.gdp != null) official.gdpPerCapitaUsd = "World Bank 2025";
-  if (ex.inflation != null) official.inflationPct = "World Bank 2025";
+  const wb = (worldBank.countries as Record<string, WorldBankValues>)[code] ?? {};
+  const official: NonNullable<NonNullable<Country["economy"]>["official"]> = {};
+  if (wb.life != null) official.lifeExpectancyYears = "World Bank 2024";
+  if (wb.gdp != null) official.gdpPerCapitaUsd = "World Bank 2025";
+  if (wb.inflation != null) official.inflationPct = "World Bank 2025";
   c.economy = {
     ...c.economy,
-    gdpPerCapitaUsd: ex.gdp ?? c.economy?.gdpPerCapitaUsd,
-    lifeExpectancyYears: ex.life,
-    ...(ex.inflation != null ? { inflationPct: ex.inflation } : {}),
+    gdpPerCapitaUsd: wb.gdp ?? c.economy?.gdpPerCapitaUsd,
+    lifeExpectancyYears: wb.life ?? c.economy?.lifeExpectancyYears,
+    ...(wb.inflation != null ? { inflationPct: wb.inflation } : {}),
     official,
   };
   c.social = { lgbtqAcceptance: ex.lgbtq };

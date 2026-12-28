@@ -1,5 +1,6 @@
 /** Figures that carry a named source and a retrieval date — the only ones shown while sections are rebuilt. */
 import bea from "./sources/bea-rpp.json";
+import wb from "./sources/worldbank.json";
 import census from "./sources/price-parities-2026-08.json";
 import { EUROSTAT_MIN_WAGE_EUR, getCountry, officialSource } from "./countries";
 import { LOCALE_BCP47, type Locale } from "@/lib/i18n/config";
@@ -39,11 +40,11 @@ export function countryFacts(locale: Locale, code: string): SourcedFact[] {
   if (!e) return [];
   const t = L[locale];
   const out: SourcedFact[] = [];
-  const worldBank = { url: "https://data.worldbank.org", retrieved: "2026-08-14" };
+  const worldBank = (indicator: string) => ({ url: `https://data.worldbank.org/indicator/${indicator}?locations=${code}`, retrieved: wb.retrieved });
   if (officialSource(c, "lifeExpectancyYears") && e.lifeExpectancyYears != null)
-    out.push({ label: t.life, value: decimal(locale, e.lifeExpectancyYears), source: "World Bank Open Data, 2024", ...worldBank });
+    out.push({ label: t.life, value: decimal(locale, e.lifeExpectancyYears), source: `World Bank Open Data, ${wb.indicators.life.year}`, ...worldBank(wb.indicators.life.id) });
   if (officialSource(c, "inflationPct") && e.inflationPct != null)
-    out.push({ label: t.inflation, value: `${decimal(locale, e.inflationPct)} %`, source: "World Bank Open Data, 2025", ...worldBank });
+    out.push({ label: t.inflation, value: `${decimal(locale, e.inflationPct)} %`, source: `World Bank Open Data, ${wb.indicators.inflation.year}`, ...worldBank(wb.indicators.inflation.id) });
   if (officialSource(c, "avgAnnualWagePppUsd") && e.avgAnnualWagePppUsd != null)
     out.push({ label: t.wage, value: money(locale, e.avgAnnualWagePppUsd, "USD"), source: "OECD, Average annual wages", url: "https://www.oecd.org/en/data/indicators/average-annual-wages.html", retrieved: "2026-10-06" });
   const eur = EUROSTAT_MIN_WAGE_EUR[code];

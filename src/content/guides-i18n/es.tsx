@@ -266,7 +266,7 @@ const es: Record<string, GuideContent> = {
           <li>
             Lleva un registro sencillo de las fechas de entrada y salida, y usa la{" "}
             <a
-              href="https://home-affairs.ec.europa.eu/policies/schengen/border-crossing/short-stay-visa-calculator_en"
+              href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en"
               target="_blank"
               rel="nofollow noopener"
             >

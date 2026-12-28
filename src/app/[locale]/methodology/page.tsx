@@ -102,7 +102,7 @@ export default async function MethodologyPage({
               <strong>Average wage — real (OECD members).</strong>{" "}
               Average annual wages come from the{" "}
               <a
-                href="https://www.oecd.org/en/data/indicators/average-wages.html"
+                href="https://www.oecd.org/en/data/indicators/average-annual-wages.html"
                 rel="noopener"
                 target="_blank"
               >

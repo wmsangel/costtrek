@@ -283,7 +283,7 @@ export const GUIDES: Guide[] = [
           <li>
             Keep a simple log of entry and exit dates, and use the EU&apos;s own{" "}
             <a
-              href="https://home-affairs.ec.europa.eu/policies/schengen/border-crossing/short-stay-visa-calculator_en"
+              href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en"
               target="_blank"
               rel="nofollow noopener"
             >

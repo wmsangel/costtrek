@@ -148,7 +148,7 @@ const fr: Record<string, (p: { l: Locale }) => React.ReactNode> = {
         <li>
           <strong>Salaire moyen — réel (membres de l’OCDE).</strong>{" "}
           Les salaires annuels moyens proviennent de l’{" "}
-          <a href="https://www.oecd.org/en/data/indicators/average-wages.html" rel="noopener" target="_blank">OCDE</a>{" "}
+          <a href="https://www.oecd.org/en/data/indicators/average-annual-wages.html" rel="noopener" target="_blank">OCDE</a>{" "}
           (dernière année disponible, en USD à parité de pouvoir d’achat). La PPA tient compte des niveaux de prix locaux&nbsp;; elle reflète donc ce qu’un salaire permet d’acheter sur place plutôt qu’un montant en dollars au taux de marché. Les pays hors OCDE conservent un salaire net estimé.
         </li>
         <li>

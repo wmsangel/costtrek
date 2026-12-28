@@ -424,7 +424,7 @@ const pt: Record<string, GuideContent> = {
           <li>
             Mantenha um registo simples das datas de entrada e saída e use a{" "}
             <a
-              href="https://home-affairs.ec.europa.eu/policies/schengen/border-crossing/short-stay-visa-calculator_en"
+              href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en"
               target="_blank"
               rel="nofollow noopener"
             >

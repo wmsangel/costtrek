@@ -536,7 +536,7 @@ const fr: Record<string, GuideContent> = {
             Tenez un simple journal de vos dates d&apos;entrée et de sortie, et
             utilisez le{" "}
             <a
-              href="https://home-affairs.ec.europa.eu/policies/schengen/border-crossing/short-stay-visa-calculator_en"
+              href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en"
               target="_blank"
               rel="nofollow noopener"
             >

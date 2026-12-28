@@ -147,7 +147,7 @@ const de: Record<string, (p: { l: Locale }) => React.ReactNode> = {
         <li>
           <strong>Durchschnittsgehalt — tatsächlich (OECD-Mitglieder).</strong>{" "}
           Die durchschnittlichen Jahresgehälter stammen von der{" "}
-          <a href="https://www.oecd.org/en/data/indicators/average-wages.html" rel="noopener" target="_blank">
+          <a href="https://www.oecd.org/en/data/indicators/average-annual-wages.html" rel="noopener" target="_blank">
             OECD
           </a>{" "}
           (letztes Jahr, in USD zur Kaufkraftparität). Die KKP berücksichtigt das

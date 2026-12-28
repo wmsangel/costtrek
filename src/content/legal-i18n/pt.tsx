@@ -145,7 +145,7 @@ const pt: Record<string, (p: { l: Locale }) => React.ReactNode> = {
         <li>
           <strong>Salário médio — real (membros da OCDE).</strong>{" "}
           Os salários anuais médios provêm da{" "}
-          <a href="https://www.oecd.org/en/data/indicators/average-wages.html" rel="noopener" target="_blank">
+          <a href="https://www.oecd.org/en/data/indicators/average-annual-wages.html" rel="noopener" target="_blank">
             OCDE
           </a>{" "}
           (último ano disponível, em USD à paridade do poder de compra). A PPC

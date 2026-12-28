@@ -276,7 +276,7 @@ const de: Record<string, GuideContent> = {
             Führen Sie ein einfaches Protokoll Ihrer Ein- und Ausreisedaten und
             prüfen Sie einen Plan vor der Buchung mit dem{" "}
             <a
-              href="https://home-affairs.ec.europa.eu/policies/schengen/border-crossing/short-stay-visa-calculator_en"
+              href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en"
               target="_blank"
               rel="nofollow noopener"
             >
