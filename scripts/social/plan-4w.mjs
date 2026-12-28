@@ -135,6 +135,18 @@ export const PLAN = [
     ],
     `Median gross rent per month across all home sizes: highest in ${NAME[rented[0]]} (${usd(rent(rented[0]))}), lowest in ${NAME[rented.at(-1)]} (${usd(rent(rented.at(-1)))}). Link in bio for every metro.`,
     "/en", SRC_ACS, "#rentprices #apartmenthunting #renting #usa #newyear"),
+  {
+    id: "n03", day: "Thu", date: "2026-12-31", format: "reel", kind: "reel", rubric: "New on CostTrek",
+    page: "/en/compare/austin-tx-vs-dallas-tx", link: `costtrek.com/en/compare/austin-tx-vs-dallas-tx?utm_source=instagram&utm_medium=social&utm_campaign=news`,
+    caption: `New on every city comparison page: type your take-home pay and rent, see what is left in both cities and what pay would give the same life after rent. No taxes, no made-up spending figures. Link in bio.\n\n${SRC_BEA}`,
+    hashtags: "#budgetcalculator #rentbudget #movingcity #takehomepay #newtool",
+    slides: [
+      { type: "cover", rubric: "New on CostTrek", title: "What is left\nafter rent?" },
+      { type: "text", heading: "Your numbers", body: "Enter your monthly take-home pay and rent. The rent in the other city starts from official medians and you can change it." },
+      { type: "text", heading: "No double counting", body: `Rent comes out first. The rest is priced with BEA ${bea.year} levels for goods and other services only, so the answer is a range.` },
+      { type: "cta", title: "Try it on a comparison", subtitle: "Formula shown on the page", link: "costtrek.com/en/cost-of-living" },
+    ],
+  },
   pair("d07", "Sat", "2027-01-02", "carousel", "seattle-wa", "portland-or",
     (v) => `Pacific Northwest check: ${v.H} is ${v.gap}% above ${v.L} on overall prices (${v.hi} vs ${v.lo}). Swipe to see that ${v.part} carries the biggest difference, ${v.partHi} against ${v.partLo}. An income of ${v.base} in ${v.L} lines up with roughly ${v.eq} up in ${v.H}, taxes aside.`,
     "#portland #seattle #pnw #remotework #citycomparison"),

@@ -22,7 +22,7 @@ describe("Instagram 4-week plan", () => {
       }
       expect(POSTS.filter((x) => x.date === p.date).length, p.date).toBeLessThanOrEqual(2);
     }
-    expect(PLAN.length).toBe(14);
+    expect(PLAN.length).toBe(15);
   });
 
   it("dates posts only on days the schedule runs (Tue, Thu, Sat)", () => {

@@ -11,6 +11,8 @@ import { MEASURES } from "@/lib/data/usCities";
 import { usPairStats } from "@/lib/data/usCompare";
 import { rentUrl } from "@/lib/data/usCities";
 import { usCompareText } from "@/lib/content/usCompareText";
+import LeftoverCalculator, { type LeftoverCity } from "@/components/LeftoverCalculator";
+import { leftoverText } from "@/lib/content/leftoverText";
 import type { TextLocale } from "@/lib/content/usCityText";
 
 /** Open US city-vs-city page: BEA RPP + Census ACS only (lib/data/usCompare). */
@@ -23,6 +25,12 @@ export default function UsComparePage({ locale, a, b }: { locale: TextLocale; a:
   const loName = localizedCityName(locale, loCity);
   const t = usCompareText(locale, hiName, loName, p);
   const { ui } = t;
+  const lt = leftoverText(locale);
+  const side = (s: typeof p.lo, name: string): LeftoverCity | null =>
+    s.rent ? { slug: s.slug, name, goods: s.values.goods, otherServices: s.values.otherServices, medianRent: s.rent.value } : null;
+  const loSide = side(p.lo, loName);
+  const hiSide = side(p.hi, hiName);
+  const calc = loSide && hiSide ? ([loSide, hiSide] as [LeftoverCity, LeftoverCity]) : null;
   const path = `compare/${[a, b].sort().join("-vs-")}`;
 
   return (
@@ -86,6 +94,14 @@ export default function UsComparePage({ locale, a, b }: { locale: TextLocale; a:
           </div>
         </section>
 
+        {calc && (
+          <section className="mt-12" id="left-after-rent">
+            <h2 className="mag-h2 mb-3">{lt.title}</h2>
+            <p className="max-w-[70ch] leading-relaxed mb-4">{lt.intro}</p>
+            <LeftoverCalculator locale={locale} cities={calc} t={lt} />
+          </section>
+        )}
+
         {t.rent && (
           <section className="mt-10">
             <h2 className="mag-h2 mb-3">{ui.rentTitle}</h2>
@@ -111,7 +127,7 @@ export default function UsComparePage({ locale, a, b }: { locale: TextLocale; a:
           </ul>
         </section>
 
-        <Faq title={ui.faq} items={t.faq} />
+        <Faq title={ui.faq} items={calc ? [...t.faq, { q: lt.q, a: lt.a }] : t.faq} />
 
         <section data-sources className="mt-12 border-t border-[var(--border)] pt-6 text-sm text-[var(--muted)]">
           <h2 className="font-semibold text-[var(--foreground)] mb-2">{ui.sourcesTitle}</h2>
