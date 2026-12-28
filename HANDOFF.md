@@ -154,3 +154,9 @@ Googlebot-UA: 200 на home, es, hub калькуляторов, 3 кальку�
 - `scripts/data/bea-rpp.py <MARPP.zip> <дата>` берёт год и дату выпуска из файла и пишет ряд 2008–… (all items, housing). Следующий выпуск BEA ждать в декабре 2027; после обновления проверить подписи будущих постов (формулировки «кто дороже» могут перевернуться).
 - Блок на городской странице: `PriceHistory.tsx` + `priceHistoryText.ts`.
 - Отчёт «что у нас своё»: `research/own-value-2026-12.md`.
+
+## 28.12.2026: источники
+
+- Аренда: `data/sources/acs-rent.json` (ACS 2024, через Census Reporter). Census и data.census.gov с этого компьютера отвечают 403.
+- World Bank: `data/sources/worldbank.json`, `scripts/data/worldbank.py`. Руками цифры не вводить.
+- Новая ссылка-источник: запись в `tests/source-links.json` с честным статусом проверки.
