@@ -84,7 +84,7 @@ function frame(t, H) {
   const tall = H > 1500;
   // Reels keep the top and the bottom clear of the app's own controls.
   const y = tall
-    ? { digits: 500, head: 650, sub: 725, wire: 800, ground: 1310, wish: 1485, site: 1565 }
+    ? { digits: 525, head: 670, sub: 735, wire: 805, ground: 1310, wish: 1485, site: 1565 }
     : { digits: 285, head: 400, sub: 462, wire: 505, ground: 1010, wish: 1170, site: 1245 };
   let snow = "";
   for (let i = 0; i < 110; i++) {
